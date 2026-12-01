@@ -414,7 +414,7 @@ export function ConverterTool({
       {phase === "error" && <div className="error-state" role="alert" data-tool-error><p>{error}</p></div>}
 
       {phase === "done" && currentResult && (
-        <div className="result-state" data-tool-output data-state="answered">
+        <div className="result-state" data-tool-output data-state="result">
           <div className="result-heading">
             <span className="result-tick" aria-hidden="true">✓</span>
             <div><h3>{t.toolReady}</h3></div>
