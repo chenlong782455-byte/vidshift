@@ -33,6 +33,8 @@ export function ConverterTool({
   const videoRef = useRef<HTMLVideoElement>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [loadRatio, setLoadRatio] = useState(0);
+  const [pulse, setPulse] = useState(0);
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
@@ -46,20 +48,9 @@ export function ConverterTool({
   const [plan, setPlan] = useState<PlanLimits>({ maxFiles: 1, maxBytes: 200_000_000 });
   const [hint, setHint] = useState("");
 
-  useEffect(() => {
-    fetch("/api/pay/plan")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        const limits = data?.plan?.limits;
-        if (limits && Number.isFinite(limits.max_files_per_batch) && Number.isFinite(limits.max_file_bytes)) {
-          setPlan({ maxFiles: limits.max_files_per_batch, maxBytes: limits.max_file_bytes });
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelConversion();
-      if (timer.current) clearInterval(timer.current);
-    };
+  useEffect(() => () => {
+    cancelConversion();
+    if (timer.current) clearInterval(timer.current);
   }, []);
 
   useEffect(() => () => results.forEach((result) => URL.revokeObjectURL(result.url)), [results]);
@@ -84,13 +75,13 @@ export function ConverterTool({
   const pick = (list: FileList | File[] | null) => {
     const chosen = Array.from(list ?? []);
     if (!chosen.length) return;
-    if (chosen.length > plan.maxFiles) {
-      reject(fill(t.toolErrorCount, { count: plan.maxFiles }));
-      return;
-    }
     const bad = chosen.find((file) => !EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(`.${ext}`)));
     if (bad) {
       reject(t.toolErrorType);
+      return;
+    }
+    if (chosen.length > plan.maxFiles) {
+      reject(`${t.toolErrorType} ${fill(t.toolErrorCount, { count: plan.maxFiles })}`);
       return;
     }
     const large = chosen.find((file) => file.size > plan.maxBytes);
@@ -114,24 +105,24 @@ export function ConverterTool({
       inputRef.current?.click();
       return;
     }
-    cancelConversion();
     clearResults();
     setError("");
     setHint("");
     setPhase("working");
+    setLoadRatio(4);
+    setPulse(1);
     setElapsed(0);
     const started = Date.now();
-    timer.current = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 500);
+    timer.current = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - started) / 1000));
+      setPulse((value) => value + 1);
+    }, 400);
     try {
-      if (files.length > 1) {
-        const response = await fetch("/api/pay/plan", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ queue_id: crypto.randomUUID(), count: files.length }),
-        });
-        if (!response.ok) throw new Error(t.toolErrorQueue);
-      }
-      const encoded = await convertFiles(files, (next) => setProgress(next));
+      const encoded = await convertFiles(files, (next) => {
+        setLoadRatio(100);
+        setProgress(next);
+        setPulse((value) => value + 1);
+      });
       const made = encoded.map((result) => ({
         name: result.name,
         url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
@@ -193,9 +184,18 @@ export function ConverterTool({
     setDuration(0);
   };
 
-  const percent = progress ? Math.round(progress.ratio * 100) : 0;
+  const percent = progress
+    ? Math.max(1, Math.round(progress.ratio * 100))
+    : phase === "working"
+      ? Math.max(1, loadRatio)
+      : 0;
   const step = progress?.step === "read" ? t.toolStepRead : progress?.step === "write" ? t.toolStepWrite : t.toolStepEncode;
   const state = phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : "idle";
+  useEffect(() => {
+    if (phase !== "working" || progress) return;
+    const timer = setInterval(() => setLoadRatio((value) => Math.min(90, value + 3)), 700);
+    return () => clearInterval(timer);
+  }, [phase, progress]);
   const primary = phase === "error" && files.length
     ? t.toolRetry
     : files.length > 1
@@ -214,6 +214,7 @@ export function ConverterTool({
       data-operation="tool-spec"
       data-state={state}
       data-task-reason={phase === "error" ? "conversion_failed" : undefined}
+      aria-busy={phase === "working" ? "true" : undefined}
     >
       {title ? <h1 id="hero-title">{title}</h1> : null}
       {lede ? <p className="lede">{renderCopy(lede, "hero")}</p> : null}
@@ -283,8 +284,8 @@ export function ConverterTool({
             <strong>{step}</strong>
             <span>{t.toolElapsed} {clock(elapsed)}</span>
           </div>
-          <div className="progress-track" role="progressbar" aria-label={t.toolProgress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
-            <span style={{ width: `${percent}%` }} />
+          <div className="progress-track" role="progressbar" aria-label={t.toolProgress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${percent}% ${pulse}`}>
+            <span style={{ width: `${Math.max(4, percent)}%` }} />
           </div>
           <div className="step-chips" role="list" aria-label={t.toolProgress}>
             {[t.toolStepRead, t.toolStepEncode, t.toolStepWrite].map((label, index) => {
@@ -297,7 +298,7 @@ export function ConverterTool({
         </div>
       )}
 
-      {phase === "error" && <div className="error-state" role="alert"><p>{error}</p></div>}
+      {phase === "error" && <div className="error-state" role="alert" data-tool-error><p>{error}</p></div>}
 
       {phase === "done" && currentResult && (
         <div className="result-state" data-tool-output data-state="answered">

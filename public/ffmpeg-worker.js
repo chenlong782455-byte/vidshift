@@ -55,16 +55,19 @@ self.onmessage = function (event) {
   var id = event.data.id;
   var type = event.data.type;
   var data = event.data.data;
+  try { console.log("ffmpeg-worker in", type); } catch (e) { /* ignore */ }
   var done = function (payload) {
     var transfer = [];
     if (payload instanceof Uint8Array) transfer.push(payload.buffer);
     self.postMessage({ id: id, type: type, data: payload }, transfer);
   };
   var fail = function (err) {
+    var message = err && err.toString ? err.toString() : String(err);
+    try { console.error("ffmpeg-worker", type, message); } catch (e) { /* ignore */ }
     self.postMessage({
       id: id,
       type: FFMessageType.ERROR,
-      data: err && err.toString ? err.toString() : String(err),
+      data: message,
     });
   };
   try {

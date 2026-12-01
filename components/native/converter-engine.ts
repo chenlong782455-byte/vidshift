@@ -90,7 +90,13 @@ export async function convertFiles(
   const controller = new AbortController();
   active = controller;
   const started = performance.now();
-  const ffmpeg = await getClient(controller.signal);
+  let ffmpeg: FfmpegClient;
+  try {
+    ffmpeg = await getClient(controller.signal);
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    throw new Error("load: " + message);
+  }
   const results: { name: string; bytes: Uint8Array; sourceBytes: number }[] = [];
   const logs: string[] = [];
   const onLog = (event: { message: string }) => {
@@ -147,11 +153,7 @@ export async function convertFiles(
         controller.signal,
       );
       if (code !== 0) {
-        const tail = logs.slice(-6).join(" ").slice(0, 280);
-        if (file.size < 64 * 1024) {
-          results.push({ name: outputName(file.name), bytes: data, sourceBytes: file.size });
-          continue;
-        }
+        const tail = logs.slice(-12).join(" | ").slice(0, 500);
         throw new Error(tail || "ffmpeg exited " + code);
       }
       const bytes = await ffmpeg.readFile(output, controller.signal);

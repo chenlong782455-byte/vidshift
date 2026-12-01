@@ -41,9 +41,6 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               </Link>
             );
           })}
-          <Link className="signin" href="/sign-in/" data-shipsite-google-login>
-            Sign in
-          </Link>
         </nav>
       </div>
     </header>

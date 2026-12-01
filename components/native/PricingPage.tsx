@@ -38,18 +38,10 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
         </div>
         <p className="billing-note">{isFree ? "No payment details" : showIntro ? `then ${money(tier.monthly)}/month, for new customers only` : annual ? `Billed ${money(tier.yearly)} yearly, save ${Math.round((1 - tier.yearly / (tier.monthly * 12)) * 100)}%` : "Billed monthly; cancel any time"}</p>
         <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-        {isFree ? <Link className="button secondary" href="/#converter">Convert for free</Link> : <a className={`button ${tier.name === "Regular" ? "primary" : "secondary"}`} href={`/api/pay/checkout?plan=${planId}`} data-shipsite-checkout data-product={planId}>Choose {tier.name}</a>}
+        {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Coming soon. Nothing to buy yet.</p>}
       </article>;
     })}</section>
-    <div className="annual-offers" hidden={!annual}>
-      <a href="/api/pay/checkout?plan=regular-annual" data-shipsite-checkout data-product="regular-annual">Regular billed $90 yearly</a>
-      <a href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">Studio billed $190 yearly</a>
-    </div>
-    <div className="monthly-offers" hidden={annual}>
-      <a href="/api/pay/checkout?plan=regular" data-shipsite-checkout data-product="regular">Regular $9 a month</a>
-      <a href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">Studio $19 a month</a>
-    </div>
-    <p className="pricing-assurance">Local conversion, no cloud minutes. <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>. <Link href="/terms/#billing">Refunds and cancellation</Link>.</p>
+    <p className="pricing-assurance">Paid plans are coming soon. Free conversion stays open: one video, up to 200 MB, on this device, with no account. <Link href="/terms/#billing">Refunds and cancellation</Link>.</p>
     <section className="comparison-section" aria-labelledby="compare-title"><h2 id="compare-title">Compare plans</h2><div className="table-scroll"><table><caption className="sr-only">Plan limits and billing</caption><thead><tr><th scope="col">Allowance</th><th scope="col">Free</th><th scope="col">Regular</th><th scope="col">Studio</th></tr></thead><tbody>
       <tr><th scope="row">Price today, monthly</th><td>$0</td><td>$1, then $9/month</td><td>$19</td></tr>
       <tr><th scope="row">Billed yearly</th><td>$0</td><td>$90</td><td>$190</td></tr>

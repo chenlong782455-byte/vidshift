@@ -13,10 +13,12 @@ type Pending = {
 type WasmManifest = {
   parts: Array<{ name: string; bytes: number; sha256: string }>;
   sha256: string;
-  bytes: number;
+  bytes?: number;
+  wasmBytes?: number;
 };
 
 export const RUNTIME = "/runtime/ffmpeg-0.12.6";
+const RUNTIME_JS_SHA = "a34873964b0f62aec516bac75e3aa9086ec3535d4d07f0269aa94ea748b6cb71";
 
 export class FfmpegClient {
   #worker: Worker | null = null;
@@ -57,6 +59,8 @@ export class FfmpegClient {
     const manifestRes = await fetch(`${base}/manifest.json`, { signal });
     if (!manifestRes.ok) throw new Error("ffmpeg manifest " + manifestRes.status);
     const manifest = (await manifestRes.json()) as WasmManifest;
+    const expected = manifest.wasmBytes ?? manifest.bytes;
+    if (!expected) throw new Error("ffmpeg manifest has no byte count");
     const parts: Uint8Array[] = [];
     let got = 0;
     for (const part of manifest.parts) {
@@ -66,9 +70,9 @@ export class FfmpegClient {
       if (bytes.byteLength !== part.bytes) throw new Error(`${part.name} length ${bytes.byteLength}`);
       parts.push(bytes);
       got += bytes.byteLength;
-      onStage?.(got / manifest.bytes);
+      onStage?.(got / expected);
     }
-    if (got !== manifest.bytes) throw new Error(`joined wasm ${got} != ${manifest.bytes}`);
+    if (got !== expected) throw new Error(`joined wasm ${got} != ${expected}`);
     const joined = new Uint8Array(got);
     let offset = 0;
     for (const part of parts) {
@@ -118,7 +122,9 @@ export class FfmpegClient {
     const pending = this.#pending.get(id);
     if (!pending) return;
     this.#pending.delete(id);
-    if (type === "ERROR") pending.reject(new Error(String((data as { message?: string })?.message || data)));
+    if (type === "ERROR") {
+        pending.reject(new Error(String((data as { message?: string })?.message || data)));
+      }
     else pending.resolve(data);
   }
 
