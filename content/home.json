@@ -49,7 +49,7 @@
     },
     {
       "question": "Which files can I convert?",
-      "answer": "Choose MOV, MP4, M4V or WebM. The only output is one MP4 with H.264 video and AAC audio. A damaged file, or any other type, stops with a reason you can retry."
+      "answer": "The card names the accepted types after you choose a file. The only output is one MP4 with H.264 video and AAC audio. A damaged file, or any other type, stops with a reason you can retry."
     }
   ],
   "schema": {

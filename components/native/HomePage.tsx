@@ -26,7 +26,7 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
             <section
               key={section.id}
               className={`copy-block copy-block-${section.id}`}
-              id={section.id === "converter" ? undefined : section.id}
+              id={section.id}
               aria-labelledby={`section-${section.id}`}
             >
               <div className="section-heading">
