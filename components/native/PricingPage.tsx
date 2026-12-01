@@ -19,7 +19,7 @@ function money(value: number) {
 
 export function PricingPage({ config, content }: { config: SiteConfig; content: PageContent }) {
   const [annual, setAnnual] = useState(false);
-  return <><SiteHeader config={config} /><main className="pricing-main"><div className="wrap">
+  return <><SiteHeader config={config} /><main className="pricing-main"><div className="wrap"><p className="updated"><time dateTime="2026-12-01">Updated 1 December 2026</time></p>
     <header className="page-heading pricing-heading"><h1 id="pricing-title">{renderCopy(content.h1, "pricing-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "pricing-hero")}</p>
       <div className="billing-toggle" role="group" aria-label="Billing period"><button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button><button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>Annual, two months free</button></div>
     </header>

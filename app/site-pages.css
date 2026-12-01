@@ -1,12 +1,12 @@
-.page-heading, .about-heading, .legal-heading { max-width: 72ch; margin: 0 auto 28px; }
+.page-heading, .about-heading, .legal-heading { max-width: none; margin: 0 0 28px; }
 .page-heading h1, .about-heading h1, .legal-heading h1, .contact-intro h1, .signin-card h1 { margin: 0 0 10px; font-size: var(--display); line-height: 1.05; text-wrap: balance; }
 .page-heading .lede, .about-heading .lede, .legal-heading .lede, .contact-intro .lede, .signin-card .lede { margin: 0 0 12px; font-size: 18px; color: var(--text-muted); text-wrap: pretty; }
-.page-heading, .about-heading, .legal-heading { text-align: center; }
-.billing-toggle { display: flex; justify-content: center; gap: 8px; margin: 0 0 22px; }
+.page-heading, .about-heading, .legal-heading { text-align: left; }
+.billing-toggle { display: flex; justify-content: flex-start; gap: 8px; margin: 0 0 22px; }
 .billing-toggle button { min-height: 44px; padding: 8px 18px; border: 2px solid transparent; border-radius: 999px; background: var(--surface); color: var(--text); }
 .billing-toggle button[aria-pressed="true"] { background: var(--accent); color: #1a1208; border-color: var(--accent); }
 .billing-toggle button:hover { border-color: var(--accent); }
-.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin-inline: 0; }
 .tier-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--surface); border-radius: var(--radius); }
 .tier-card.popular { background: #1a5c48; outline: 3px solid var(--accent); }
 .tier-name { margin: 0; font-family: var(--display); font-size: 28px; }
@@ -23,7 +23,7 @@
 .compare-table th, .compare-table td { padding: 12px 10px; text-align: left; vertical-align: top; }
 .compare-table thead th { background: var(--surface); }
 .compare-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 55%, transparent); }
-.faq-section { max-width: 72ch; margin: 36px auto 0; }
+.faq-section { max-width: none; margin: 36px 0 0; width: 100%; }
 .faq-section details { padding: 12px 0; }
 .faq-section summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
 .contact-layout, .signin-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); gap: 28px; align-items: start; }

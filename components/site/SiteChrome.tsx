@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 
 type ChromeProps = {
@@ -16,7 +18,8 @@ function Mark() {
   );
 }
 
-export function SiteHeader({ config, currentPath }: ChromeProps) {
+export function SiteHeader({ config }: ChromeProps) {
+  const currentPath = usePathname() || "/";
   return (
     <header className="site-header">
       <a className="skip" href="#main">

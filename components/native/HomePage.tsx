@@ -12,6 +12,7 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
       <main id="main">
         <section className="hero home-hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
+            <p className="updated"><time dateTime="2026-12-01">Updated 1 December 2026</time></p>
             <ConverterTool
               strings={uiStringsFor("en")}
               title={content.h1}
