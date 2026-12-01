@@ -21,7 +21,7 @@
         },
         {
           "title": "Payment details",
-          "body": "Checkout is handled by Stripe; your card number never touches Vidshift's pages or servers."
+          "body": "Buying is not open until payment is connected. When checkout opens, the payment provider handles the card; the card number never touches Vidshift's pages or servers."
         },
         {
           "title": "Contact messages",

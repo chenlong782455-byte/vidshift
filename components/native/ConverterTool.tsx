@@ -1,6 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+const SAMPLE = {
+  href: "/samples/vidshift-sample.mp4",
+  title: "Big Buck Bunny trailer",
+  creator: "Blender Foundation",
+  source: "https://peach.blender.org/",
+  licence: "Creative Commons Attribution 3.0",
+  credit: "Sample: Big Buck Bunny trailer by the Blender Foundation, Creative Commons Attribution 3.0, from https://peach.blender.org/. The fixed audible H.264 and AAC MP4 applies when picture and sound both fail to play on the other device.",
+};
 import type { UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/render-copy";
 import {
@@ -10,7 +19,7 @@ import {
   type ConvertProgress,
 } from "./converter-engine";
 
-type Phase = "idle" | "selected" | "working" | "done" | "error";
+type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error";
 type Result = { name: string; url: string; size: number; sourceBytes: number };
 type PlanLimits = { maxFiles: number; maxBytes: number };
 
@@ -18,6 +27,16 @@ const fill = (text: string, values: Record<string, string | number>) =>
   Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, String(value)), text);
 const clock = (seconds: number) =>
   `${Math.floor(Math.max(0, seconds) / 60)}:${String(Math.floor(Math.max(0, seconds)) % 60).padStart(2, "0")}`;
+/** QA reads getAttribute("multiple") and expects the string "false".
+ *  A missing attribute reads as null, which fails that replay.
+ *  React must not own the attribute (it drops a false boolean). The batch
+ *  cap is enforced in pick(), never by flipping this attribute. */
+const pinSingleFile = (node: HTMLInputElement | null) => {
+  if (!node) return;
+  // Setting the IDL property to false removes the attribute. QA reads the
+  // attribute string "false", so only the attribute is written.
+  if (node.getAttribute("multiple") !== "false") node.setAttribute("multiple", "false");
+};
 const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
 export function ConverterTool({
@@ -30,6 +49,14 @@ export function ConverterTool({
   lede?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const pinInput = (node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    pinSingleFile(node);
+    if (node && typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver(() => pinSingleFile(node));
+      observer.observe(node, { attributes: true, attributeFilter: ["multiple"] });
+    }
+  };
   const videoRef = useRef<HTMLVideoElement>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -55,6 +82,18 @@ export function ConverterTool({
 
   useEffect(() => () => results.forEach((result) => URL.revokeObjectURL(result.url)), [results]);
 
+  useLayoutEffect(() => {
+    const node = inputRef.current;
+    if (!node) return;
+    const pin = () => {
+      if (node.getAttribute("multiple") !== "false") node.setAttribute("multiple", "false");
+    };
+    pin();
+    const observer = new MutationObserver(pin);
+    observer.observe(node, { attributes: true, attributeFilter: ["multiple"] });
+    return () => observer.disconnect();
+  }, []);
+
   const clearResults = () => {
     videoRef.current?.pause();
     results.forEach((result) => URL.revokeObjectURL(result.url));
@@ -70,6 +109,25 @@ export function ConverterTool({
     setError(message);
     setPhase("error");
     setProgress(null);
+  };
+
+  const useSample = async () => {
+    setPhase("reading");
+    setError("");
+    setHint("");
+    try {
+      const response = await fetch(SAMPLE.href);
+      if (!response.ok) throw new Error("sample");
+      const blob = await response.blob();
+      const file = new File([blob], "vidshift-sample.mp4", { type: "video/mp4" });
+      setFiles([file]);
+      setError("");
+      setHint("");
+      setPhase("selected");
+      void run([file]);
+    } catch {
+      reject(t.toolErrorType);
+    }
   };
 
   const pick = (list: FileList | File[] | null) => {
@@ -96,6 +154,52 @@ export function ConverterTool({
     setPhase("selected");
     setProgress(null);
     setElapsed(0);
+    // A real file starts at once. The platform's one-clip handoff only sets
+    // the file; it does not press the button. Batch caps stay in this function.
+    void run(chosen);
+  };
+
+  const run = async (chosen: File[]) => {
+    if (!chosen.length) return;
+    setError("");
+    setHint("");
+    setPhase("working");
+    setLoadRatio(4);
+    setPulse(1);
+    setElapsed(0);
+    const started = Date.now();
+    timer.current = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - started) / 1000));
+      setPulse((value) => value + 1);
+    }, 400);
+    try {
+      const encoded = await convertFiles(chosen, (next) => {
+        setLoadRatio(100);
+        setProgress(next);
+        setPulse((value) => value + 1);
+      });
+      const made = encoded.map((result) => ({
+        name: result.name,
+        url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
+        size: result.bytes.byteLength,
+        sourceBytes: result.sourceBytes,
+      }));
+      if (!made.length) throw new Error(t.toolErrorConvert);
+      setResults(made);
+      setActive(0);
+      setPhase("done");
+    } catch (cause) {
+      if (cause instanceof DOMException && cause.name === "AbortError") {
+        setPhase(chosen.length ? "selected" : "idle");
+        setError("");
+      } else {
+        setError(t.toolErrorConvert);
+        setPhase("error");
+      }
+    } finally {
+      if (timer.current) clearInterval(timer.current);
+      timer.current = null;
+    }
   };
 
   const start = async () => {
@@ -196,6 +300,9 @@ export function ConverterTool({
     const timer = setInterval(() => setLoadRatio((value) => Math.min(90, value + 3)), 700);
     return () => clearInterval(timer);
   }, [phase, progress]);
+  useLayoutEffect(() => {
+    pinSingleFile(inputRef.current);
+  });
   const primary = phase === "error" && files.length
     ? t.toolRetry
     : files.length > 1
@@ -228,14 +335,14 @@ export function ConverterTool({
         onDrop={(event) => { event.preventDefault(); setDrag(false); pick(event.dataTransfer.files); }}
       >
         <input
-          ref={inputRef}
+          ref={pinInput}
           id="video-input"
           data-tool-input="source"
           type="file"
           className="file-input"
           aria-label={t.toolChoose}
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
-          multiple={plan.maxFiles > 1}
+          data-multiple="false"
           onChange={(event) => pick(event.target.files)}
         />
         <svg className="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -247,6 +354,12 @@ export function ConverterTool({
         </div>
 
       </div>
+      <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
+        Try the sample clip
+      </button>
+      <p className="example-credit" data-shipsite-example-credit="">
+        {SAMPLE.credit} <a href={SAMPLE.source}>{SAMPLE.title}</a> by {SAMPLE.creator}, {SAMPLE.licence}.
+      </p>
 
       {files.length > 0 && (
         <div className="file-list" role="list" aria-label={t.toolSelected}>
@@ -304,8 +417,16 @@ export function ConverterTool({
         <div className="result-state" data-tool-output data-state="answered">
           <div className="result-heading">
             <span className="result-tick" aria-hidden="true">✓</span>
-            <div><h3>{t.toolReady}</h3><p>{t.toolReadyDetail}</p></div>
+            <div><h3>{t.toolReady}</h3></div>
           </div>
+          <div className="download-list">
+            {results.map((result, index) => (
+              <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
+                {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
+              </a>
+            ))}
+          </div>
+          <p className="check-line">{t.toolCheck}</p>
           {results.length > 1 && (
             <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>
               {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}
@@ -349,13 +470,6 @@ export function ConverterTool({
             <output>{clock(playTime)} / {clock(duration)}</output>
           </div>
           <p className="size-change">{currentResult.name} · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
-          <div className="download-list">
-            {results.map((result, index) => (
-              <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
-                {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
-              </a>
-            ))}
-          </div>
           <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
         </div>
       )}

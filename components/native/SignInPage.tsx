@@ -37,16 +37,10 @@ export function SignInPage({ config, content }: { config: SiteConfig; content: P
           <header className="page-heading signin-heading">
             <h1>{renderCopy(content.h1, "signin-h1")}</h1>
             <p className="lede">{renderCopy(content.heroText || "", "signin-hero")}</p>
-            {primary ? (
-              ready ? (
-                <a className="button primary google-button" href="/api/auth/google/start" data-shipsite-google-login>
-                  {primary.label}
-                </a>
-              ) : (
-                <button className="button primary google-button" type="button" data-shipsite-google-login disabled aria-disabled="true">
-                  {checked ? "Sign-in coming soon" : primary.label}
-                </button>
-              )
+            {primary && ready ? (
+              <a className="button primary google-button" href="/api/auth/google/start">
+                {primary.label}
+              </a>
             ) : null}
           </header>
           <div className="signin-copy">

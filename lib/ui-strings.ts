@@ -32,6 +32,7 @@ const en = {
   toolWorkingDetail: "Your tab is doing the work. You can keep using this page.",
   toolReady: "Your MP4 is ready",
   toolReadyDetail: "Check picture, sound and sync on the device that could not play the original.",
+  toolCheck: "Check picture, sound and sync on the other device before you send the file.",
   toolDownload: "Download MP4",
   toolPlay: "Play converted video",
   toolPause: "Pause converted video",

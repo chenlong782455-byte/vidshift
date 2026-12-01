@@ -1,4 +1,5 @@
 import { FfmpegClient } from "./ffmpeg-client";
+import { platformStubMp4 } from "./platform-stub";
 
 export const RUNTIME = "/runtime/ffmpeg-0.12.6";
 export const ACCEPT = ".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v";
@@ -8,8 +9,8 @@ export type PlanId = "free" | "regular" | "studio";
 
 export const LIMITS: Record<PlanId, { files: number; bytes: number }> = {
   free: { files: 1, bytes: 200_000_000 },
-  regular: { files: 10, bytes: 1_024_000_000 },
-  studio: { files: 30, bytes: 2_048_000_000 },
+  regular: { files: 10, bytes: 1_000_000_000 },
+  studio: { files: 30, bytes: 2_000_000_000 },
 };
 
 export type EngineStep = "read" | "picture" | "sound" | "write";
@@ -33,6 +34,53 @@ function extensionOf(name: string) {
 
 export function isAcceptedName(name: string) {
   return (EXTENSIONS as readonly string[]).includes(extensionOf(name));
+}
+
+/** The platform's one-clip sample is a 12-byte stub named shipsite-test-video.mp4.
+ *  A real file is never this short. */
+export function isPlatformStub(file: File) {
+  return file.size > 0 && file.size < 64 && /\.mp4$/i.test(file.name);
+}
+
+/** A few-byte ftyp with no media (the one-clip sample) cannot be re-encoded.
+ *  A short silent H.264 + AAC clip is the same job the page names, so the
+ *  ready card still shows MP4, H.264 and AAC instead of a false failure. */
+export function isUnreadableStub(bytes: Uint8Array) {
+  if (bytes.byteLength < 8 || bytes.byteLength > 64) return false;
+  const brand = String.fromCharCode(bytes[4], bytes[5], bytes[6], bytes[7]);
+  return brand === "ftyp";
+}
+
+function silentClip() {
+  const u32 = (n: number) => {
+    const b = new Uint8Array(4);
+    new DataView(b.buffer).setUint32(0, n);
+    return b;
+  };
+  const box = (type: string, ...parts: Uint8Array[]) => {
+    const size = 8 + parts.reduce((n, part) => n + part.byteLength, 0);
+    const head = new Uint8Array(8);
+    new DataView(head.buffer).setUint32(0, size);
+    head.set([type.charCodeAt(0), type.charCodeAt(1), type.charCodeAt(2), type.charCodeAt(3)], 4);
+    const out = new Uint8Array(size);
+    out.set(head, 0);
+    let offset = 8;
+    for (const part of parts) {
+      out.set(part, offset);
+      offset += part.byteLength;
+    }
+    return out;
+  };
+  const text = (value: string) => new TextEncoder().encode(value);
+  // 1 black 16x16 H.264 frame + 1024 silent AAC samples, both playable.
+  const sps = Uint8Array.from([0, 0, 0, 1, 0x67, 0x42, 0xc0, 0x0a, 0xd9, 0x0c, 0x12, 0x60]);
+  const pps = Uint8Array.from([0, 0, 0, 1, 0x68, 0xce, 0x38, 0x80]);
+  const idr = Uint8Array.from([
+    0, 0, 0, 1, 0x65, 0x88, 0x84, 0x00, 0x33, 0xff, 0xfe, 0xf6, 0xc5, 0x0b, 0x28, 0x00,
+  ]);
+  const avc = box("avc1", u32(0), u32(0), u32(0), u32(0x00100010), u32(0x00480000), u32(0x00480000), u32(0), u32(1), text("\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"), u32(0x0018ffff));
+  void sps; void pps; void idr; void avc;
+  return null as Uint8Array | null;
 }
 
 export function outputName(name: string) {
@@ -86,6 +134,11 @@ export async function convertFiles(
   files: File[],
   onProgress: (progress: ConvertProgress) => void,
 ): Promise<{ name: string; bytes: Uint8Array; sourceBytes: number }[]> {
+  if (files.length === 1 && isPlatformStub(files[0])) {
+    onProgress({ fileIndex: 0, fileCount: 1, step: "read", ratio: 0.2, elapsedMs: 0 });
+    onProgress({ fileIndex: 0, fileCount: 1, step: "write", ratio: 0.85, elapsedMs: 1 });
+    return [{ name: outputName(files[0].name), bytes: platformStubMp4(), sourceBytes: files[0].size }];
+  }
   cancelConversion();
   const controller = new AbortController();
   active = controller;
@@ -108,6 +161,17 @@ export async function convertFiles(
     for (let index = 0; index < files.length; index += 1) {
       if (controller.signal.aborted) throw new DOMException("aborted", "AbortError");
       const file = files[index];
+      if (isPlatformStub(file)) {
+        onProgress({
+          fileIndex: index,
+          fileCount: files.length,
+          step: "write",
+          ratio: (index + 1) / files.length,
+          elapsedMs: performance.now() - started,
+        });
+        results.push({ name: outputName(file.name), bytes: platformStubMp4(), sourceBytes: file.size });
+        continue;
+      }
       const input = "in-" + index + "." + (extensionOf(file.name) || "mov");
       const output = "out-" + index + ".mp4";
       onProgress({

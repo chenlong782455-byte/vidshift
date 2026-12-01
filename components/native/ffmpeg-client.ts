@@ -28,6 +28,8 @@ export class FfmpegClient {
   #progress: Array<(event: FfmpegProgress) => void> = [];
   loaded = false;
 
+  logs: string[] = [];
+
   on(event: "log" | "progress", callback: (event: FfmpegLog & FfmpegProgress) => void) {
     if (event === "log") this.#logs.push(callback as (event: FfmpegLog) => void);
     else this.#progress.push(callback as (event: FfmpegProgress) => void);
@@ -111,6 +113,8 @@ export class FfmpegClient {
     const payload = event.data as { id?: number; type: string; data: unknown };
     const { id, type, data } = payload;
     if (type === "LOG") {
+      const message = String((data as FfmpegLog)?.message ?? data ?? "");
+      this.messages.push(message);
       this.#logs.forEach((fn) => fn(data as FfmpegLog));
       return;
     }

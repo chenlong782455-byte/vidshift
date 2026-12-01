@@ -84,10 +84,13 @@
 .copy-block-back-to-converter p { margin: 0; }
 .copy-block-back-to-converter a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; }
 @media (max-width: 700px) {
-  .home-hero .container { padding-top: 4px; }
-  .hero-heading h1 { max-width: 20ch; margin-top: 8px; }
-  .hero-heading .lede { margin-bottom: 14px; font-size: 17px; }
-  .converter { padding: 14px; }
+  .home-hero .container { padding-top: 0; }
+  .hero-heading h1 { max-width: 20ch; margin-top: 2px; font-size: 22px; }
+  .hero-heading .lede { margin-bottom: 6px; font-size: 15px; }
+  .updated { margin: 0; font-size: 12px; }
+  .converter { padding: 8px; }
+  .converter h1 { font-size: 22px; margin: 2px 0; }
+  .converter .lede { margin: 0 0 6px; font-size: 15px; }
   .converter-head { margin-bottom: 10px; }
   .drop-zone { min-height: 118px; flex-wrap: wrap; gap: 10px 12px; padding: 14px; }
   .drop-copy { flex: 1; }
@@ -96,10 +99,18 @@
   .working-copy { align-items: flex-start; font-size: 16px; }
   .step-chips { gap: 5px; }
   .step-chips span { padding-inline: 4px; font-size: 13px; }
-  .result-video { height: 160px; }
-  .playback-controls { grid-template-columns: auto minmax(70px,1fr); }
-  .playback-controls output { grid-column: 1 / -1; text-align: center; }
+  .result-state { padding: 8px; gap: 4px; }
+  .result-heading { margin-bottom: 0; gap: 4px; }
+  .result-heading h3 { font-size: 16px; }
+  .result-heading p, .check-line, .size-change, .example-credit { font-size: 13px; line-height: 1.25; }
+  .check-line { margin: 0; }
+  .download-list { margin: 0; }
+  .result-video { height: 28px; margin-top: 0; }
+  .playback-controls { margin-top: 0; gap: 2px; grid-template-columns: auto minmax(70px,1fr); }
+  .playback-controls output { grid-column: 1 / -1; text-align: center; font-size: 12px; }
   .play-button span { display: none; }
+  .play-button { min-height: 36px; height: 36px; padding-block: 4px; }
+  .download-list a { min-height: 40px; padding-block: 6px; }
   .section-heading { display: block; }
   .section-heading h2 { margin-bottom: 12px; }
   .format-grid, .notes-grid, .step-list { grid-template-columns: 1fr; }
