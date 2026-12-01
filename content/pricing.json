@@ -1,0 +1,177 @@
+{
+  "title": "Vidshift Pricing: Free, Regular and Studio Plans",
+  "description": "Vidshift pricing: convert one file free, or pick Regular ($9/mo) or Studio ($19/mo) for batch queues up to 30 files, bigger files and more monthly sessions.",
+  "h1": "Vidshift pricing: Free, Regular and Studio",
+  "heroText": "Vidshift pricing is simple: one converter, free to try on the [home page](/), and two paid plans, Regular and Studio, that add batch queues, bigger files and more monthly sessions. Choose by how much you convert, not by features.",
+  "ctas": [
+    {
+      "label": "Try the free converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Pick by how much you convert; every paid plan is billed securely through Stripe and can be cancelled anytime.",
+      "items": [
+        {
+          "title": "Free: try it now",
+          "body": "The converter on the home page, no sign-in needed. One file per conversion."
+        },
+        {
+          "title": "Regular: most popular",
+          "body": "For an occasional batch: $1 your first month (new customers only), then $9/mo. Yearly: $7.50/mo billed $90, save 17%."
+        },
+        {
+          "title": "Studio: for heavy weeks",
+          "body": "For heavy converting weeks: $19/mo. Yearly: $15.83/mo billed $190, $38 less than paying monthly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What each plan adds",
+      "body": "Every plan returns the same MP4 output, H.264 video with AAC audio, so the choice is only about batch size and caps.",
+      "table": {
+        "caption": "Vidshift plans compared",
+        "columns": [
+          "What you get",
+          "Free",
+          "Regular",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files in one batch queue",
+              "1",
+              "10",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "batch-queue-size",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Largest single file",
+              "No plan cap",
+              "1,024 MB",
+              "2,048 MB"
+            ],
+            "status": "working",
+            "recordKey": "max-file-size",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Sessions per month",
+              "No monthly count",
+              "30",
+              "60"
+            ],
+            "status": "working",
+            "recordKey": "sessions-per-month",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Sign-in required",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "sign-in-required",
+            "observedAt": "2026-12-01"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on paying, cancelling and refunds; for anything else, [write through the contact form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a paid plan?",
+      "answer": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded, as the [terms of use](/terms/) spell out."
+    },
+    {
+      "question": "What happens when I use up a month's sessions?",
+      "answer": "The count resets at the start of each month, and there are no overage charges. If you hit the cap regularly, the next plan up gives you more sessions."
+    },
+    {
+      "question": "Can I switch between monthly and yearly billing?",
+      "answer": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel a paid plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up a month's sessions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The count resets at the start of each month, and there are no overage charges. If you hit the cap regularly, the next plan up gives you more sessions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch between monthly and yearly billing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Vidshift Terms of Use: Plans, Billing and Acceptable Use",
+  "description": "Vidshift terms of use: the browser converter service, acceptable use, plan renewal, cancellation and refunds, and the limits of what the site promises.",
+  "h1": "Vidshift terms of use",
+  "heroText": "These terms cover the Vidshift converter and its paid plans: what the service does, what you may convert, how billing, cancellation and refunds work, and the limits of what the site promises.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Vidshift converts MOV, MP4, M4V and WebM files to MP4 in your browser. The free converter handles one file per conversion; paid plans, described on the [pricing page](/pricing/), add batch queues and higher limits."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Convert only files you have the right to use. Do not use Vidshift for anything unlawful, and do not try to disrupt the service or reach other visitors' data."
+    },
+    {
+      "id": "billing",
+      "title": "Plans, renewal and refunds",
+      "body": "Paid plans are simple to leave; the points below are the whole policy.",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "Paid plans renew automatically each month or year until cancelled."
+        },
+        {
+          "title": "Cancellation",
+          "body": "Cancel any time from your account or through the [contact form](/contact/); the plan stays active until the paid period ends, and nothing further is charged."
+        },
+        {
+          "title": "Refunds",
+          "body": "If a paid plan fails to deliver what it promises and the problem cannot be fixed, the current billing period is refunded on request. Periods that worked as promised are not refunded."
+        },
+        {
+          "title": "Intro offer",
+          "body": "The $1 first month of Regular is for new customers only and renews at $9/mo."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Responsibility and liability",
+      "body": "The service is provided as it is. Because conversion runs on your device, keep your original files; Vidshift's liability is limited to what you paid for the current billing period."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "If these terms change, the new version is posted on this page, and continuing to use Vidshift after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}
