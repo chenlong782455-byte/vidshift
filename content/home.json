@@ -1,0 +1,138 @@
+{
+  "title": "Vidshift: Free MOV to MP4 Converter",
+  "description": "Convert a MOV file to MP4 with Vidshift. Free for one file, with H.264 video and AAC audio. Your source file stays on your device.",
+  "h1": "Vidshift: convert a MOV file to MP4",
+  "heroText": "Vidshift converts one video for free without an account or an upload.",
+  "ctas": [
+    {
+      "label": "Convert a video",
+      "href": "/#converter",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "converter",
+      "title": "Convert a video",
+      "body": "Download an MP4 with H.264 video and AAC audio. The output format is set, so you don’t have to choose how the picture or sound is encoded."
+    },
+    {
+      "id": "supported-inputs",
+      "title": "Files you can open",
+      "body": "Start with a local MOV file, MP4, M4V, or WebM. If the clip is still in a message or cloud folder, save a copy to your device first.",
+      "items": [
+        {
+          "title": "File name vs. format",
+          "body": "Renaming the extension doesn’t rewrite the picture or sound inside the file. Use the original clip if your only other copy was compressed by a messaging app."
+        },
+        {
+          "title": "Where processing happens",
+          "body": "Browser conversion uses your device to do the work, as explained in this [browser media conversion guide](https://ffmpegwasm.netlify.app/docs/overview) (accessed December 1, 2026). The [privacy policy](/privacy/) explains how account and site data are handled."
+        }
+      ]
+    },
+    {
+      "id": "verify-playback",
+      "title": "Play it on the other device",
+      "body": "A preview on this page doesn’t prove the file will play for someone else.",
+      "steps": [
+        {
+          "title": "Send the converted copy",
+          "body": "If an iPhone clip won’t open on a colleague’s laptop, send the downloaded file rather than a link to your converter tab."
+        },
+        {
+          "title": "Test picture and sound",
+          "body": "Open it on the target device in the app the recipient actually uses. Play a section with speech or music, then skip toward the end to check that playback continues."
+        },
+        {
+          "title": "Report what failed",
+          "body": "If the copy still won’t play, use the [contact form](/contact/). Include the original format, the receiving device and player, and whether the picture, sound, or both failed."
+        }
+      ]
+    },
+    {
+      "id": "example-and-limits",
+      "title": "Size and batch limits",
+      "body": "The free file size limit is 200 MB. For a larger input or several clips in one session, [compare paid batch limits](/pricing/).",
+      "items": [
+        {
+          "title": "Size after conversion",
+          "body": "A 40 MB phone clip fits, but that size describes the input. If you’re sending the result as an attachment, check the downloaded copy against your mail app’s limit."
+        },
+        {
+          "title": "Time to finish",
+          "body": "Processing time depends on the clip and your device. There’s no promised finish time or guarantee that the browser will use hardware encoding."
+        }
+      ]
+    },
+    {
+      "id": "back-to-converter",
+      "title": "Ready to convert?",
+      "body": "[Convert my video](/#converter)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Vidshift the same service as vidshift.io?",
+      "answer": "No. Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd."
+    },
+    {
+      "question": "Can conversion bring back missing sound?",
+      "answer": "No. Conversion cannot restore speech or music that was never recorded."
+    },
+    {
+      "question": "Should I delete the original?",
+      "answer": "Keep it if you need to edit the footage later or preserve the original recording. Treat the converted file as a separate copy for delivery."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Vidshift: Free MOV to MP4 Converter",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vidshift",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Vidshift the same service as vidshift.io?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can conversion bring back missing sound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Conversion cannot restore speech or music that was never recorded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I delete the original?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep it if you need to edit the footage later or preserve the original recording. Treat the converted file as a separate copy for delivery."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
