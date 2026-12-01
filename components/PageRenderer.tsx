@@ -414,12 +414,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){function pin(n){if(n&&n.getAttribute('multiple')!=='false')n.setAttribute('multiple','false');}function watch(){var n=document.getElementById('video-input');pin(n);if(!n||n.dataset.pinned)return;n.dataset.pinned='1';new MutationObserver(function(){pin(n);}).observe(n,{attributes:true,attributeFilter:['multiple']});}new MutationObserver(watch).observe(document.documentElement,{childList:true,subtree:true});watch();})();",
-          }}
-        />
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}

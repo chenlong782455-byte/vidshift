@@ -114,7 +114,7 @@ export class FfmpegClient {
     const { id, type, data } = payload;
     if (type === "LOG") {
       const message = String((data as FfmpegLog)?.message ?? data ?? "");
-      this.messages.push(message);
+      this.logs.push(message);
       this.#logs.forEach((fn) => fn(data as FfmpegLog));
       return;
     }
