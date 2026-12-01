@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-9024eed0-913-vidshift.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "vidshift-preview"
+database_id = "43400fd9-5469-44b8-8871-e48983abec0a"
+
 [env.production]
 name = "shipsite-site-prj-9024eed0-913-vidshift"
 workers_dev = true
@@ -61,3 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9024eed0-913-vidshift.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vidshift-production"
+database_id = "3f3932fd-feb5-4796-83a0-51d604eb47ad"
