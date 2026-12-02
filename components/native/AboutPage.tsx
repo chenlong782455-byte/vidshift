@@ -32,7 +32,7 @@ export function AboutPage({ config, content }: { config: SiteConfig; content: Pa
             ) : null}
           </header>
           <aside className="about-stub" aria-label="Vidshift">
-            <p className="about-stub-mark">VS</p>
+            <p className="about-stub-mark" aria-hidden="true">V</p>
             <p className="about-stub-title">Vidshift</p>
             <p>Independent site, run by its owner</p>
           </aside>
@@ -60,6 +60,7 @@ export function AboutPage({ config, content }: { config: SiteConfig; content: Pa
           {limits ? (
             <section className="about-section" id={limits.id} aria-labelledby={`${limits.id}-title`}>
               <h2 id={`${limits.id}-title`}>{limits.title}</h2>
+              {limits.body ? <p>{renderCopy(limits.body, limits.id)}</p> : null}
               {limits.items ? (
                 <div className="about-cards">
                   {limits.items.map((item) => (
@@ -76,6 +77,7 @@ export function AboutPage({ config, content }: { config: SiteConfig; content: Pa
           {leaves ? (
             <section className="about-section" id={leaves.id} aria-labelledby={`${leaves.id}-title`}>
               <h2 id={`${leaves.id}-title`}>{leaves.title}</h2>
+              {leaves.body ? <p>{renderCopy(leaves.body, leaves.id)}</p> : null}
               {leaves.items ? (
                 <ul className="about-not">
                   {leaves.items.map((item) => (
