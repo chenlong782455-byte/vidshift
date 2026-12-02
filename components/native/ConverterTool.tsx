@@ -401,7 +401,7 @@ export function ConverterTool({
 
       {files.length > 0 && phase !== "done" && <p className="output-promise">{t.toolOutputPromise}</p>}
 
-      {phase !== "working" && phase !== "done" && phase !== "limit" && (
+      {(files.length > 0 || phase === "idle") && phase !== "working" && phase !== "done" && phase !== "limit" && (
         <>
           <button
             type="button"

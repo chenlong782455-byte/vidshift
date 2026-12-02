@@ -152,11 +152,17 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               />
             </div>
             <div className="capability-actions">
-              <button className="button primary" type="submit" data-jtbd-action="send" disabled={state === "working"}>
+              <button className="button primary" type="submit" data-tool-primary data-jtbd-action="send" disabled={state === "working"}>
                 {state === "working" ? strings.contactSending : strings.contactSend}
               </button>
             </div>
-            <p id={statusId} data-shipsite-status data-tool-output role="status" aria-live="polite">
+            <p
+              id={statusId}
+              data-shipsite-status
+              role="status"
+              aria-live="polite"
+              {...(state === "success" ? { "data-tool-output": true, "data-state": "result" } : {})}
+            >
               {status}
             </p>
           </form>
