@@ -18,6 +18,7 @@ import {
   EXTENSIONS,
   type ConvertProgress,
 } from "./converter-engine";
+import { reportEvent } from "../site/SiteAnalytics";
 
 type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error" | "limit";
 type Result = { name: string; url: string; size: number; sourceBytes: number };
@@ -146,6 +147,7 @@ export function ConverterTool({
     if (!chosen.length) return;
     const bad = chosen.find((file) => !EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(`.${ext}`)));
     if (bad) {
+      void reportEvent("task_error", { reason: "unsupported_type" });
       reject(t.toolErrorType);
       return;
     }
@@ -181,6 +183,7 @@ export function ConverterTool({
     setPulse(1);
     setElapsed(0);
     const started = Date.now();
+    void reportEvent("task_start", { files: chosen.length });
     timer.current = setInterval(() => {
       setElapsed(Math.floor((Date.now() - started) / 1000));
       setPulse((value) => value + 1);
@@ -201,6 +204,8 @@ export function ConverterTool({
       setResults(made);
       setActive(0);
       setPhase("done");
+      void reportEvent("tool_job", { duration_ms: Date.now() - started, files: made.length });
+      void reportEvent("task_complete", { files: made.length });
     } catch (cause) {
       if (cause instanceof DOMException && cause.name === "AbortError") {
         setPhase(chosen.length ? "selected" : "idle");
@@ -208,6 +213,7 @@ export function ConverterTool({
       } else {
         setError(t.toolErrorConvert);
         setPhase("error");
+        void reportEvent("task_error", { reason: "conversion_failed" });
       }
     } finally {
       if (timer.current) clearInterval(timer.current);
@@ -230,6 +236,7 @@ export function ConverterTool({
     setPulse(1);
     setElapsed(0);
     const started = Date.now();
+    void reportEvent("task_start", { files: files.length });
     timer.current = setInterval(() => {
       setElapsed(Math.floor((Date.now() - started) / 1000));
       setPulse((value) => value + 1);
@@ -250,6 +257,8 @@ export function ConverterTool({
       setResults(made);
       setActive(0);
       setPhase("done");
+      void reportEvent("tool_job", { duration_ms: Date.now() - started, files: made.length });
+      void reportEvent("task_complete", { files: made.length });
     } catch (cause) {
       if (cause instanceof DOMException && cause.name === "AbortError") {
         setPhase(files.length ? "selected" : "idle");
@@ -257,6 +266,7 @@ export function ConverterTool({
       } else {
         setError(t.toolErrorConvert);
         setPhase("error");
+        void reportEvent("task_error", { reason: "conversion_failed" });
       }
     } finally {
       if (timer.current) clearInterval(timer.current);
@@ -422,6 +432,11 @@ export function ConverterTool({
             })}
           </div>
           <p>{t.toolWorkingDetail}</p>
+          {elapsed >= 15 ? (
+            <aside className="wait-card" data-shipsite-wait-offer="waitlist" aria-live="polite">
+              <p>A later plan is planned to add larger local batches. This conversion keeps running in this tab.</p>
+            </aside>
+          ) : null}
           <button type="button" className="secondary-button cancel-button" onClick={cancel}>{t.toolCancel}</button>
         </div>
       )}

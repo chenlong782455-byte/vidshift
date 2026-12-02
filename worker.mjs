@@ -19,7 +19,7 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, handleEvents } from "./backend/api.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -169,6 +169,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const wasm = await assembledWasm(request, env, ctx);
     if (wasm) return wasm;
+    const events = await handleEvents(request, env);
+    if (events) return events;
     const api = await handleApi(request, env);
     const response = api ?? await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
