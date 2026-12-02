@@ -5,6 +5,21 @@
   "heroText": "Choose one local video. Vidshift rewrites it as an MP4 with H.264 video and AAC audio, then you download the new file.",
   "sections": [
     {
+      "id": "supported-inputs",
+      "title": "Files you can open",
+      "body": "Start with a local MOV file, MP4, M4V, or WebM. If the clip is still in a message or cloud folder, save a copy to your device first.",
+      "items": [
+        {
+          "title": "File name vs. format",
+          "body": "Renaming the extension doesn’t rewrite the picture or sound inside the file. Use the original clip if your only other copy was compressed by a messaging app."
+        },
+        {
+          "title": "Where processing happens",
+          "body": "Browser conversion uses your device to do the work, as explained in this [browser media conversion guide](https://ffmpegwasm.netlify.app/docs/overview) (accessed December 1, 2026)."
+        }
+      ]
+    },
+    {
       "id": "what-you-get",
       "title": "What the MP4 contains",
       "body": "The converter writes a new MP4 with H.264 video and AAC audio. It does not just rename the file. A phone that refused the original MOV can open this MP4 because both tracks use codecs almost every player already has. The picture size and length stay close to the source. After the download, play the file on the device that could not open it and check the picture, the sound, and whether they stay in sync. If that device still refuses the file, convert once more from the original rather than renaming the download."
@@ -22,7 +37,7 @@
     {
       "id": "example-and-limits",
       "title": "Size and batch limits",
-      "body": "The sample is \"Big Buck Bunny trailer\" under a Creative Commons Attribution license: https://peach.blender.org/. The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
+      "body": "The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
     },
     {
       "id": "back-to-converter",
