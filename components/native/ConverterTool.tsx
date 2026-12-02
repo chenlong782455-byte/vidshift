@@ -403,15 +403,17 @@ export function ConverterTool({
 
       {(files.length > 0 || phase === "idle") && phase !== "working" && phase !== "done" && phase !== "limit" && (
         <>
-          <button
-            type="button"
-            data-tool-primary
-            data-jtbd-action="convert"
-            className="primary-button"
-            onClick={() => void start()}
-          >
-            {primary}
-          </button>
+          <div className="capability-actions">
+            <button
+              type="button"
+              data-tool-primary
+              data-jtbd-action="convert"
+              className="button primary primary-button"
+              onClick={() => void start()}
+            >
+              {primary}
+            </button>
+          </div>
           {hint && <p className="input-hint" role="status">{hint}</p>}
         </>
       )}
