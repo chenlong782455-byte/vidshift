@@ -42,8 +42,31 @@
 .legal-layout { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 72ch); gap: 28px; align-items: start; }
 .legal-heading, .about-heading { grid-column: 1 / -1; }
 .legal-summary { position: sticky; top: 84px; }
-.about-ledger { display: grid; gap: 22px; }
-.about-section { max-width: 72ch; margin-inline: auto; }
+.about-main { padding-bottom: var(--space-section); }
+.about-ticket { display: grid; gap: 22px; padding-block: 28px 8px; }
+.about-heading { padding: 0; background: transparent; }
+.about-stub { display: grid; gap: 6px; align-content: start; padding: 22px; background: #082d22; border-radius: 12px; }
+p.about-stub-mark { margin: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--accent); color: #1a1208; font-weight: 800; }
+.about-stub-title { margin: 8px 0 0; font-family: var(--heading-font); font-size: 28px; }
+.about-stub p { margin: 0; color: #d7c7a4; }
+.about-stub p.about-stub-mark { color: #1a1208; }
+.about-heading h1 { max-width: 18ch; }
+.about-heading .lede { max-width: 62ch; }
+.about-heading .primary-button { margin-top: 8px; }
+.about-kicker { margin: 0; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.about-section { display: grid; gap: 12px; }
+.about-section > p { max-width: 68ch; margin: 0; }
+.about-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.about-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; padding: 14px; background: #0c3d2e; border-radius: 10px; }
+.about-step-index { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--accent); color: #1a1208; font-family: var(--heading-font); font-size: 22px; }
+.about-steps h3, .about-card h3, .about-not h3 { margin: 0 0 6px; font-size: 20px; }
+.about-steps p, .about-card p, .about-not p { margin: 0; }
+.about-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.about-card { padding: 16px; background: #0c3d2e; border-radius: 10px; border-top: 4px solid var(--accent); }
+.about-not { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.about-not li { margin: 0; padding: 14px 16px; background: #0c3d2e; border-left: 4px solid var(--accent); border-radius: 8px; }
+.about-who { max-width: none; }
+.about-section a { color: var(--accent); text-underline-offset: 3px; }
 .signin-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
 .ticket-stub { display: grid; place-items: center; min-height: 88px; background: var(--accent); color: #1a1208; font-family: var(--display); font-size: 28px; border-radius: 8px; }
 .google-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; border-radius: 8px; background: #f4efe4; color: #1a1208; font-weight: 700; text-decoration: none; }
@@ -51,8 +74,14 @@
 .account-summary { display: grid; gap: 8px; }
 .step-list { margin: 0; padding-left: 1.2em; }
 .step-list li { margin: 0 0 10px; }
+@media (min-width: 801px) {
+  .about-ticket { grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.6fr); }
+  .about-heading { grid-column: 1; }
+  .about-stub { grid-column: 2; grid-row: 1; }
+  .about-section { grid-column: 1 / -1; }
+}
 @media (max-width: 800px) {
-  .tier-grid, .contact-layout, .signin-layout, .legal-layout, .notes-grid, .legal-points { grid-template-columns: 1fr; }
+  .tier-grid, .contact-layout, .signin-layout, .legal-layout, .notes-grid, .legal-points, .about-steps, .about-cards { grid-template-columns: 1fr; }
   .price-line strong { font-size: 40px; }
   .signin-card { grid-template-columns: 1fr; }
   .legal-summary { position: static; }
