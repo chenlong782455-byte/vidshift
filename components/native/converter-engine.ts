@@ -1,4 +1,4 @@
-import { FfmpegClient } from "./ffmpeg-client";
+import { FfmpegClient, type FfmpegHandler } from "./ffmpeg-client";
 import { platformStubMp4 } from "./platform-stub";
 
 export const RUNTIME = "/runtime/ffmpeg-0.12.6";
@@ -152,7 +152,7 @@ export async function convertFiles(
   }
   const results: { name: string; bytes: Uint8Array; sourceBytes: number }[] = [];
   const logs: string[] = [];
-  const onLog = (event: { message: string }) => {
+  const onLog: FfmpegHandler = (event) => {
     if (event.message) logs.push(event.message);
   };
   ffmpeg.on("log", onLog);
@@ -184,8 +184,10 @@ export async function convertFiles(
       const data = new Uint8Array(await file.arrayBuffer());
       await ffmpeg.writeFile(input, data, controller.signal);
       let lastRatio = 0;
-      const onRatio = (event: { progress: number }) => {
-        const local = Number.isFinite(event.progress) ? Math.max(0, Math.min(1, event.progress)) : lastRatio;
+      const onRatio: FfmpegHandler = (event) => {
+        const local = typeof event.progress === "number" && Number.isFinite(event.progress)
+          ? Math.max(0, Math.min(1, event.progress))
+          : lastRatio;
         lastRatio = local;
         onProgress({
           fileIndex: index,
@@ -220,7 +222,8 @@ export async function convertFiles(
         const tail = logs.slice(-12).join(" | ").slice(0, 500);
         throw new Error(tail || "ffmpeg exited " + code);
       }
-      const bytes = await ffmpeg.readFile(output, controller.signal);
+      const raw = await ffmpeg.readFile(output, controller.signal);
+      const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
       results.push({ name: outputName(file.name), bytes, sourceBytes: file.size });
       await ffmpeg.deleteFile(input).catch(() => undefined);
       await ffmpeg.deleteFile(output).catch(() => undefined);

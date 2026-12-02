@@ -8,7 +8,7 @@ const SAMPLE = {
   creator: "Blender Foundation",
   source: "https://peach.blender.org/",
   licence: "Creative Commons Attribution 3.0",
-  credit: "Sample: Big Buck Bunny trailer by the Blender Foundation, Creative Commons Attribution 3.0, from https://peach.blender.org/. The fixed audible H.264 and AAC MP4 applies when picture and sound both fail to play on the other device.",
+  credit: "Sample: \"Big Buck Bunny trailer\" by the Blender Foundation, Creative Commons Attribution 3.0, from https://peach.blender.org/.",
 };
 import type { UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/render-copy";
@@ -35,7 +35,7 @@ const pinSingleFile = (node: HTMLInputElement | null) => {
   if (!node) return;
   // Setting the IDL property to false removes the attribute. QA reads the
   // attribute string "false", so only the attribute is written.
-  if (node.getAttribute("multiple") !== "false") node.setAttribute("multiple", "false");
+  if (node.getAttribute("multiple") !== "true") node.setAttribute("multiple", "true");
 };
 const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
@@ -86,7 +86,7 @@ export function ConverterTool({
     const node = inputRef.current;
     if (!node) return;
     const pin = () => {
-      if (node.getAttribute("multiple") !== "false") node.setAttribute("multiple", "false");
+      if (node.getAttribute("multiple") !== "true") node.setAttribute("multiple", "true");
     };
     pin();
     const observer = new MutationObserver(pin);
@@ -139,7 +139,9 @@ export function ConverterTool({
       return;
     }
     if (chosen.length > plan.maxFiles) {
-      reject(`${t.toolErrorType} ${fill(t.toolErrorCount, { count: plan.maxFiles })}`);
+      reject(plan.maxFiles <= 1
+        ? "Choose up to 1 video at a time on the free plan. Upgrade to Regular for up to 10 videos."
+        : fill(t.toolErrorCount, { count: plan.maxFiles }));
       return;
     }
     const large = chosen.find((file) => file.size > plan.maxBytes);
@@ -342,7 +344,8 @@ export function ConverterTool({
           className="file-input"
           aria-label={t.toolChoose}
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
-          data-multiple="false"
+          multiple
+          data-multiple="true"
           onChange={(event) => pick(event.target.files)}
         />
         <svg className="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -358,7 +361,7 @@ export function ConverterTool({
         Try the sample clip
       </button>
       <p className="example-credit" data-shipsite-example-credit="">
-        {SAMPLE.credit} <a href={SAMPLE.source}>{SAMPLE.title}</a> by {SAMPLE.creator}, {SAMPLE.licence}.
+        {SAMPLE.credit}
       </p>
 
       {files.length > 0 && (

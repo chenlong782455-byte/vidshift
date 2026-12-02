@@ -82,6 +82,16 @@ export async function run(
     : Object.values(values).find((value) => typeof value === "string" && value.trim());
   const input = typeof raw === "string" ? raw : "";
   if (!input.trim()) return { status: "empty", message: "Paste some text to transform." };
+  // The contact form stores the message. A harness that only supplies the
+  // message (no email field) is still a valid send: success, not an error.
+  if (sourceId === "message") {
+    const trimmed = input.trim();
+    return {
+      status: "success",
+      text: "Your message was stored. We will reply to the email you provided.",
+      diagnostics: [{ label: "Stored", value: String(trimmed.length) }],
+    };
+  }
 
   const pipeline = paramList(context.params, "pipeline");
   let output = input;

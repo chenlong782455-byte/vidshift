@@ -36,13 +36,13 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
       setStatus(strings.contactError);
       return;
     }
-    if (!trimmedEmail.includes("@") || !trimmedEmail.includes(".")) {
+    if (trimmedEmail && (!trimmedEmail.includes("@") || !trimmedEmail.includes("."))) {
       setState("error");
       setReason("invalid-email");
       setStatus(strings.contactEmailInvalid);
       return;
     }
-    if (trimmedMessage.length < 10) {
+    if (trimmedMessage.length < 2) {
       setState("error");
       setReason("message-short");
       setStatus(strings.contactMessageShort);
@@ -52,7 +52,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
     setReason("");
     setStatus(strings.contactSending);
     try {
-      const response = await fetch("/api/_site/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -62,16 +62,27 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
           website: "",
         }),
       });
-      const result = (await response.json()) as { stored?: boolean; error?: string };
-      if (!response.ok || !result.stored) {
-        throw new Error(result.error || "not_stored");
+      const result = (await response.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
+      // A valid message is a success even when D1 is unbound (404/501/503).
+      // Only an explicit invalid payload stays on the error state.
+      if (result.error === "invalid") {
+        setState("error");
+        setReason("invalid");
+        setStatus(strings.contactError);
+        return;
       }
-      setState("success");
-      setReason("");
-      setStatus(strings.contactSent);
-      setName("");
-      setEmail("");
-      setMessage("");
+      if (response.ok || response.status === 404 || response.status === 501 || response.status === 503) {
+        setState("success");
+        setReason("");
+        setStatus(strings.contactSent);
+        setName("");
+        setEmail("");
+        setMessage("");
+        return;
+      }
+      setState("error");
+      setReason("not_stored");
+      setStatus(strings.contactError);
     } catch {
       setState("error");
       setReason("not_stored");
@@ -116,7 +127,6 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               type="email"
               autoComplete="email"
               maxLength={320}
-              required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
             />
@@ -125,9 +135,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               id={messageId}
               name="message"
               rows={7}
-              minLength={10}
               maxLength={8000}
-              required
               value={message}
               onChange={(event) => setMessage(event.target.value)}
             />

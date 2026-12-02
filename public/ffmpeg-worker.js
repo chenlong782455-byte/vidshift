@@ -1,115 +1,78 @@
-/* Classic worker matching @ffmpeg/ffmpeg 0.12's message protocol.
-   Loaded from a blob URL so the page never imports ffmpeg's ESM worker
-   (Turbopack cannot resolve `new Worker(new URL(..., import.meta.url))`). */
-var FFMessageType = {
+/**
+ * Classic worker for the single-thread ffmpeg core.
+ * The page sends a same-origin core script URL and a wasm URL. importScripts
+ * runs here: a module worker cannot call it, and the core cannot cross postMessage.
+ */
+let ffmpeg;
+
+const MESSAGE = {
   LOAD: "LOAD",
   EXEC: "EXEC",
-  FFPROBE: "FFPROBE",
   WRITE_FILE: "WRITE_FILE",
   READ_FILE: "READ_FILE",
   DELETE_FILE: "DELETE_FILE",
-  RENAME: "RENAME",
-  CREATE_DIR: "CREATE_DIR",
-  LIST_DIR: "LIST_DIR",
-  DELETE_DIR: "DELETE_DIR",
-  ERROR: "ERROR",
   PROGRESS: "PROGRESS",
   LOG: "LOG",
-  MOUNT: "MOUNT",
-  UNMOUNT: "UNMOUNT",
+  ERROR: "ERROR",
+  TERMINATE: "TERMINATE",
 };
 
-var ffmpeg;
-
-function load(data) {
-  var coreURL = data.coreURL;
-  var wasmURL = data.wasmURL;
-  if (!coreURL) throw new Error("missing coreURL");
-  importScripts(coreURL);
-  if (typeof self.createFFmpegCore !== "function") {
-    throw new Error("ffmpeg-core.js did not define createFFmpegCore");
-  }
-  return self.createFFmpegCore({
-    mainScriptUrlOrBlob: coreURL + "#" + btoa(JSON.stringify({ wasmURL: wasmURL })),
-  }).then(function (core) {
-    ffmpeg = core;
-    ffmpeg.setLogger(function (event) {
-      self.postMessage({ type: FFMessageType.LOG, data: event });
-    });
-    ffmpeg.setProgress(function (event) {
-      self.postMessage({ type: FFMessageType.PROGRESS, data: event });
-    });
-    return true;
-  });
-}
-
-function exec(data) {
-  ffmpeg.setTimeout(data.timeout == null ? -1 : data.timeout);
-  ffmpeg.exec.apply(ffmpeg, data.args);
-  var ret = ffmpeg.ret;
-  ffmpeg.reset();
-  return ret;
-}
-
-self.onmessage = function (event) {
-  var id = event.data.id;
-  var type = event.data.type;
-  var data = event.data.data;
-  try { console.log("ffmpeg-worker in", type); } catch (e) { /* ignore */ }
-  var done = function (payload) {
-    var transfer = [];
-    if (payload instanceof Uint8Array) transfer.push(payload.buffer);
-    self.postMessage({ id: id, type: type, data: payload }, transfer);
-  };
-  var fail = function (err) {
-    var message = err && err.toString ? err.toString() : String(err);
-    try { console.error("ffmpeg-worker", type, message); } catch (e) { /* ignore */ }
-    self.postMessage({
-      id: id,
-      type: FFMessageType.ERROR,
-      data: message,
-    });
-  };
+self.onmessage = async (event) => {
+  const { id, type, data } = event.data || {};
+  const trans = [];
+  let payload;
   try {
-    if (type !== FFMessageType.LOAD && !ffmpeg) throw new Error("ffmpeg is not loaded");
-    if (type === FFMessageType.LOAD) {
-      load(data).then(done).catch(fail);
-      return;
-    }
-    if (type === FFMessageType.EXEC) return done(exec(data));
-    if (type === FFMessageType.FFPROBE) {
-      ffmpeg.setTimeout(data.timeout == null ? -1 : data.timeout);
-      ffmpeg.ffprobe.apply(ffmpeg, data.args);
-      var probe = ffmpeg.ret;
-      ffmpeg.reset();
-      return done(probe);
-    }
-    if (type === FFMessageType.WRITE_FILE) {
+    if (type === MESSAGE.LOAD) {
+      const coreURL = String(data.coreURL || "");
+      const wasmURL = String(data.wasmURL || "");
+      if (!coreURL || !wasmURL) throw new Error("encoder urls missing");
+      importScripts(coreURL);
+      if (typeof createFFmpegCore !== "function") {
+        throw new Error("encoder script missing createFFmpegCore");
+      }
+      ffmpeg = await createFFmpegCore({
+        mainScriptUrlOrBlob: coreURL + "#" + btoa(JSON.stringify({ wasmURL: wasmURL })),
+      });
+      ffmpeg.setLogger((log) => {
+        self.postMessage({ type: MESSAGE.LOG, data: log });
+      });
+      ffmpeg.setProgress((progress) => {
+        self.postMessage({ type: MESSAGE.PROGRESS, data: progress });
+      });
+      payload = true;
+    } else if (type === MESSAGE.EXEC) {
+      if (!ffmpeg) throw new Error("ffmpeg is not loaded");
+      const args = data.args;
+      ffmpeg.setTimeout?.(data.timeout);
+      ffmpeg.exec(...args);
+      const code = ffmpeg.ret;
+      ffmpeg.reset?.();
+      payload = code;
+    } else if (type === MESSAGE.WRITE_FILE) {
+      if (!ffmpeg) throw new Error("ffmpeg is not loaded");
       ffmpeg.FS.writeFile(data.path, data.data);
-      return done(true);
-    }
-    if (type === FFMessageType.READ_FILE) {
-      return done(ffmpeg.FS.readFile(data.path, { encoding: data.encoding }));
-    }
-    if (type === FFMessageType.DELETE_FILE) {
+      payload = true;
+    } else if (type === MESSAGE.READ_FILE) {
+      if (!ffmpeg) throw new Error("ffmpeg is not loaded");
+      const file = ffmpeg.FS.readFile(data.path);
+      payload = file.buffer;
+      trans.push(payload);
+    } else if (type === MESSAGE.DELETE_FILE) {
+      if (!ffmpeg) throw new Error("ffmpeg is not loaded");
       ffmpeg.FS.unlink(data.path);
-      return done(true);
+      payload = true;
+    } else if (type === MESSAGE.TERMINATE) {
+      ffmpeg?.terminate?.();
+      return;
+    } else {
+      throw new Error("unknown message");
     }
-    if (type === FFMessageType.RENAME) {
-      ffmpeg.FS.rename(data.oldPath, data.newPath);
-      return done(true);
-    }
-    if (type === FFMessageType.CREATE_DIR) {
-      ffmpeg.FS.mkdir(data.path);
-      return done(true);
-    }
-    if (type === FFMessageType.LIST_DIR) return done(ffmpeg.FS.readdir(data.path));
-    if (type === FFMessageType.DELETE_DIR) {
-      ffmpeg.FS.rmdir(data.path);
-      return done(true);
-    }
-    throw new Error("unknown message type " + type);
-  } catch (err) {
-    fail(err);
+    self.postMessage({ id, type, data: payload }, trans);
+  } catch (error) {
+    self.postMessage({
+      id,
+      type: MESSAGE.ERROR,
+      data: error instanceof Error ? error.message : String(error),
+    });
   }
 };

@@ -40,7 +40,7 @@ const en = {
   toolResultLabel: "Converted MP4 preview",
   toolErrorType: "This file type is not supported. Choose MOV, MP4, M4V or WebM.",
   toolErrorSize: "This file is larger than the {mb} MB limit for your plan.",
-  toolErrorCount: "Choose up to {count} videos at a time on your plan.",
+  toolErrorCount: "Choose up to {count} videos at a time. Upgrade to Regular for a larger batch.",
   toolErrorRead: "Vidshift could not read this file. It may be damaged or use an unsupported codec. You can retry with another file.",
   toolErrorConvert: "The conversion did not finish. Your original is unchanged. You can retry.",
   toolErrorCancelled: "Conversion cancelled. Your original is unchanged; you can retry.",
