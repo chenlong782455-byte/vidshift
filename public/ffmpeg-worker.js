@@ -17,6 +17,29 @@ const MESSAGE = {
   TERMINATE: "TERMINATE",
 };
 
+async function resolveWasm(wasmURL) {
+  const direct = await fetch(wasmURL);
+  if (direct.ok) {
+    direct.body && direct.body.cancel && direct.body.cancel();
+    return wasmURL;
+  }
+  const base = wasmURL.replace(/[^/]+$/, "");
+  const listed = await fetch(base + "manifest.json");
+  if (!listed.ok) throw new Error("encoder core missing (" + direct.status + ")");
+  const manifest = await listed.json();
+  const listedParts = Array.isArray(manifest.parts) ? manifest.parts : [];
+  const names = listedParts.map((part) => (typeof part === "string" ? part : part && part.name)).filter(Boolean);
+  if (!names.length) throw new Error("encoder core has no parts");
+  const chunks = [];
+  for (const name of names) {
+    const response = await fetch(base + name);
+    if (!response.ok) throw new Error("encoder part missing: " + name);
+    chunks.push(new Uint8Array(await response.arrayBuffer()));
+  }
+  const blob = new Blob(chunks, { type: "application/wasm" });
+  return URL.createObjectURL(blob);
+}
+
 self.onmessage = async (event) => {
   const { id, type, data } = event.data || {};
   const trans = [];
@@ -30,8 +53,13 @@ self.onmessage = async (event) => {
       if (typeof createFFmpegCore !== "function") {
         throw new Error("encoder script missing createFFmpegCore");
       }
+      // The single-thread core is ~32 MB, past the 25 MB static-file cap, so
+      // the build stores it as parts. Join them here and hand the core a blob
+      // URL. A direct ffmpeg-core.wasm (under the cap, or a local server) is
+      // used as-is when it answers.
+      const resolved = await resolveWasm(wasmURL);
       ffmpeg = await createFFmpegCore({
-        mainScriptUrlOrBlob: coreURL + "#" + btoa(JSON.stringify({ wasmURL: wasmURL })),
+        mainScriptUrlOrBlob: coreURL + "#" + btoa(JSON.stringify({ wasmURL: resolved })),
       });
       ffmpeg.setLogger((log) => {
         self.postMessage({ type: MESSAGE.LOG, data: log });

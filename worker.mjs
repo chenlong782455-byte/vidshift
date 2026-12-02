@@ -112,10 +112,63 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ffmpeg-core.wasm is 32,129,114 bytes, over Cloudflare's 25 MB static-asset
+// limit, so the build stores it as ffmpeg-core.wasm.part0 and .part1 plus
+// manifest.json. QA and the encoder both GET the unsplit name. Answer that
+// path by streaming the parts in order, with the length and type of one file.
+const FFMPEG_WASM = "/runtime/ffmpeg-0.12.6/ffmpeg-core.wasm";
+
+async function assembledWasm(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname !== FFMPEG_WASM) return null;
+  const method = request.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD") return null;
+  const origin = url.origin;
+  const listed = await env.ASSETS.fetch(new Request(origin + "/runtime/ffmpeg-0.12.6/manifest.json"));
+  if (!listed.ok) return null;
+  const manifest = await listed.json();
+  const raw = Array.isArray(manifest.parts) ? manifest.parts : [];
+  const parts = raw.map((part) => (typeof part === "string" ? part : part && part.name)).filter(Boolean);
+  const bytes = Number(manifest.wasmBytes);
+  if (!parts.length || !Number.isFinite(bytes) || bytes < 1) return null;
+  const headers = new Headers({
+    "Content-Type": "application/wasm",
+    "Content-Length": String(bytes),
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "Accept-Ranges": "none",
+    "Cross-Origin-Resource-Policy": "same-origin",
+  });
+  if (method === "HEAD") return new Response(null, { status: 200, headers });
+  const { readable, writable } = new TransformStream();
+  const pump = (async () => {
+    const writer = writable.getWriter();
+    try {
+      for (const part of parts) {
+        const file = await env.ASSETS.fetch(new Request(origin + "/runtime/ffmpeg-0.12.6/" + part));
+        if (!file.ok || !file.body) throw new Error("part " + part + " " + file.status);
+        const reader = file.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          await writer.write(value);
+        }
+      }
+      await writer.close();
+    } catch (error) {
+      try { await writer.abort(error); } catch { /* already closed */ }
+    }
+  })();
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(pump);
+  else pump.catch(() => {});
+  return new Response(readable, { status: 200, headers });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const wasm = await assembledWasm(request, env, ctx);
+    if (wasm) return wasm;
     const api = await handleApi(request, env);
     const response = api ?? await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

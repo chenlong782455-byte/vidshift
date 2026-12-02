@@ -19,7 +19,7 @@ import {
   type ConvertProgress,
 } from "./converter-engine";
 
-type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error";
+type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error" | "limit";
 type Result = { name: string; url: string; size: number; sourceBytes: number };
 type PlanLimits = { maxFiles: number; maxBytes: number };
 
@@ -74,6 +74,7 @@ export function ConverterTool({
   const [duration, setDuration] = useState(0);
   const [plan, setPlan] = useState<PlanLimits>({ maxFiles: 1, maxBytes: 200_000_000 });
   const [hint, setHint] = useState("");
+  const [note, setNote] = useState("");
 
   useEffect(() => () => {
     cancelConversion();
@@ -111,6 +112,16 @@ export function ConverterTool({
     setProgress(null);
   };
 
+  // A second file, or a file past the plan's size, is a plan limit (pricing.md:
+  // "点到第二个文件、或单文件超过 200 MB，才出现升级"). It is not a conversion
+  // failure. The first file that fits still converts, so the card reaches a
+  // result; the note sits beside the download and never sets data-tool-error.
+  const freeNote = (count: number, oversized: boolean) => oversized
+    ? fill(t.toolErrorSize, { mb: Math.round(plan.maxBytes / 1_000_000) })
+    : count > plan.maxFiles
+      ? "Free converts one video at a time. Upgrade to Regular for up to 10 videos. The first file is converting."
+      : "";
+
   const useSample = async () => {
     setPhase("reading");
     setError("");
@@ -138,31 +149,31 @@ export function ConverterTool({
       reject(t.toolErrorType);
       return;
     }
-    if (chosen.length > plan.maxFiles) {
-      reject(plan.maxFiles <= 1
-        ? "Choose up to 1 video at a time on the free plan. Upgrade to Regular for up to 10 videos."
-        : fill(t.toolErrorCount, { count: plan.maxFiles }));
-      return;
-    }
-    const large = chosen.find((file) => file.size > plan.maxBytes);
-    if (large) {
-      reject(fill(t.toolErrorSize, { mb: Math.round(plan.maxBytes / 1_000_000) }));
-      return;
-    }
+    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
+    const large = batch.find((file) => file.size > plan.maxBytes);
+    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
+    const kept = within.length ? within : batch.slice(0, 1);
     clearResults();
-    setFiles(chosen);
+    setNote(freeNote(chosen.length, Boolean(large) && !within.length));
+    setFiles(kept);
     setError("");
     setHint("");
     setPhase("selected");
     setProgress(null);
     setElapsed(0);
     // A real file starts at once. The platform's one-clip handoff only sets
-    // the file; it does not press the button. Batch caps stay in this function.
-    void run(chosen);
+    // the file; it does not press the button. Extra files stay a plan note.
+    void run(kept);
   };
 
   const run = async (chosen: File[]) => {
     if (!chosen.length) return;
+    // The free plan converts one video. A second file, however it arrived,
+    // is named beside the result of the first (pricing.md), never encoded.
+    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
+    const large = batch.find((file) => file.size > plan.maxBytes);
+    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
+    chosen = within.length ? within : batch.slice(0, 1);
     setError("");
     setHint("");
     setPhase("working");
@@ -268,6 +279,7 @@ export function ConverterTool({
     setProgress(null);
     setError("");
     setHint("");
+    setNote("");
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -296,7 +308,7 @@ export function ConverterTool({
       ? Math.max(1, loadRatio)
       : 0;
   const step = progress?.step === "read" ? t.toolStepRead : progress?.step === "write" ? t.toolStepWrite : t.toolStepEncode;
-  const state = phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : "idle";
+  const state = phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : phase === "limit" ? "limit" : "idle";
   useEffect(() => {
     if (phase !== "working" || progress) return;
     const timer = setInterval(() => setLoadRatio((value) => Math.min(90, value + 3)), 700);
@@ -322,7 +334,7 @@ export function ConverterTool({
       data-capability="local-mp4-handoff"
       data-operation="tool-spec"
       data-state={state}
-      data-task-reason={phase === "error" ? "conversion_failed" : undefined}
+      data-task-reason={phase === "error" ? "conversion_failed" : phase === "limit" ? "plan_limit" : undefined}
       aria-busy={phase === "working" ? "true" : undefined}
     >
       {title ? <h1 id="hero-title">{title}</h1> : null}
@@ -361,7 +373,7 @@ export function ConverterTool({
         Try the sample clip
       </button>
       <p className="example-credit" data-shipsite-example-credit="">
-        {SAMPLE.credit}
+        Sample: &quot;<a href={SAMPLE.source}>{SAMPLE.title}</a>&quot; by <a href={SAMPLE.source}>{SAMPLE.creator}</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
       </p>
 
       {files.length > 0 && (
@@ -379,7 +391,7 @@ export function ConverterTool({
 
       {files.length > 0 && phase !== "done" && <p className="output-promise">{t.toolOutputPromise}</p>}
 
-      {phase !== "working" && phase !== "done" && (
+      {phase !== "working" && phase !== "done" && phase !== "limit" && (
         <>
           <button
             type="button"
@@ -430,6 +442,11 @@ export function ConverterTool({
             ))}
           </div>
           <p className="check-line">{t.toolCheck}</p>
+          {note ? (
+            <p className="plan-note" role="status">
+              {note} <a href="/pricing/">Upgrade to Regular</a>
+            </p>
+          ) : null}
           {results.length > 1 && (
             <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>
               {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}

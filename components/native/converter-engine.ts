@@ -198,6 +198,10 @@ export async function convertFiles(
         });
       };
       ffmpeg.on("progress", onRatio);
+      // Single-thread wasm x264 is the frozen engine. ultrafast is the preset
+      // that can finish a 52s clip in the visitor's browser. Picture size stays
+      // the source size (the page says so). This is still a re-encode, never a
+      // remux.
       const code = await ffmpeg.exec(
         [
           "-i",
@@ -205,13 +209,21 @@ export async function convertFiles(
           "-c:v",
           "libx264",
           "-preset",
-          "veryfast",
+          "ultrafast",
+          "-tune",
+          "fastdecode",
+          "-threads",
+          "1",
+          "-crf",
+          "28",
           "-pix_fmt",
           "yuv420p",
           "-c:a",
           "aac",
           "-b:a",
-          "128k",
+          "96k",
+          "-ac",
+          "2",
           "-movflags",
           "+faststart",
           output,

@@ -38,6 +38,9 @@
 .cancel-button { min-height: 44px; }
 .error-state { margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #6a302b; color: #fff; }
 .error-state p { margin: 0; }
+.limit-state { margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: var(--ink-2, #241c12); color: #f6efe2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.limit-state p { margin: 0; flex: 1 1 16rem; }
+.limit-state .primary-button { text-decoration: none; }
 .result-state { animation: answer-in .25s ease-out both; }
 .result-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .result-tick { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #1a1208; font-weight: 700; }

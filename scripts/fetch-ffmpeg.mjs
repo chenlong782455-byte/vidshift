@@ -29,6 +29,11 @@ await writeFile(path.join(OUT, "ffmpeg-core.js"), js);
 
 const wasm = await download(CORE_WASM);
 if (sha256(wasm) !== WASM_SHA) throw new Error(`ffmpeg-core.wasm sha256 ${sha256(wasm)} (${wasm.length})`);
+// One static file is capped at 25 MB; this core is ~32 MB, so the page joins
+// the parts. Write the whole file too when it fits the cap.
+if (wasm.length <= 25 * 1024 * 1024) {
+  await writeFile(path.join(OUT, "ffmpeg-core.wasm"), wasm);
+}
 const parts = [];
 for (let offset = 0, index = 0; offset < wasm.length; offset += PART, index += 1) {
   const name = `ffmpeg-core.wasm.part${index}`;
