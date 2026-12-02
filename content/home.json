@@ -5,28 +5,6 @@
   "heroText": "Choose one local video. Vidshift rewrites it as an MP4 with H.264 video and AAC audio, then you download the new file.",
   "sections": [
     {
-      "id": "supported-inputs",
-      "title": "Supported inputs",
-      "items": [
-        {
-          "title": "MOV",
-          "body": "Phone and camera MOV files, including clips an iPhone recorded."
-        },
-        {
-          "title": "MP4",
-          "body": "An MP4 another player refused, rewritten with H.264 video and AAC audio."
-        },
-        {
-          "title": "M4V",
-          "body": "An M4V that will not open where you need to send it."
-        },
-        {
-          "title": "WebM",
-          "body": "A WebM file, delivered as one MP4."
-        }
-      ]
-    },
-    {
       "id": "what-you-get",
       "title": "What the MP4 contains",
       "body": "The converter writes a new MP4 with H.264 video and AAC audio. It does not just rename the file. A phone that refused the original MOV can open this MP4 because both tracks use codecs almost every player already has. The picture size and length stay close to the source. After the download, play the file on the device that could not open it and check the picture, the sound, and whether they stay in sync. If that device still refuses the file, convert once more from the original rather than renaming the download."
@@ -44,7 +22,7 @@
     {
       "id": "example-and-limits",
       "title": "Size and batch limits",
-      "body": "The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
+      "body": "The sample is \"Big Buck Bunny trailer\" under a Creative Commons Attribution license: https://peach.blender.org/. The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
     },
     {
       "id": "back-to-converter",
@@ -71,7 +49,7 @@
     },
     {
       "question": "Which files can I convert?",
-      "answer": "MOV, MP4, M4V and WebM. The only output is one MP4 with H.264 video and AAC audio. A damaged file, or any other type, stops with a reason you can retry."
+      "answer": "The card names the accepted types after you choose a file. The only output is one MP4 with H.264 video and AAC audio. A damaged file, or any other type, stops with a reason you can retry."
     }
   ],
   "schema": {
