@@ -1,0 +1,91 @@
+{
+  "title": "About Vidshift: Who Runs It and How It Works",
+  "description": "About Vidshift: an independent site run by its owner, converting MOV, MP4, M4V and WebM to MP4 in your browser, with no upload and no account for the free tool.",
+  "h1": "About Vidshift",
+  "heroText": "Vidshift is an independent [MOV to MP4 converter](/) for anyone whose file will not play where they need it. This page says who runs it, how a conversion works, and what the tool deliberately leaves out.",
+  "ctas": [
+    {
+      "label": "Convert a file now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "You pick a file, the conversion runs on your device, and an MP4 comes back. Nothing is uploaded at any point.",
+      "steps": [
+        {
+          "title": "Pick a file",
+          "body": "Choose a MOV, MP4, M4V or WebM file from your device; it is read locally, never sent anywhere."
+        },
+        {
+          "title": "The conversion runs in your browser",
+          "body": "The video is re-encoded to H.264 and the audio track to AAC audio, a pair almost every player and phone can play, then wrapped into one MP4."
+        },
+        {
+          "title": "Download it, then check it",
+          "body": "The preview doesn’t prove the MP4 will play where you need it. Download it and check the picture, sound and sync on the device that couldn’t play the original."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits that come with running locally",
+      "body": "Because the work happens on your device, two things follow.",
+      "items": [
+        {
+          "title": "Speed is your hardware's",
+          "body": "Conversion time is set by your device, not by a queue on our side, so an old laptop takes longer over a long file."
+        },
+        {
+          "title": "Very large files need memory",
+          "body": "A big file must fit in your browser's memory; a recent desktop browser such as Chrome or Edge handles the largest files best."
+        }
+      ]
+    },
+    {
+      "id": "what-it-leaves-out",
+      "title": "What Vidshift does not do",
+      "body": "Some things are left out on purpose.",
+      "items": [
+        {
+          "title": "No editing",
+          "body": "It does not trim, crop or compress to a target size; it converts what you give it."
+        },
+        {
+          "title": "No other output formats",
+          "body": "MP4 is the one output. If you need MKV or GIF, this is not the tool."
+        },
+        {
+          "title": "No downloads from links",
+          "body": "It converts files already on your device; it does not pull videos from websites."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs Vidshift",
+      "body": "Vidshift is an independent site run by its owner: one person maintains the converter and answers every message through the [contact form](/contact/). What little data the site holds is listed in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}
