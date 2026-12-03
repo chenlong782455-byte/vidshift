@@ -25,19 +25,19 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
     </header>
     <section className="tier-grid" aria-labelledby="pricing-title">{tiers.map((tier) => {
       const isFree = tier.id === "free";
-      const planId = annual && tier.yearlyId ? tier.yearlyId : tier.id;
       const showIntro = !annual && tier.intro != null;
       const headline = isFree ? 0 : showIntro ? tier.intro! : annual ? tier.yearly / 12 : tier.monthly;
       return <article className={`tier-card ${tier.name === "Regular" ? "recommended" : ""}`} key={tier.id}>
-        {tier.name === "Regular" ? <p className="recommendation">Most popular</p> : null}
-        <h2>{tier.name}</h2><p>{tier.note}</p>
+        <header className="tier-header"><h2>{tier.name}</h2>
+          {tier.id === "regular" && <span className="recommendation">Most popular</span>}
+        </header><p>{tier.note}</p>
         <div className="price-line">
           <strong>{money(headline)}</strong>
           {showIntro ? <s>{money(tier.monthly)}</s> : null}
           <span>/ month</span>
         </div>
         <p className="billing-note">{isFree ? "No payment details" : showIntro ? `then ${money(tier.monthly)}/month, for new customers only` : annual ? `Billed ${money(tier.yearly)} yearly, save ${Math.round((1 - tier.yearly / (tier.monthly * 12)) * 100)}%` : "Billed monthly; cancel any time"}</p>
-        <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+        <ul className="feature-list">{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
         {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Coming soon. Nothing to buy yet.</p>}
       </article>;
     })}</section>

@@ -61,3 +61,17 @@
   .legal-summary { position: static; }
   .contact-email { font-size: 22px; overflow-wrap: anywhere; }
 }
+
+.pricing-heading .lede { max-width: 78ch; }
+.tier-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tier-header h2, .tier-card p { margin: 0; }
+.tier-header .recommendation { font: 600 15px/1.4 var(--font); color: var(--accent); }
+.tier-card.recommended { box-shadow: inset 0 2px var(--accent); }
+.tier-card .feature-list { margin-block: 4px auto; padding-block: 8px; border-top: 1px solid var(--line); }
+.pricing-assurance { margin-block: 20px 36px; }
+.pricing-copy .content-section { padding-block: 28px; border-bottom: 1px solid var(--line); }
+.pricing-copy p, .pricing-main details p { max-width: 74ch; margin: 0; }
+.pricing-copy .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 18px; }
+.pricing-copy .notes-grid h3 { margin: 0 0 6px; }
+.pricing-main .faq-section details { border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .pricing-copy .notes-grid { grid-template-columns: 1fr; } }

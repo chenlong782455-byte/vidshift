@@ -6,6 +6,8 @@ import { renderCopy } from "../../lib/render-copy";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 export function HomePage({ config, content }: { config: SiteConfig; content: PageContent }) {
+  const sections = content.sections ?? [];
+  const finalAction = sections.find((section) => section.id === "back-to-converter");
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -22,7 +24,7 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
         </section>
 
         <div className="container home-sections">
-          {(content.sections ?? []).map((section, index) => (
+          {sections.filter((section) => section !== finalAction).map((section, index) => (
             <section
               key={section.id}
               className={`copy-block copy-block-${section.id}`}
@@ -66,6 +68,14 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
               ))}
             </div>
           </section>
+          {finalAction && (
+            <section id={finalAction.id} className="copy-block copy-block-back-to-converter" aria-labelledby="final-action-title">
+              <div className="section-heading">
+                <h2 id="final-action-title">{finalAction.title}</h2>
+                <a href="#converter">{finalAction.body}</a>
+              </div>
+            </section>
+          )}
         </div>
       </main>
       <SiteFooter config={config} currentPath="/" />
