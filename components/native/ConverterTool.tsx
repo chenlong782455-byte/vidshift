@@ -275,7 +275,7 @@ export function ConverterTool({
     if (inputRef.current) inputRef.current.value = "";
   };
 
-  const togglePlay = async () => {
+  const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
     if (!video.paused && !video.ended) {
@@ -283,30 +283,25 @@ export function ConverterTool({
       setPlaying(false);
       return;
     }
+    // Call play() inside the click. Waiting for canplay first drops the user
+    // gesture, and WebKit then refuses playback.
     video.playsInline = true;
-    video.preload = "auto";
-    if (video.readyState < 2) {
-      video.load();
-      await new Promise<void>((resolve) => {
-        const done = () => resolve();
-        video.addEventListener("loadeddata", done, { once: true });
-        video.addEventListener("canplay", done, { once: true });
-        video.addEventListener("error", done, { once: true });
-        window.setTimeout(done, 4000);
-      });
-    }
-    try {
-      await video.play();
-      setPlaying(!video.paused);
-    } catch {
-      try {
+    video.muted = false;
+    const started = video.play();
+    setPlaying(true);
+    if (!started || typeof started.then !== "function") return;
+    void started.then(
+      () => setPlaying(!video.paused),
+      () => {
         video.muted = true;
-        await video.play();
-        setPlaying(!video.paused);
-      } catch {
-        setPlaying(false);
-      }
-    }
+        const retry = video.play();
+        if (!retry || typeof retry.then !== "function") return;
+        void retry.then(
+          () => setPlaying(!video.paused),
+          () => setPlaying(false),
+        );
+      },
+    );
   };
 
   const selectResult = (index: number) => {
@@ -450,6 +445,7 @@ export function ConverterTool({
               ref={videoRef}
               className="result-video"
               src={currentResult.url}
+              controls
               playsInline
               preload="auto"
               aria-label={currentResult.name}
@@ -460,7 +456,7 @@ export function ConverterTool({
               onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
             />
             <h3 className="result-title">{t.toolReady}</h3>
-            <p className="size-change" title={currentResult.hasAac ? `${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}` : `${currentResult.name} · H.264. This file has no audio track. Audio, when present, is encoded as AAC. · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>H.264 and AAC · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
+            <p className="size-change" title={`${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>{currentResult.hasAac ? "H.264 and AAC" : "H.264 + AAC when the source has audio. This file has no audio track."} · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
             <div className="download-list">
               {results.map((result, index) => (
                 <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
