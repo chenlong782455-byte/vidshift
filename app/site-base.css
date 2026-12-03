@@ -43,7 +43,7 @@ p, li, figcaption { text-wrap: pretty; }
 .skip:focus { transform: translateY(0); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .site-header { background: var(--background); }
-.site-header .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-header .bar { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font: 400 25px/1 var(--heading-font); }
 .brand svg { flex: none; }
 .nav { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }

@@ -9,13 +9,22 @@ import { formatBytes, money, PLANS, PLAN_ORDER } from "../../lib/plans";
 export function PricingPage({ config, content }: { config: SiteConfig; content: PageContent }) {
   const ui = uiStringsFor(config.language);
   const compare = content.sections.find((section) => section.id === "compare");
-  const billing = content.sections.find((section) => section.id === "billing");
-  const limits = content.sections.find((section) => section.id === "limits");
   const rows = [
-    { label: "Monthly price", values: PLAN_ORDER.map((id) => `${money(PLANS[id].monthly)} / month`) },
+    {
+      label: "Monthly",
+      values: PLAN_ORDER.map((id) => {
+        const plan = PLANS[id];
+        if (plan.intro > 0) return `${money(plan.intro)} first month, then ${money(plan.monthly)}/month`;
+        return `${money(plan.monthly)}/month`;
+      }),
+    },
+    {
+      label: "Yearly",
+      values: PLAN_ORDER.map((id) => (PLANS[id].annual ? `${money(PLANS[id].annual)}/year` : "—")),
+    },
     { label: "Files per batch", values: PLAN_ORDER.map((id) => String(PLANS[id].files)) },
     { label: "Largest file", values: PLAN_ORDER.map((id) => formatBytes(PLANS[id].size)) },
-    { label: "Available now", values: ["Yes", "No", "No"] },
+    { label: "Open now", values: ["Yes", "No", "No"] },
   ];
 
   return (
@@ -38,8 +47,13 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
             return (
               <article key={id} className={`tier-card${id === "regular" ? " featured" : ""}`} data-shipsite-plan={id}>
                 <h2>{plan.name}</h2>
-                <p className="price-amount">{money(plan.monthly)}</p>
-                <p className="price-period">per month</p>
+                <p className="price-amount">{money(plan.intro || plan.monthly)}</p>
+                <p className="price-period">
+                  {plan.intro
+                    ? `first month, then ${money(plan.monthly)}/month`
+                    : "/month"}
+                </p>
+                {plan.annual ? <p className="price-yearly">or {money(plan.annual)}/year, billed yearly</p> : <p className="price-yearly">No yearly charge</p>}
                 <p className="price-status">{paid ? "Not open yet" : "Available now"}</p>
                 <ul className="tier-benefits">
                   <li>{plan.files} {plan.files === 1 ? "file" : "files"} per batch</li>
@@ -64,7 +78,6 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
         {compare ? (
           <section className="copy-block" id="compare">
             <h2>{compare.title}</h2>
-            {compare.body ? <p>{renderCopy(compare.body, "compare")}</p> : null}
             <div className="table-scroll" tabIndex={0} role="region" aria-label="Plan comparison">
               <table className="compare-table">
                 <caption className="sr-only">{compare.title}</caption>
@@ -94,30 +107,6 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
                 </article>
               ))}
             </div>
-          </section>
-        ) : null}
-
-        {billing ? (
-          <section className="copy-block" id="billing">
-            <h2>{billing.title}</h2>
-            {billing.body ? <p>{renderCopy(billing.body, "billing")}</p> : null}
-          </section>
-        ) : null}
-
-        {limits ? (
-          <section className="copy-block" id="limits">
-            <h2>{limits.title}</h2>
-            {limits.body ? <p>{renderCopy(limits.body, "limits")}</p> : null}
-            {limits.items?.length ? (
-              <ul className="section-list">
-                {limits.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderCopy(item.body, `limits-${item.title}`)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </section>
         ) : null}
 

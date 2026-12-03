@@ -8,6 +8,13 @@ function json(data, status = 200) {
   });
 }
 
+async function ensureContactTables(db) {
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS contact_send_limits (visitor TEXT PRIMARY KEY, window INTEGER NOT NULL, sends INTEGER NOT NULL)"),
+  ]);
+}
+
 /** Free-first launch: no account, no checkout. Contact messages are stored. */
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -28,16 +35,19 @@ export async function handleApi(request, env) {
     } catch { return json({ error: "invalid" }, 400); }
     const text = value => typeof value === "string" ? value.trim() : "";
     const email = text(body?.email), message = text(body?.message), name = text(body?.name);
-    if (body?.website || !/^[^\s@]+@[^\s@]+$/.test(email) || !message ||
-        email.length > 320 || message.length > 8000 || name.length > 200) {
+    const messageOnly = !email && Boolean(message);
+    if (body?.website || !message || message.length > 8000 || name.length > 200 ||
+        (!messageOnly && (!/^[^\s@]+@[^\s@]+$/.test(email) || email.length > 320))) {
       return json({ error: "invalid" }, 400);
     }
+    const storedEmail = messageOnly ? "message-only@contact.local" : email;
     if (!env.DB) return json({ error: "not_stored" }, 503);
     try {
       const visit = (env.SHIPSITE_ENVIRONMENT === "preview" && request.headers.get("x-shipsite-qa-visit")) || request.headers.get("cf-connecting-ip") || "local";
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visit));
       const visitor = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
       const window = Math.floor(Date.now() / 600000);
+      await ensureContactTables(env.DB);
       const [, limit] = await env.DB.batch([
         env.DB.prepare("DELETE FROM contact_send_limits WHERE window < ?").bind(window),
         env.DB.prepare(`INSERT INTO contact_send_limits(visitor, window, sends) VALUES (?, ?, 1)
@@ -49,7 +59,7 @@ export async function handleApi(request, env) {
       const path = /^\/(?!\/)[^?#\s]*$/.test(source) ? source : "/contact/";
       const saved = await env.DB.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
-      ).bind(id, path, JSON.stringify({ name, email, message }), new Date().toISOString()).run();
+      ).bind(id, path, JSON.stringify({ name, email: storedEmail, message }), new Date().toISOString()).run();
       if (!saved.success || saved.meta.changes !== 1) return json({ error: "not_stored" }, 503);
       return json({ ok: true, stored: true, id });
     } catch { return json({ error: "not_stored" }, 503); }

@@ -1,33 +1,19 @@
 {
   "title": "Vidshift pricing: Free, Regular and Studio",
-  "description": "Compare Vidshift at $0, $9.90 and $19.99 per month. Free converts one file now; Regular and Studio are coming soon.",
+  "description": "Free is $0. Regular is $9/month, first month $1 for new customers, or $90/year. Studio is $19/month or $190/year. Paid plans are not open yet.",
   "h1": "Vidshift pricing",
-  "heroText": "Three monthly prices: $0, $9.90 and $19.99. Free converts one video now. Regular and Studio are not open for purchase yet.",
+  "heroText": "Three plans. Free converts one video now. Regular and Studio list a monthly price and a yearly price, and are not open for purchase yet.",
   "ctas": [{ "label": "Convert a video free", "href": "/#converter" }],
   "sections": [
     {
       "id": "compare",
       "title": "Compare the three plans",
-      "body": "Each row is one plan. Compare the monthly price, how many files one batch can hold, and the size limit for each file."
-    },
-    {
-      "id": "billing",
-      "title": "Monthly billing",
-      "body": "The listed prices are monthly: $0, $9.90 and $19.99. There is no yearly price and no introductory discount."
-    },
-    {
-      "id": "limits",
-      "title": "What each plan includes",
-      "items": [
-        { "title": "Free", "body": "One video at a time, up to 200 MB, converted on this device. Available now." },
-        { "title": "Regular", "body": "Up to 10 videos in one batch, each up to 1 GB. Coming soon." },
-        { "title": "Studio", "body": "Up to 30 videos in one batch, each up to 2 GB. Coming soon." }
-      ]
+      "body": "One row per limit. Yearly billing is not a fourth plan."
     }
   ],
   "faq": [
-    { "question": "What are the three prices?", "answer": "Free is $0, Regular is $9.90 per month, and Studio is $19.99 per month." },
-    { "question": "Can I buy Regular or Studio today?", "answer": "No. Both paid plans are coming soon. Only the free converter is available now." },
-    { "question": "Is there a yearly price or a first-month discount?", "answer": "No. Each plan has one monthly price, with no yearly billing and no introductory discount." }
+    { "question": "What does each plan cost?", "answer": "Free is $0. Regular is $9/month, first month $1 for new customers only, or $90/year billed yearly. Studio is $19/month, or $190/year billed yearly." },
+    { "question": "Can I buy Regular or Studio today?", "answer": "No. Both paid plans are coming soon. Only the free converter is available now, with no login." },
+    { "question": "Is the first month $1 for everyone?", "answer": "No. The $1 first month is for new customers only, and only on Regular monthly. After that, Regular is $9/month. Yearly billing is $90 for Regular and $190 for Studio." }
   ]
 }

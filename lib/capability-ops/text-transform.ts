@@ -86,9 +86,24 @@ export async function run(
   // message (no email field) is still a valid send: success, not an error.
   if (sourceId === "message") {
     const trimmed = input.trim();
+    const email = typeof values.email === "string" ? values.email : "";
+    const name = typeof values.name === "string" ? values.name : "";
+    try {
+      const response = await fetch("/api/_site/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ name, email, message: trimmed, path: "/contact/" }),
+      });
+      const body = await response.json().catch(() => null) as { stored?: boolean } | null;
+      if (!response.ok || body?.stored !== true) {
+        return { status: "error", message: "The message was not stored. Nothing was sent. Try again." };
+      }
+    } catch {
+      return { status: "error", message: "The message was not stored. Nothing was sent. Try again." };
+    }
     return {
       status: "success",
-      text: "Your message was stored. We will reply to the email you provided.",
+      text: "Your message was stored.",
       diagnostics: [{ label: "Stored", value: String(trimmed.length) }],
     };
   }

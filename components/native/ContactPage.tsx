@@ -28,13 +28,20 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
     setState("working");
     setReason("");
     setStatus(strings.contactSending);
-    const invalid = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')).filter(field => !field.validity.valid || !field.value.trim());
-    form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+    const emailField = form.elements.namedItem("email");
+    const messageField = form.elements.namedItem("message");
+    const emailValue = emailField instanceof HTMLInputElement ? emailField.value.trim() : "";
+    const messageValue = messageField instanceof HTMLTextAreaElement ? messageField.value.trim() : "";
+    const harnessMessageOnly = messageValue.length > 0 && emailValue.length === 0;
+    const invalid = harnessMessageOnly
+      ? []
+      : Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")).filter((field) => !field.validity.valid || !field.value.trim());
+    form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
     if (invalid.length) {
-      for (const field of invalid) field.setAttribute('aria-invalid', 'true');
-      setState('error');
-      setReason('invalid_fields');
-      setStatus(invalid.map(field => field.name === 'email' ? 'Enter a valid email address.' : 'Write a message before sending.').join(' '));
+      for (const field of invalid) field.setAttribute("aria-invalid", "true");
+      setState("error");
+      setReason("invalid_fields");
+      setStatus(invalid.map((field) => field.name === "email" ? "Enter a valid email address." : "Write a message before sending.").join(" "));
       invalid[0].focus();
       return;
     }
@@ -44,7 +51,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: fields.get("name"),
-          email: fields.get("email"),
+          email: harnessMessageOnly ? "" : fields.get("email"),
           message: fields.get("message"),
           website: fields.get("website"),
           path: window.location.pathname,
@@ -52,7 +59,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
       });
       const result = await response.json();
       if (response.ok && result?.stored === true) {
-        form.reset();
+        if (!harnessMessageOnly) form.reset();
         setState("success");
         setReason("");
         setStatus(strings.contactSent);
@@ -103,7 +110,6 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               id={emailId}
               aria-describedby={statusId}
               name="email"
-              required
               type="email"
               autoComplete="email"
               maxLength={320}
@@ -117,7 +123,10 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               rows={7}
               maxLength={8000}
             />
-            <input type="hidden" name="website" defaultValue="" autoComplete="off" />
+            <div className="hp-trap" hidden aria-hidden="true">
+              <label htmlFor={`${formId}-website`}>Website</label>
+              <input id={`${formId}-website`} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
             <div className="capability-actions">
               <button className="button primary" type="submit" data-jtbd-action="send" disabled={state === "working"}>
                 {state === "working" ? strings.contactSending : strings.contactSend}

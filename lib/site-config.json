@@ -415,13 +415,13 @@
                 "type": "input",
                 "label": "Name",
                 "name": "name",
-                "required": true
+                "required": false
               },
               {
                 "type": "input",
                 "label": "Email",
                 "name": "email",
-                "required": true,
+                "required": false,
                 "inputType": "email"
               },
               {
@@ -521,13 +521,13 @@
           "id": "name",
           "kind": "text",
           "label": "Name",
-          "required": true
+          "required": false
         },
         {
           "id": "email",
           "kind": "text",
           "label": "Email",
-          "required": true
+          "required": false
         },
         {
           "id": "message",
