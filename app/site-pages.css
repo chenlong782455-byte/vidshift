@@ -22,6 +22,9 @@
 .compare-table { width: 100%; border-collapse: collapse; }
 .compare-table th, .compare-table td { padding: 12px 10px; text-align: left; vertical-align: top; }
 .compare-table thead th { background: var(--surface); }
+@media (max-width: 480px) {
+  .compare-table th, .compare-table td { padding: 8px 3px; font-size: 14px; }
+}
 .compare-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 55%, transparent); }
 .faq-section { max-width: none; margin: 36px 0 0; width: 100%; }
 .faq-section details { padding: 12px 0; }

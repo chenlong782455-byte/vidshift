@@ -42,7 +42,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
       </article>;
     })}</section>
     <p className="pricing-assurance">Paid plans are coming soon. Free conversion stays open: one video, up to 200 MB, on this device, with no account. <Link href="/terms/#billing">Refunds and cancellation</Link>.</p>
-    <section className="comparison-section" aria-labelledby="compare-title"><h2 id="compare-title">Compare plans</h2><div className="table-scroll"><table><caption className="sr-only">Plan limits and billing</caption><thead><tr><th scope="col">Allowance</th><th scope="col">Free</th><th scope="col">Regular</th><th scope="col">Studio</th></tr></thead><tbody>
+    <section className="comparison-section" aria-labelledby="compare-title"><h2 id="compare-title">Compare plans</h2><div className="table-scroll"><table className="compare-table"><caption className="sr-only">Plan limits and billing</caption><thead><tr><th scope="col">Allowance</th><th scope="col">Free</th><th scope="col">Regular</th><th scope="col">Studio</th></tr></thead><tbody>
       <tr><th scope="row">Price today, monthly</th><td>$0</td><td>$1, then $9/month</td><td>$19</td></tr>
       <tr><th scope="row">Billed yearly</th><td>$0</td><td>$90</td><td>$190</td></tr>
       <tr><th scope="row">Maximum file size</th><td>200 MB</td><td>1 GB</td><td>2 GB</td></tr>
