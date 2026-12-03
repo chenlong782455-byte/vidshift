@@ -15,10 +15,11 @@ _(none yet)_
 - 2026-12-01 · Vidshift 的强调色不能用橙或陶土色，检查会判 palette-terracotta。 — why: #e07a2f 在首屏渲染里被测为陶土橙，已改为票面黄 #e6c229，按钮字用深墨 #1a1208。 (from run_8fe9f6a1-66c-design)
 
 ## Product decisions
+- 2026-12-03 · Maker chose build: Expose only Name (optional), Email and Message as visitor-editable contact fields. Keep the spam trap if used, but make it genuinely hidden in initial HTML and — why: The deployed form still sends POST /api/contact, contrary to owner-accounts.md §Contact form. A browser click with name omitted returned 200 stored:true and durable success through that alias; a separate ordinary test POST to the canonical (from run_466c914f-0f7-infra-qa)
 - 2026-12-03 · Maker chose build: Wire /contact/ to the approved same-origin POST /api/_site/contact and align the real form payload, optional-name behavior, honeypot and response handling with — why: The plan already specifies the form and converter behavior. A named valid submission on the deployed preview returned 200 and success through /api/contact, but the approved same-origin inbox route is POST /api/_site/contact (owner-accounts. (from run_783cde53-dc7-infra-qa)
 
 ## Open issues
-- 2026-12-03 · QA keeps finding: route-5:jtbd-e2e-failed:text-transform:contact-message:capability_action_failed: observed error state — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_783cde53-dc7-infra-qa)
+- 2026-12-03 · QA keeps finding: route-5:jtbd-e2e-failed:text-transform:contact-message:capability_action_failed: observed error state — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_466c914f-0f7-infra-qa)
 - 2026-12-02 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:local-mp4-handoff:sample:one-clip:tool_output_missing:render the result inside data-tool-output — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_d57833e7-7e6-infra-qa)
 
 ## Lessons

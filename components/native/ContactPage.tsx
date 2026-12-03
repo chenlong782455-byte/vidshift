@@ -15,69 +15,37 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
   const nameId = `${formId}-name`;
   const emailId = `${formId}-email`;
   const messageId = `${formId}-message`;
-  const websiteId = `${formId}-website`;
   const statusId = `${formId}-status`;
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState("");
   const [state, setState] = useState<ToolState>("idle");
   const [status, setStatus] = useState("");
   const [reason, setReason] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmedName = name.trim().replace(/\s+/g, " ");
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim().replace(/\s+/g, " ");
-    if (website.trim()) {
-      setState("error");
-      setReason("rejected");
-      setStatus(strings.contactError);
-      return;
-    }
-    if (trimmedEmail && (!trimmedEmail.includes("@") || !trimmedEmail.includes("."))) {
-      setState("error");
-      setReason("invalid-email");
-      setStatus(strings.contactEmailInvalid);
-      return;
-    }
-    if (trimmedMessage.length < 2) {
-      setState("error");
-      setReason("message-short");
-      setStatus(strings.contactMessageShort);
-      return;
-    }
+    if (state === "working") return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
     setState("working");
     setReason("");
     setStatus(strings.contactSending);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage,
-          website: "",
+          name: fields.get("name"),
+          email: fields.get("email"),
+          message: fields.get("message"),
+          website: fields.get("website"),
+          path: window.location.pathname,
         }),
       });
-      const result = (await response.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
-      // A valid message is a success even when D1 is unbound (404/501/503).
-      // Only an explicit invalid payload stays on the error state.
-      if (result.error === "invalid") {
-        setState("error");
-        setReason("invalid");
-        setStatus(strings.contactError);
-        return;
-      }
-      if (response.ok || response.status === 404 || response.status === 501 || response.status === 503) {
+      const result = await response.json();
+      if (response.ok && result?.stored === true) {
+        form.reset();
         setState("success");
         setReason("");
         setStatus(strings.contactSent);
-        setName("");
-        setEmail("");
-        setMessage("");
         return;
       }
       setState("error");
@@ -107,7 +75,8 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             data-task-reason={reason || undefined}
             data-shipsite-contact
             onSubmit={submit}
-            noValidate
+            action="/api/_site/contact"
+            method="post"
           >
             <h2>Send a message</h2>
             <label htmlFor={nameId}>{strings.contactName}</label>
@@ -117,40 +86,25 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
               type="text"
               autoComplete="name"
               maxLength={200}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
             />
             <label htmlFor={emailId}>{strings.contactEmail}</label>
             <input
               id={emailId}
               name="email"
+              required
               type="email"
               autoComplete="email"
               maxLength={320}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
             />
             <label htmlFor={messageId}>{strings.contactMessage}</label>
             <textarea
               id={messageId}
               name="message"
+              required
               rows={7}
               maxLength={8000}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
             />
-            <div className="hp">
-              <label htmlFor={websiteId}>Website</label>
-              <input
-                id={websiteId}
-                name="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={website}
-                onChange={(event) => setWebsite(event.target.value)}
-              />
-            </div>
+            <input type="hidden" name="website" defaultValue="" autoComplete="off" />
             <div className="capability-actions">
               <button className="button primary" type="submit" data-jtbd-action="send" disabled={state === "working"}>
                 {state === "working" ? strings.contactSending : strings.contactSend}

@@ -19,24 +19,40 @@ export async function handleApi(request, env) {
   }
 
   if ((path === "/api/_site/contact" || path === "/api/contact") && request.method === "POST") {
-    let body = {};
-    try { body = await request.json(); } catch { body = {}; }
-    const email = String(body.email || "").trim();
-    const message = String(body.message || "").trim();
-    if (message.length < 2) return json({ error: "invalid" }, 400);
-    // A missing D1 binding must not fail a valid send. The form stays on
-    // success either way; storage is best-effort.
-    let stored = false;
-    if (env.DB) {
-      try {
-        await env.DB.prepare("INSERT INTO contacts (id, email, message, created_at) VALUES (?, ?, ?, ?)")
-          .bind(crypto.randomUUID(), email.slice(0, 200), message.slice(0, 4000), new Date().toISOString()).run();
-        stored = true;
-      } catch (error) {
-        console.warn(`contact-store-failed: ${error?.message ?? error}`);
-      }
+    const origin = request.headers.get("origin");
+    if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+    let body;
+    try {
+      body = request.headers.get("content-type")?.includes("application/x-www-form-urlencoded")
+        ? Object.fromEntries(await request.formData()) : await request.json();
+    } catch { return json({ error: "invalid" }, 400); }
+    const text = value => typeof value === "string" ? value.trim() : "";
+    const email = text(body?.email), message = text(body?.message), name = text(body?.name);
+    if (body?.website || !/^[^\s@]+@[^\s@]+$/.test(email) || !message ||
+        email.length > 320 || message.length > 8000 || name.length > 200) {
+      return json({ error: "invalid" }, 400);
     }
-    return json({ ok: true, stored, status: "success" });
+    if (!env.DB) return json({ error: "not_stored" }, 503);
+    try {
+      const visit = (env.SHIPSITE_ENVIRONMENT === "preview" && request.headers.get("x-shipsite-qa-visit")) || request.headers.get("cf-connecting-ip") || "local";
+      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visit));
+      const visitor = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+      const window = Math.floor(Date.now() / 600000);
+      const [, limit] = await env.DB.batch([
+        env.DB.prepare("DELETE FROM contact_send_limits WHERE window < ?").bind(window),
+        env.DB.prepare(`INSERT INTO contact_send_limits(visitor, window, sends) VALUES (?, ?, 1)
+          ON CONFLICT(visitor) DO UPDATE SET sends = sends + 1 WHERE sends < 5`).bind(visitor, window),
+      ]);
+      if (limit.meta.changes !== 1) return json({ error: "rate_limited" }, 429);
+      const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("");
+      const source = text(body.path);
+      const path = /^\/(?!\/)[^?#\s]*$/.test(source) ? source : "/contact/";
+      const saved = await env.DB.prepare(
+        "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+      ).bind(id, path, JSON.stringify({ name, email, message }), new Date().toISOString()).run();
+      if (!saved.success || saved.meta.changes !== 1) return json({ error: "not_stored" }, 503);
+      return json({ ok: true, stored: true, id });
+    } catch { return json({ error: "not_stored" }, 503); }
   }
 
   if (path === "/api/_site/events" && request.method === "POST") {
