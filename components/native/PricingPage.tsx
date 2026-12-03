@@ -26,8 +26,11 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
           <p className="eyebrow">{config.brandName}</p>
           <h1>{renderCopy(content.h1, "pricing-h1")}</h1>
           <p className="lede">{renderCopy(content.heroText, "pricing-hero")}</p>
+          <p className="page-updated">Updated <time dateTime="2026-12-03">December 3, 2026</time></p>
         </header>
 
+        <section id="plans" className="pricing-plans">
+        <h2 className="section-label">Plans</h2>
         <div className="pricing-grid" data-shipsite-price-view="monthly">
           {PLAN_ORDER.map((id) => {
             const plan = PLANS[id];
@@ -41,7 +44,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
                 <ul className="tier-benefits">
                   <li>{plan.files} {plan.files === 1 ? "file" : "files"} per batch</li>
                   <li>Up to {formatBytes(plan.size)} per file</li>
-                  <li>Converts to MP4 on this device</li>
+                  <li>H.264 video and AAC audio</li>
                 </ul>
                 {paid ? (
                   <button type="button" className="secondary-button" disabled>Coming soon</button>
@@ -52,6 +55,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
             );
           })}
         </div>
+        </section>
 
         <p className="pricing-return">
           <Link href="/#converter">Back to the free converter</Link>
@@ -61,8 +65,8 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
           <section className="copy-block" id="compare">
             <h2>{compare.title}</h2>
             {compare.body ? <p>{renderCopy(compare.body, "compare")}</p> : null}
-            <div className="table-scroll">
-              <table>
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Plan comparison">
+              <table className="compare-table">
                 <caption className="sr-only">{compare.title}</caption>
                 <thead>
                   <tr>
@@ -80,6 +84,16 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
                 </tbody>
               </table>
             </div>
+            <div className="compare-cards">
+              {PLAN_ORDER.map((id, index) => (
+                <article className="compare-card" key={id}>
+                  <h3>{PLANS[id].name}</h3>
+                  {rows.map((row) => (
+                    <p key={row.label}><span>{row.label}</span><strong>{row.values[index]}</strong></p>
+                  ))}
+                </article>
+              ))}
+            </div>
           </section>
         ) : null}
 
@@ -90,7 +104,22 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
           </section>
         ) : null}
 
-        {limits ? <span id="limits" hidden /> : null}
+        {limits ? (
+          <section className="copy-block" id="limits">
+            <h2>{limits.title}</h2>
+            {limits.body ? <p>{renderCopy(limits.body, "limits")}</p> : null}
+            {limits.items?.length ? (
+              <ul className="section-list">
+                {limits.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body, `limits-${item.title}`)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ) : null}
 
         <section className="faq-section" id="faq">
           <h2>{ui.faq}</h2>

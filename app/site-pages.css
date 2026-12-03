@@ -2,39 +2,55 @@
 .pricing-main {
   width: min(100% - 48px, 1120px);
   margin: 0 auto;
-  padding: 40px 0 72px;
+  padding: 28px 0 72px;
   overflow-x: clip;
 }
 
 .page-heading {
   max-width: 68ch;
-  margin-bottom: 28px;
+  margin: 0 0 28px;
+}
+
+.page-updated,
+.updated {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .page-heading h1,
 .pricing-main h1 {
   margin: 0 0 12px;
-  font: 700 40px/1.15 var(--display);
+  font-family: var(--font-display);
+  font-size: var(--type-display);
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  text-wrap: balance;
 }
 
-.pricing-main .lede,
-.page-main .lede,
-.copy-block p,
-.faq-section p,
-.faq-section dd,
-.notes-grid p,
-.billing-note {
+.page-heading .lede,
+.page-heading .eyebrow {
   max-width: 68ch;
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ink-soft);
 }
 
-.pricing-main .lede {
-  margin-top: 4px;
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lede,
+.copy-block p,
+.faq-list p,
+.section-list span {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 .pricing-grid {
@@ -42,6 +58,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
+  margin: 0 0 40px;
 }
 
 .tier-card {
@@ -49,223 +66,245 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 22px 20px 20px;
+  padding: 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--panel);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .tier-card.featured {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
-.tier-card h2,
-.tier-name {
+.tier-card h2 {
   margin: 0;
-  font: 700 20px/1.2 var(--display);
-}
-
-.price-block {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
 }
 
 .price-amount {
-  margin: 0;
-  font: 700 44px/1.05 var(--display);
+  margin: 4px 0 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
 .price-period,
-.price-status {
+.price-status,
+.tier-note {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--ink-soft);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
 .price-status {
-  font-weight: 650;
-  color: var(--ink);
+  color: var(--text);
+  font-weight: 700;
 }
 
 .tier-benefits {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
   display: grid;
   gap: 8px;
-}
-
-.tier-benefits li {
-  margin: 0;
-  padding-left: 16px;
+  margin: 8px 0 0;
+  padding: 12px 0 0 18px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
   line-height: 1.45;
-  position: relative;
-}
-
-.tier-benefits li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .tier-card .primary-button,
 .tier-card .secondary-button,
-.tier-card .text-button {
-  margin-top: auto;
-  min-height: 44px;
+.tier-card button[disabled] {
   width: 100%;
-  justify-content: center;
+  min-height: 44px;
+  margin-top: auto;
 }
 
-.section-block {
-  margin-top: 48px;
+.copy-block {
+  margin: 0 0 40px;
 }
 
-.section-block h2,
-.faq-section h2,
-.copy-block h2 {
+.copy-block h2,
+.faq-section h2 {
   margin: 0 0 12px;
-  font: 700 28px/1.2 var(--display);
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  line-height: 1.15;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
-.section-block > p,
-.faq-section > p,
-.copy-block > p + p {
-  margin-top: 10px;
+.section-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-list li {
+  display: grid;
+  gap: 4px;
+  max-width: 68ch;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-list strong {
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .table-scroll {
-  overflow-x: auto;
+  width: 100%;
   margin-top: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  overflow-x: auto;
+  outline: none;
+}
+
+.compare-cards {
+  display: none;
 }
 
 .compare-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .compare-table th,
 .compare-table td {
   padding: 12px 14px;
-  text-align: left;
   border-bottom: 1px solid var(--line);
+  text-align: left;
   vertical-align: top;
 }
 
-.compare-table tr:last-child th,
-.compare-table tr:last-child td {
-  border-bottom: 0;
-}
-
 .compare-table th {
-  font-weight: 650;
-  background: color-mix(in srgb, var(--panel) 70%, var(--bg));
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.notes-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 8px;
-}
-
-.notes-grid article h3 {
-  margin: 0 0 6px;
-  font: 700 18px/1.3 var(--display);
-}
-
-.notes-grid article p {
-  margin: 0;
-}
-
-.billing-note {
-  margin-top: 12px;
+.pricing-return {
+  margin: 0 0 40px;
 }
 
 .faq-section {
-  margin-top: 48px;
+  max-width: 68ch;
 }
 
-.faq-section dl {
+.faq-list {
   display: grid;
-  gap: 16px;
-  margin: 16px 0 0;
-}
-
-.faq-section dt {
-  margin: 0 0 4px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.faq-section dd {
+  gap: 8px;
   margin: 0;
 }
 
-.return-link {
-  display: inline-flex;
-  align-items: center;
+.faq-list details {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq-list summary {
   min-height: 44px;
-  margin-top: 28px;
-  font-weight: 650;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.faq-list p {
+  margin-top: 8px;
+}
+
+.contact-form,
+.contact-card {
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+}
+
+.contact-form label,
+.field-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-form textarea {
+  min-height: 140px;
 }
 
 @media (max-width: 860px) {
+  .page-main,
+  .pricing-main {
+    width: min(100% - 32px, 1120px);
+  }
+
   .pricing-grid {
     grid-template-columns: 1fr;
   }
-}
-
-@media (max-width: 760px) {
-  .page-main,
-  .pricing-main {
-    width: min(100% - 28px, 1120px);
-    padding-top: 24px;
-    overflow-x: hidden;
-  }
-
-  .page-heading h1,
-  .pricing-main h1 {
-    font-size: 30px;
-  }
-
-  .section-block h2,
-  .faq-section h2,
-  .copy-block h2 {
-    font-size: 24px;
-  }
 
   .price-amount {
-    font-size: 36px;
+    font-size: 40px;
   }
 
-  .compare-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .table-scroll {
+    display: none;
   }
 
-  .compare-table {
-    min-width: 420px;
+  .compare-cards {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
   }
 
-  .compare-table th,
-  .compare-table td {
-    padding: 10px 8px;
-    overflow-wrap: anywhere;
+  .compare-card {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .compare-card h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .compare-card p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .compare-card p span {
+    color: var(--text-soft);
   }
 }
