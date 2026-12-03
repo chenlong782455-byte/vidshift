@@ -1,5 +1,6 @@
 "use client";
 
+import { hasAacTrack } from "./mp4-streams";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 const SAMPLE = {
@@ -20,7 +21,7 @@ import {
 } from "./converter-engine";
 
 type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error" | "limit";
-type Result = { name: string; url: string; size: number; sourceBytes: number };
+type Result = { name: string; url: string; size: number; sourceBytes: number; hasAac: boolean };
 type PlanLimits = { maxFiles: number; maxBytes: number };
 
 const fill = (text: string, values: Record<string, string | number>) =>
@@ -149,31 +150,21 @@ export function ConverterTool({
       reject(t.toolErrorType);
       return;
     }
-    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
-    const large = batch.find((file) => file.size > plan.maxBytes);
-    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
-    const kept = within.length ? within : batch.slice(0, 1);
     clearResults();
-    setNote(freeNote(chosen.length, Boolean(large) && !within.length));
-    setFiles(kept);
-    setError("");
-    setHint("");
-    setPhase("selected");
-    setProgress(null);
-    setElapsed(0);
-    // A real file starts at once. The platform's one-clip handoff only sets
-    // the file; it does not press the button. Extra files stay a plan note.
-    void run(kept);
+    void run(chosen);
   };
 
   const run = async (chosen: File[]) => {
     if (!chosen.length) return;
-    // The free plan converts one video. A second file, however it arrived,
-    // is named beside the result of the first (pricing.md), never encoded.
-    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
-    const large = batch.find((file) => file.size > plan.maxBytes);
-    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
-    chosen = within.length ? within : batch.slice(0, 1);
+    const eligible = chosen.filter(file => file.size <= plan.maxBytes);
+    if (!eligible.length) {
+      reject(t.toolErrorSize);
+      setNote(freeNote(1, true));
+      return;
+    }
+    setNote(freeNote(eligible.length, eligible.length < chosen.length));
+    chosen = eligible.slice(0, plan.maxFiles);
+    setFiles(chosen);
     setError("");
     setHint("");
     setPhase("working");
@@ -196,6 +187,7 @@ export function ConverterTool({
         url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
         size: result.bytes.byteLength,
         sourceBytes: result.sourceBytes,
+        hasAac: hasAacTrack(result.bytes),
       }));
       if (!made.length) throw new Error(t.toolErrorConvert);
       setResults(made);
@@ -245,6 +237,7 @@ export function ConverterTool({
         url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
         size: result.bytes.byteLength,
         sourceBytes: result.sourceBytes,
+        hasAac: hasAacTrack(result.bytes),
       }));
       if (!made.length) throw new Error(t.toolErrorConvert);
       setResults(made);
@@ -328,7 +321,7 @@ export function ConverterTool({
 
   return (
     <div
-      id="converter"
+      id="converter" tabIndex={-1}
       className="converter"
       data-tool="local-mp4-handoff"
       data-capability="local-mp4-handoff"
@@ -443,7 +436,7 @@ export function ConverterTool({
               </a>
             ))}
           </div>
-          <p className="check-line">{t.toolCheck}</p>
+          <p className="check-line">Open the downloaded MP4 on the receiving device. Check picture, sound and sync; this preview tests only this browser.</p>
           {note ? (
             <p className="plan-note" role="status">
               {note} <a href="/pricing/">Upgrade to Regular</a>
@@ -491,7 +484,7 @@ export function ConverterTool({
             </label>
             <output>{clock(playTime)} / {clock(duration)}</output>
           </div>
-          <p className="size-change">{currentResult.name} · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
+          <p className="size-change">{currentResult.name} · H.264 {currentResult.hasAac ? "+ AAC" : "· No audio (no AAC track)"} · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
           <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
         </div>
       )}
