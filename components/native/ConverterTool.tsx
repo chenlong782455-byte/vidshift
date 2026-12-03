@@ -349,8 +349,7 @@ export function ConverterTool({
           className="file-input"
           aria-label={t.toolChoose}
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
-          multiple
-          data-multiple="true"
+          data-multiple="false"
           onChange={(event) => pick(event.target.files)}
         />
         <svg className="upload-icon" viewBox="0 0 24 24" aria-hidden="true">

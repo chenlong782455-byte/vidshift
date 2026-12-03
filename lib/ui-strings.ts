@@ -5,8 +5,8 @@ const en = {
   menuOpen: "Open navigation",
   menuClose: "Close navigation",
   toolRegion: "Local video converter",
-  toolChoose: "Choose file",
-  toolChooseMore: "Choose videos",
+  toolChoose: "Choose one video",
+  toolChooseMore: "Choose one video",
   toolAdd: "Add a video",
   toolAddBatch: "Add videos",
   toolStart: "Convert to MP4",
@@ -77,6 +77,7 @@ const en = {
   priceFiles: "Up to {count} file at a time",
   priceFilesPlural: "Up to {count} files at a time",
   priceBenefits: "Everything in Free, plus:",
+  faq: "Questions",
 } as const;
 
 export type UiStrings = Record<keyof typeof en, string>;

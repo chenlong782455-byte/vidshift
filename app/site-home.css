@@ -16,7 +16,7 @@
 .choose-file:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #1a1208; }
 .choose-file:active { background: var(--accent-pressed); border-color: var(--accent-pressed); color: #1a1208; }
 .drop-or, .file-rule { color: var(--text-muted); font-size: 15px; }
-.file-rule { display: block; max-width: 42ch; margin-top: 2px; line-height: 1.45; }
+.file-rule { display: block; max-width: 48ch; margin-top: 2px; line-height: 1.45; }
 .format-line { margin-left: auto; color: var(--text-muted); font-size: 15px; white-space: nowrap; }
 .converter > .primary-button { margin-top: 10px; min-height: 48px; width: auto; min-width: 240px; font-size: 18px; }
 .converter > .primary-button.not-ready { opacity: 0.72; }

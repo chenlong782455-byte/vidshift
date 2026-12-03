@@ -19,9 +19,9 @@
       "id": "limits",
       "title": "What each plan includes",
       "items": [
-        { "title": "Free", "body": "One file at a time, up to 200 MB, converted on this device. Available now, with no sign-in." },
-        { "title": "Regular", "body": "Up to 10 files in one local batch, each up to 1 GB. Coming soon, not open for purchase." },
-        { "title": "Studio", "body": "Up to 30 files in one local batch, each up to 2 GB. Coming soon, not open for purchase." }
+        { "title": "Free", "body": "One video at a time, up to 200 MB, converted on this device. Available now." },
+        { "title": "Regular", "body": "Up to 10 videos in one batch, each up to 1 GB. Coming soon." },
+        { "title": "Studio", "body": "Up to 30 videos in one batch, each up to 2 GB. Coming soon." }
       ]
     }
   ],
