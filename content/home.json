@@ -12,7 +12,11 @@
     {
       "id": "how-it-works",
       "title": "How to convert a video",
-      "body": "Choose a MOV, MP4, M4V or WebM file from your device, or try the sample clip. Start the conversion and keep this tab open while it runs. When the download is ready, save the MP4. To convert another video, finish the first one before choosing the next."
+      "steps": [
+        { "title": "Choose one video", "body": "Select one MOV, MP4, M4V or WebM file, or try the sample clip." },
+        { "title": "Convert on this device", "body": "The file becomes an MP4 in this browser. It is not uploaded." },
+        { "title": "Download and check", "body": "Save the MP4, then check the picture and sound on the device where playback failed." }
+      ]
     },
     {
       "id": "verify-playback",

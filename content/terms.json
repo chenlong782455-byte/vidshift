@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Renewal",
-          "body": "Paid plans renew automatically each month or year until cancelled."
+          "body": "When paid plans open, they renew monthly until cancelled. No yearly plan or introductory discount is offered."
         },
         {
           "title": "Cancellation",
@@ -33,8 +33,8 @@
           "body": "If a paid plan fails to deliver what it promises and the problem cannot be fixed, the current billing period is refunded on request. Periods that worked as promised are not refunded."
         },
         {
-          "title": "Intro offer",
-          "body": "The $1 first month of Regular is for new customers only and renews at $9/mo."
+          "title": "Current prices",
+          "body": "The planned monthly prices are $0, $9.90 and $19.99. Paid plans are not open for purchase yet."
         }
       ]
     },

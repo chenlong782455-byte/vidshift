@@ -359,6 +359,7 @@ export function ConverterTool({
         <div className="drop-copy">
           <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
           <span className="drop-or">{t.toolDrop}</span>
+          <span className="file-rule">{t.toolHint}</span>
         </div>
 
       </div>

@@ -28,6 +28,16 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
     setState("working");
     setReason("");
     setStatus(strings.contactSending);
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')).filter(field => !field.validity.valid || !field.value.trim());
+    form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+    if (invalid.length) {
+      for (const field of invalid) field.setAttribute('aria-invalid', 'true');
+      setState('error');
+      setReason('invalid_fields');
+      setStatus(invalid.map(field => field.name === 'email' ? 'Enter a valid email address.' : 'Write a message before sending.').join(' '));
+      invalid[0].focus();
+      return;
+    }
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -74,6 +84,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             data-state={state}
             data-task-reason={reason || undefined}
             data-shipsite-contact
+            noValidate
             onSubmit={submit}
             action="/api/_site/contact"
             method="post"
@@ -90,6 +101,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             <label htmlFor={emailId}>{strings.contactEmail}</label>
             <input
               id={emailId}
+              aria-describedby={statusId}
               name="email"
               required
               type="email"
@@ -99,6 +111,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             <label htmlFor={messageId}>{strings.contactMessage}</label>
             <textarea
               id={messageId}
+              aria-describedby={statusId}
               name="message"
               required
               rows={7}
