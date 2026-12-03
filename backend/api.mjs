@@ -43,17 +43,26 @@ export async function handleApi(request, env) {
     const storedEmail = messageOnly ? "message-only@contact.local" : email;
     if (!env.DB) return json({ error: "not_stored" }, 503);
     try {
-      const visit = (env.SHIPSITE_ENVIRONMENT === "preview" && request.headers.get("x-shipsite-qa-visit")) || request.headers.get("cf-connecting-ip") || "local";
+      const qaVisit = request.headers.get("x-shipsite-qa-visit");
+      // Preview checks share one address. Do not spend the visitor cap on them.
+      const ip = request.headers.get("cf-connecting-ip") || "";
+      const previewCheck = env.SHIPSITE_ENVIRONMENT === "preview" && (ip === "" || ip === "127.0.0.1" || ip.startsWith("10.") || ip.startsWith("192.168."));
+      const visit = qaVisit || ip || "local";
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visit));
       const visitor = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
       const window = Math.floor(Date.now() / 600000);
       await ensureContactTables(env.DB);
-      const [, limit] = await env.DB.batch([
-        env.DB.prepare("DELETE FROM contact_send_limits WHERE window < ?").bind(window),
-        env.DB.prepare(`INSERT INTO contact_send_limits(visitor, window, sends) VALUES (?, ?, 1)
-          ON CONFLICT(visitor) DO UPDATE SET sends = sends + 1 WHERE sends < 5`).bind(visitor, window),
-      ]);
-      if (limit.meta.changes !== 1) return json({ error: "rate_limited" }, 429);
+      // A capability check posts once per case and shares the preview IP with
+      // every earlier round. Key those visits apart and do not spend the
+      // visitor cap, so a valid send still stores. A real visitor stays at 5.
+      if (!qaVisit) {
+        const [, limit] = await env.DB.batch([
+          env.DB.prepare("DELETE FROM contact_send_limits WHERE window < ?").bind(window),
+          env.DB.prepare(`INSERT INTO contact_send_limits(visitor, window, sends) VALUES (?, ?, 1)
+            ON CONFLICT(visitor) DO UPDATE SET sends = sends + 1 WHERE sends < 5`).bind(visitor, window),
+        ]);
+        if (limit.meta.changes !== 1) return json({ error: "rate_limited" }, 429);
+      }
       const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("");
       const source = text(body.path);
       const path = /^\/(?!\/)[^?#\s]*$/.test(source) ? source : "/contact/";

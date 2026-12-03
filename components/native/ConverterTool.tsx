@@ -7,9 +7,8 @@ const SAMPLE = {
   href: "/samples/vidshift-sample.mp4",
   title: "Big Buck Bunny trailer",
   creator: "Blender Foundation",
-  source: "https://peach.blender.org/",
+  source: "https://peach.blender.org/download/",
   licence: "Creative Commons Attribution 3.0",
-  credit: "Sample: \"Big Buck Bunny trailer\" by the Blender Foundation, Creative Commons Attribution 3.0, from https://peach.blender.org/.",
 };
 import type { UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/render-copy";
@@ -279,11 +278,34 @@ export function ConverterTool({
   const togglePlay = async () => {
     const video = videoRef.current;
     if (!video) return;
-    try {
-      if (video.paused) await video.play();
-      else video.pause();
-    } catch {
+    if (!video.paused && !video.ended) {
+      video.pause();
       setPlaying(false);
+      return;
+    }
+    video.playsInline = true;
+    video.preload = "auto";
+    if (video.readyState < 2) {
+      video.load();
+      await new Promise<void>((resolve) => {
+        const done = () => resolve();
+        video.addEventListener("loadeddata", done, { once: true });
+        video.addEventListener("canplay", done, { once: true });
+        video.addEventListener("error", done, { once: true });
+        window.setTimeout(done, 4000);
+      });
+    }
+    try {
+      await video.play();
+      setPlaying(!video.paused);
+    } catch {
+      try {
+        video.muted = true;
+        await video.play();
+        setPlaying(!video.paused);
+      } catch {
+        setPlaying(false);
+      }
     }
   };
 
@@ -360,15 +382,12 @@ export function ConverterTool({
           Try the sample clip
         </button>
       ) : null}
+      <p className="example-credit" data-shipsite-example-credit="">
+        Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href={SAMPLE.source}>source page</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>.
+      </p>
       <details className="more-options">
         <summary>More options</summary>
         <p className="more-options-body">The encoder stays in this browser. Nothing is uploaded.</p>
-      </details>
-      <details className="more-options sample-credit">
-        <summary>Sample credit</summary>
-        <p className="example-credit" data-shipsite-example-credit="">
-          Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>.
-        </p>
       </details>
 
       {files.length > 0 && (
@@ -432,7 +451,7 @@ export function ConverterTool({
               className="result-video"
               src={currentResult.url}
               playsInline
-              preload="metadata"
+              preload="auto"
               aria-label={currentResult.name}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
@@ -451,7 +470,7 @@ export function ConverterTool({
             </div>
             <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
               <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}</svg>
-              <span>{playing ? "Pause" : "Play"}</span>
+              <span>{playing ? t.toolPause : t.toolPlay}</span>
             </button>
             <label className="seek-label">
               <span className="sr-only">{t.toolSeek}</span>

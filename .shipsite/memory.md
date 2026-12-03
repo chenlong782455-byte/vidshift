@@ -20,6 +20,7 @@ _(none yet)_
 - 2026-12-03 · Maker chose build: Wire /contact/ to the approved same-origin POST /api/_site/contact and align the real form payload, optional-name behavior, honeypot and response handling with — why: The plan already specifies the form and converter behavior. A named valid submission on the deployed preview returned 200 and success through /api/contact, but the approved same-origin inbox route is POST /api/_site/contact (owner-accounts. (from run_783cde53-dc7-infra-qa)
 
 ## Open issues
+- 2026-12-03 · QA keeps finding: real-use-example:local-mp4-handoff:try-the-sample-clip: 示例素材的署名不完整: the example "Try the sample clip"'s Creative Commons Attribution credit lacks the work's title in quotes: "Sample: Big Buck Bunny trai — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_a86f2cc4-469-infra-qa)
 - 2026-12-03 · QA keeps finding: route-5:jtbd-e2e-failed:text-transform:contact-message:capability_action_failed: observed error state — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_d702600c-6d4-infra-qa)
 - 2026-12-02 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:local-mp4-handoff:sample:one-clip:tool_output_missing:render the result inside data-tool-output — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_d57833e7-7e6-infra-qa)
 
