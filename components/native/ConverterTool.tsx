@@ -372,9 +372,11 @@ export function ConverterTool({
       <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
         Try the sample clip
       </button>
+      <details className="sample-attribution"><summary>Sample credit</summary>
       <p className="example-credit" data-shipsite-example-credit="">
-        Sample: &quot;<a href={SAMPLE.source}>{SAMPLE.title}</a>&quot; by <a href={SAMPLE.source}>{SAMPLE.creator}</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
+        Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
       </p>
+      </details>
 
       {files.length > 0 && (
         <div className="file-list" role="list" aria-label={t.toolSelected}>
