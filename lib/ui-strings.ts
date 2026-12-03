@@ -16,7 +16,7 @@ const en = {
   toolCancel: "Cancel conversion",
   toolAgain: "Convert another video",
   toolAgainBatch: "Convert other videos",
-  toolDrop: "Drop MOV, MP4, M4V or WebM here",
+  toolDrop: "Drop one video here",
   toolOr: "or",
   toolHint: "Choose one video. It converts to MP4 on this device and is not uploaded.",
   toolOutputPromise: "You will get one MP4. Nothing is uploaded. Try the sample clip if you do not have a file ready.",

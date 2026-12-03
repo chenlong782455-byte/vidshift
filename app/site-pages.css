@@ -200,7 +200,8 @@
   padding: 12px 14px;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
+  line-height: 1.45;
 }
 
 .compare-table th {
@@ -218,9 +219,15 @@
 .pricing-main .copy-block,
 .pricing-main .faq-section,
 .pricing-main .page-heading {
-  max-width: 68ch;
+  max-width: none;
   margin-left: 0;
-  margin-right: auto;
+  margin-right: 0;
+}
+
+.pricing-main .page-heading .lede,
+.pricing-main .copy-block p,
+.pricing-main .faq-list p {
+  max-width: 68ch;
 }
 
 .pricing-main .copy-block p,

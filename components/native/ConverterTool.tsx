@@ -355,11 +355,13 @@ export function ConverterTool({
         </div>
 
       </div>
-      <details className="more-options">
-        <summary>More options</summary>
+      {phase !== "done" && phase !== "working" ? (
         <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
           Try the sample clip
         </button>
+      ) : null}
+      <details className="more-options">
+        <summary>More options</summary>
         <p className="example-credit" data-shipsite-example-credit="">
           Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
         </p>
@@ -474,7 +476,7 @@ export function ConverterTool({
                   {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}
                 </div>
               )}
-              <p className="size-change">{currentResult.name} · H.264 {currentResult.hasAac ? "+ AAC" : "· No audio (no AAC track)"} · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
+              <p className="size-change" title={currentResult.hasAac ? `${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}` : `${currentResult.name} · H.264. This file has no audio track. Audio, when present, is encoded as AAC. · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>H.264 and AAC · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
               {note ? (
                 <p className="plan-note" role="status">
                   {note} <a href="/pricing/">Upgrade to Regular</a>

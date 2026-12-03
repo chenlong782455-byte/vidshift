@@ -9,6 +9,16 @@
       "id": "compare",
       "title": "Compare the three plans",
       "body": "One row per limit. Yearly billing is not a fourth plan."
+    },
+    {
+      "id": "billing",
+      "title": "How billing works",
+      "body": "Each paid plan shows one monthly price and one yearly price. Yearly is the same plan billed once a year, not a fourth plan. Paid plans are not open for purchase yet. The cards above are the only price list."
+    },
+    {
+      "id": "limits",
+      "title": "What each plan can convert",
+      "body": "Free converts one video now, on this device, with no login. Regular and Studio raise the local batch size and the largest file. Neither paid allowance is unlocked until those plans open. The comparison table lists each plan once."
     }
   ],
   "faq": [

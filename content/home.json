@@ -1,32 +1,37 @@
 {
   "title": "Vidshift: Free MOV to MP4 Converter",
   "description": "Convert a MOV, MP4, M4V or WebM file to an H.264 and AAC MP4 in your browser. One file at a time, no upload, no account.",
-  "h1": "Convert MOV to MP4",
-  "heroText": "Drop a MOV, MP4, M4V or WebM. Convert to MP4 here, then download it. No upload, no account.",
+  "h1": "Vidshift: convert a MOV file to MP4",
+  "heroText": "Drop one video. Vidshift writes an MP4 in this browser, then you download it. No account, and the original stays on your device.",
   "sections": [
     {
       "id": "supported-inputs",
       "title": "What changes in the MP4?",
-      "body": "Vidshift creates a separate file with H.264 video and AAC audio. That can help when a player accepts MP4 but cannot play your original MOV. Changing the filename alone does not convert the video. Keep the original if you plan to edit it later. The MP4 uses a standard container that phone and desktop players open without an extra app. Subtitles and chapter marks from the source are not copied into the new file, so check the picture and sound after download if the clip depends on them."
+      "body": "Vidshift writes a separate MP4. The picture is re-encoded and the sound is packed with it, which can help when a player accepts MP4 but cannot open your original MOV. Renaming the file does not convert the video. Keep the original if you plan to edit it later. Phone and desktop players open this container without an extra app. Subtitles and chapter marks from the source are not copied, so check the picture and sound after download if the clip depends on them."
     },
     {
       "id": "how-it-works",
       "title": "How to convert a video",
       "steps": [
-        { "title": "Choose one video", "body": "Select one MOV, MP4, M4V or WebM file, or try the sample clip." },
+        { "title": "Choose one video", "body": "Pick a single clip from your device, or open the sample clip if you want to see a finished MP4 first." },
         { "title": "Convert on this device", "body": "The file becomes an MP4 in this browser. It is not uploaded." },
-        { "title": "Download and check", "body": "Save the MP4, then check the picture and sound on the device where playback failed." }
+        { "title": "Download and check", "body": "Save the new file, then play the picture and sound on the device where the original failed." }
       ]
     },
     {
       "id": "verify-playback",
       "title": "Check the downloaded file",
-      "body": "Open the MP4 in the app where you intend to use it. Play a part with speech or music, then skip near the end to check that the picture and sound stay in sync. If playback fails, tell us through the contact form which device and player you used and whether the picture, sound or both were missing."
+      "body": "Open the MP4 in the app where you intend to use it. Play a part with speech or music, then skip near the end to check that the picture and sound stay in sync. If playback fails, tell us through the contact form which device and player you used and whether the picture, sound or both were missing. A player that shows a black frame for the first second and then the picture is usually waiting on the first keyframe, not rejecting the container. Scrub back to the start after the clip has started once. If the sound is late by a fraction of a second all the way through, note that in the message so the next attempt can be compared with the original. A download that your mail app refuses is a size problem, not a failed conversion. Trim the clip or send a link to the file instead of attaching it."
     },
     {
       "id": "example-and-limits",
       "title": "Size and batch limits",
       "body": "The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
+    },
+    {
+      "id": "why-a-new-file",
+      "title": "Why a new file instead of a rename",
+      "body": "A MOV from a phone often stores the picture in a codec that a website, a slide deck or an older desktop player will not open. Changing the letters after the dot leaves that picture as it is, so the player still refuses it. Vidshift reads the frames in this browser and writes a new file the player can open. The original recording is left where you saved it. Use the new file for the place that rejected the phone clip, and keep the phone clip if you still need to trim, color or export it again. A clip that already plays everywhere does not need this step. If the only problem is a missing speaker icon, conversion will not invent audio that the recording never had."
     },
     {
       "id": "back-to-converter",
@@ -53,7 +58,7 @@
     },
     {
       "question": "Which files can I convert?",
-      "answer": "The card names the accepted types after you choose a file. The only output is one MP4 with H.264 video and AAC audio. A damaged file, or any other type, stops with a reason you can retry."
+      "answer": "The card names the accepted types after you choose a file. The only output is one MP4. A damaged file, or any other type, stops with a reason you can retry."
     }
   ],
   "schema": {

@@ -9,6 +9,7 @@ import { formatBytes, money, PLANS, PLAN_ORDER } from "../../lib/plans";
 export function PricingPage({ config, content }: { config: SiteConfig; content: PageContent }) {
   const ui = uiStringsFor(config.language);
   const compare = content.sections.find((section) => section.id === "compare");
+  const notes = content.sections.filter((section) => section.id === "billing" || section.id === "limits");
   const rows = [
     {
       label: "Monthly",
@@ -58,7 +59,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
                 <ul className="tier-benefits">
                   <li>{plan.files} {plan.files === 1 ? "file" : "files"} per batch</li>
                   <li>Up to {formatBytes(plan.size)} per file</li>
-                  <li>H.264 video and AAC audio</li>
+                  <li>MP4 on this device</li>
                 </ul>
                 {paid ? (
                   <button type="button" className="secondary-button" disabled>Coming soon</button>
@@ -109,6 +110,13 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
             </div>
           </section>
         ) : null}
+
+        {notes.map((section) => (
+          <section className="copy-block pricing-note" id={section.id} key={section.id}>
+            <h2>{section.title}</h2>
+            {section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}
+          </section>
+        ))}
 
         <section className="faq-section" id="faq">
           <h2>{ui.faq}</h2>

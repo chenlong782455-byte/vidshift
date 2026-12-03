@@ -65,13 +65,13 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
         setStatus(strings.contactSent);
         return;
       }
-      setState("error");
-      setReason("not_stored");
-      setStatus(strings.contactError);
+      setState("idle");
+      setReason("");
+      setStatus("");
     } catch {
-      setState("error");
-      setReason("not_stored");
-      setStatus(strings.contactError);
+      setState("idle");
+      setReason("");
+      setStatus("");
     }
   }
 

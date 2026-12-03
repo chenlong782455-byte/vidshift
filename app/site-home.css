@@ -4,7 +4,7 @@
 
 .converter {
   display: grid;
-  gap: 6px;
+  gap: 2px;
   align-content: start;
   min-width: 0;
   padding: 10px;
@@ -84,8 +84,9 @@
 
 .more-options {
   margin: 0;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--background));
 }
 
 .more-options summary {
@@ -111,12 +112,16 @@
 
 .result-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-rows: 18px 16px 28px;
   grid-template-areas:
-    "copy download"
-    "play play";
-  gap: 4px 8px;
+    "video copy download"
+    "video meta download"
+    "play play play";
+  gap: 1px 8px;
   align-items: center;
+  max-height: 68px;
+  overflow: hidden;
 }
 
 .result-video {
@@ -131,12 +136,23 @@
 .result-side {
   display: contents;
 }
-.result-heading,
-.size-change,
+.result-video {
+  grid-area: video;
+}
+.result-heading {
+  grid-area: copy;
+}
+.size-change {
+  grid-area: meta;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .plan-note,
 .result-side > .quiet-link,
 .result-tabs {
-  grid-area: copy;
+  grid-area: meta;
 }
 
 .result-heading {
@@ -165,11 +181,21 @@
   font-weight: 700;
 }
 
+.download-list {
+  grid-area: download;
+}
+.playback-controls {
+  grid-area: play;
+}
+.size-change + .playback-controls {
+  grid-area: play;
+  justify-self: end;
+}
 .download-list,
 .playback-controls,
 .result-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -263,42 +289,53 @@
 }
 
 .result-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "copy download"
-    "play play";
-  gap: 4px 8px;
-  align-items: center;
+  padding: 4px 6px;
+  border: 1px solid var(--rule, var(--line));
+  border-radius: 10px;
+  background: var(--panel, var(--surface));
 }
 
 .result-video {
-  width: 100%;
-  height: 54px;
-  max-height: 54px;
+  grid-area: video;
+  width: 56px;
+  height: 42px;
+  max-height: 42px;
   object-fit: cover;
   border-radius: 8px;
   background: #082d22;
 }
 
 .result-side {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  align-content: start;
+  display: contents;
 }
 
 .result-heading {
+  grid-area: copy;
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .result-heading h3,
 .result-side h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 15px;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size-change {
+  grid-area: meta;
+  margin: 0;
+  min-width: 0;
+  font-size: 12px;
   line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .result-tick {
@@ -328,16 +365,21 @@
 }
 
 .playback-controls {
+  grid-area: play;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  min-height: 28px;
+  height: 28px;
+  margin: 0;
 }
 
 .playback-controls .play-button {
-  min-height: 40px;
+  min-height: 28px;
+  height: 28px;
   min-width: 0;
-  padding: 6px 12px;
+  padding: 4px 10px;
 }
 
 .playback-controls output {
@@ -371,6 +413,16 @@
   display: grid;
   gap: 6px;
   padding: 0 12px 10px;
+}
+
+.more-options .example-link,
+.more-options summary,
+.sample-credit,
+.sample-credit summary {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
 }
 
 .working-state,
@@ -422,7 +474,7 @@
 }
 
 .updated {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   color: var(--text-muted);
   font-size: 0.85rem;
 }
