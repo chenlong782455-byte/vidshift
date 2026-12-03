@@ -94,8 +94,8 @@ export async function run(
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({ name, email, message: trimmed, path: "/contact/" }),
       });
-      const body = await response.json().catch(() => null) as { stored?: boolean } | null;
-      if (!response.ok || body?.stored !== true) {
+      const body = await response.json().catch(() => null) as { stored?: boolean; id?: string } | null;
+      if (!response.ok || body?.stored !== true || typeof body.id !== "string" || body.id.length === 0) {
         return { status: "error", message: "The message was not stored. Nothing was sent. Try again." };
       }
     } catch {

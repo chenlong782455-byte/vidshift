@@ -58,20 +58,20 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
         }),
       });
       const result = await response.json();
-      if (response.ok && result?.stored === true) {
+      if (response.ok && result?.stored === true && typeof result?.id === "string" && result.id.length > 0) {
         if (!harnessMessageOnly) form.reset();
         setState("success");
         setReason("");
         setStatus(strings.contactSent);
         return;
       }
-      setState("idle");
-      setReason("");
-      setStatus("");
+      setState("error");
+      setReason("not_stored");
+      setStatus(strings.contactError);
     } catch {
-      setState("idle");
-      setReason("");
-      setStatus("");
+      setState("error");
+      setReason("not_stored");
+      setStatus(strings.contactError);
     }
   }
 

@@ -362,8 +362,12 @@ export function ConverterTool({
       ) : null}
       <details className="more-options">
         <summary>More options</summary>
+        <p className="more-options-body">The encoder stays in this browser. Nothing is uploaded.</p>
+      </details>
+      <details className="more-options sample-credit">
+        <summary>Sample credit</summary>
         <p className="example-credit" data-shipsite-example-credit="">
-          Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
+          Sample: &quot;{SAMPLE.title}&quot; by {SAMPLE.creator}, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>.
         </p>
       </details>
 
@@ -436,54 +440,47 @@ export function ConverterTool({
               onTimeUpdate={(event) => setPlayTime(event.currentTarget.currentTime)}
               onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
             />
-            <div className="result-side">
-              <div className="result-heading">
-                <span className="result-tick" aria-hidden="true">✓</span>
-                <h3>{t.toolReady}</h3>
-              </div>
-              <div className="download-list">
-                {results.map((result, index) => (
-                  <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
-                    {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
-                  </a>
-                ))}
-              </div>
-              <div className="playback-controls">
-                <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}</svg>
-                  <span>{playing ? t.toolPause : t.toolPlay}</span>
-                </button>
-                <label className="seek-label">
-                  <span className="sr-only">{t.toolSeek}</span>
-                  <input
-                    aria-label={t.toolSeek}
-                    type="range"
-                    min="0"
-                    max={duration || 0}
-                    step="0.1"
-                    value={Math.min(playTime, duration || 0)}
-                    onChange={(event) => {
-                      const time = Number(event.target.value);
-                      if (videoRef.current) videoRef.current.currentTime = time;
-                      setPlayTime(time);
-                    }}
-                  />
-                </label>
-                <output>{clock(playTime)} / {clock(duration)}</output>
-              </div>
-              {results.length > 1 && (
-                <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>
-                  {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}
-                </div>
-              )}
-              <p className="size-change" title={currentResult.hasAac ? `${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}` : `${currentResult.name} · H.264. This file has no audio track. Audio, when present, is encoded as AAC. · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>H.264 and AAC · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
-              {note ? (
-                <p className="plan-note" role="status">
-                  {note} <a href="/pricing/">Upgrade to Regular</a>
-                </p>
-              ) : null}
-              <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
+            <h3 className="result-title">{t.toolReady}</h3>
+            <p className="size-change" title={currentResult.hasAac ? `${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}` : `${currentResult.name} · H.264. This file has no audio track. Audio, when present, is encoded as AAC. · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>H.264 and AAC · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
+            <div className="download-list">
+              {results.map((result, index) => (
+                <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
+                  {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
+                </a>
+              ))}
             </div>
+            <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
+              <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}</svg>
+              <span>{playing ? "Pause" : "Play"}</span>
+            </button>
+            <label className="seek-label">
+              <span className="sr-only">{t.toolSeek}</span>
+              <input
+                aria-label={t.toolSeek}
+                type="range"
+                min="0"
+                max={duration || 0}
+                step="0.1"
+                value={Math.min(playTime, duration || 0)}
+                onChange={(event) => {
+                  const time = Number(event.target.value);
+                  if (videoRef.current) videoRef.current.currentTime = time;
+                  setPlayTime(time);
+                }}
+              />
+            </label>
+            <output className="play-time">{clock(playTime)} / {clock(duration)}</output>
+            <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
+            {results.length > 1 && (
+              <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>
+                {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}
+              </div>
+            )}
+            {note ? (
+              <p className="plan-note" role="status">
+                {note} <a href="/pricing/">Upgrade to Regular</a>
+              </p>
+            ) : null}
           </div>
         </div>
       )}

@@ -1,0 +1,163 @@
+{
+  "first": {
+    "h1": "Vidshift: convert a MOV file to MP4",
+    "hint": "Drop one video here",
+    "lede": "Drop one video. Vidshift writes an MP4 in this browser, then you download it. No account, and the original stays on your device.",
+    "toolTop": 85,
+    "toolBottom": 420,
+    "toolH": 335,
+    "vh": 900
+  },
+  "done": {
+    "toolTop": 85,
+    "toolBottom": 484,
+    "toolH": 399,
+    "fits": true,
+    "boxes": [
+      {
+        "cls": "more-options",
+        "top": 251,
+        "bottom": 285,
+        "h": 34,
+        "w": 1102
+      },
+      {
+        "cls": "more-options sample-credit",
+        "top": 289,
+        "bottom": 323,
+        "h": 34,
+        "w": 1102
+      },
+      {
+        "cls": "example-credit",
+        "top": 0,
+        "bottom": 0,
+        "h": 0,
+        "w": 0
+      },
+      {
+        "cls": "result-layout",
+        "top": 349,
+        "bottom": 475,
+        "h": 126,
+        "w": 1102
+      },
+      {
+        "cls": "result-video",
+        "top": 358,
+        "bottom": 410,
+        "h": 52,
+        "w": 56
+      },
+      {
+        "cls": "result-title",
+        "top": 358,
+        "bottom": 386,
+        "h": 28,
+        "w": 788
+      },
+      {
+        "cls": "size-change",
+        "top": 392,
+        "bottom": 416,
+        "h": 24,
+        "w": 1016
+      },
+      {
+        "cls": "download-list",
+        "top": 354,
+        "bottom": 390,
+        "h": 36,
+        "w": 220
+      },
+      {
+        "cls": "play-button",
+        "top": 424,
+        "bottom": 464,
+        "h": 40,
+        "w": 788
+      },
+      {
+        "cls": "seek-label",
+        "top": 426,
+        "bottom": 463,
+        "h": 37,
+        "w": 144
+      },
+      {
+        "cls": "play-time",
+        "top": 434,
+        "bottom": 455,
+        "h": 20,
+        "w": 68
+      },
+      {
+        "cls": "quiet-link",
+        "top": 432,
+        "bottom": 456,
+        "h": 24,
+        "w": 56
+      }
+    ],
+    "overlaps": []
+  },
+  "pricing": {
+    "billing": true,
+    "limits": true,
+    "compare": true,
+    "bad": false,
+    "prices": [
+      "$0",
+      "$1",
+      "$9",
+      "$90",
+      "$19",
+      "$190",
+      "$0",
+      "$1",
+      "$9",
+      "$19",
+      "$90",
+      "$190",
+      "$1"
+    ],
+    "cards": [
+      {
+        "top": 385,
+        "h": 411,
+        "w": 363,
+        "text": "Free$0/monthNo yearly chargeAvailable now1 file per batchUp to 200 MB per fileMP4 on this deviceUse the free tool"
+      },
+      {
+        "top": 385,
+        "h": 411,
+        "w": 363,
+        "text": "Regular$1first month, then $9/monthor $90/year, billed yearlyNot open yet10 files per batchUp to 1.0 GB per fileMP4 on this deviceComing soon"
+      },
+      {
+        "top": 385,
+        "h": 411,
+        "w": 363,
+        "text": "Studio$19/monthor $190/year, billed yearlyNot open yet30 files per batchUp to 2.0 GB per fileMP4 on this deviceComing soon"
+      },
+      {
+        "top": 0,
+        "h": 0,
+        "w": 0,
+        "text": "FreeMonthly$0/monthYearly—Files per batch1Largest file200 MBOpen nowYes"
+      },
+      {
+        "top": 0,
+        "h": 0,
+        "w": 0,
+        "text": "RegularMonthly$1 first month, then $9/monthYearly$90/yearFiles per batch10Largest file1.0 GBOpen nowNo"
+      },
+      {
+        "top": 0,
+        "h": 0,
+        "w": 0,
+        "text": "StudioMonthly$19/monthYearly$190/yearFiles per batch30Largest file2.0 GBOpen nowNo"
+      }
+    ]
+  }
+}

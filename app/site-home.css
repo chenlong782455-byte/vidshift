@@ -4,10 +4,10 @@
 
 .converter {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   align-content: start;
   min-width: 0;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
@@ -112,24 +112,25 @@
 
 .result-layout {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
-  grid-template-rows: 18px 16px 28px;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto;
   grid-template-areas:
     "video copy download"
     "video meta download"
-    "play play play";
-  gap: 1px 8px;
+    "play seek time"
+    "again again again";
+  gap: 4px 8px;
   align-items: center;
-  max-height: 68px;
-  overflow: hidden;
+  max-height: none;
+  overflow: visible;
 }
 
 .result-video {
-  width: 100%;
-  height: 54px;
-  max-height: 54px;
+  width: 48px;
+  height: 36px;
+  max-height: 36px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #082d22;
 }
 
@@ -144,15 +145,35 @@
 }
 .size-change {
   grid-area: meta;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin: 0;
+  overflow: visible;
+  white-space: normal;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.example-credit {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  position: static;
+  max-height: none;
+  overflow: visible;
 }
 
 .plan-note,
-.result-side > .quiet-link,
 .result-tabs {
-  grid-area: meta;
+  display: none;
+}
+
+.result-side > .quiet-link {
+  grid-area: again;
+  justify-self: start;
+  align-self: center;
+  min-height: 24px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .result-heading {
@@ -206,8 +227,9 @@
 .result-side .primary-button,
 .result-side .secondary-button {
   min-height: 36px;
+  height: 36px;
   min-width: 0;
-  padding: 6px 10px;
+  padding: 0 10px;
 }
 
 .playback-controls {
@@ -289,7 +311,17 @@
 }
 
 .result-layout {
-  padding: 4px 6px;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  grid-template-rows: 28px 24px 44px;
+  grid-template-areas:
+    "video copy download download"
+    "video meta meta meta"
+    "again play seek time";
+  column-gap: 8px;
+  row-gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
   border: 1px solid var(--rule, var(--line));
   border-radius: 10px;
   background: var(--panel, var(--surface));
@@ -298,11 +330,12 @@
 .result-video {
   grid-area: video;
   width: 56px;
-  height: 42px;
-  max-height: 42px;
+  height: 52px;
+  max-height: 52px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #082d22;
+  align-self: start;
 }
 
 .result-side {
@@ -318,10 +351,13 @@
 }
 
 .result-heading h3,
-.result-side h3 {
+.result-side h3,
+.result-title {
+  grid-area: copy;
   margin: 0;
+  height: 28px;
   font-size: 15px;
-  line-height: 1.1;
+  line-height: 28px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -331,8 +367,9 @@
   grid-area: meta;
   margin: 0;
   min-width: 0;
-  font-size: 12px;
-  line-height: 1.2;
+  height: 24px;
+  font-size: 13px;
+  line-height: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -351,7 +388,9 @@
   font-weight: 700;
 }
 
-.result-side .download-list {
+.result-side .download-list,
+.download-list {
+  grid-area: download;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -370,14 +409,81 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 6px;
   align-items: center;
-  min-height: 28px;
-  height: 28px;
+  min-height: 40px;
+  height: 40px;
   margin: 0;
+  overflow: visible;
+}
+
+.result-layout > .play-button {
+  grid-area: play;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  height: 40px;
+  width: auto;
+  min-width: 112px;
+  padding: 4px 12px;
+  overflow: hidden;
+}
+
+.result-layout > .play-button svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: block;
+}
+
+.result-layout > .seek-label {
+  grid-area: seek;
+  min-width: 0;
+}
+
+.result-layout > .play-time {
+  grid-area: time;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.result-layout > .play-button {
+  grid-area: play;
+  justify-self: start;
+  width: auto;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.result-layout > .seek-label {
+  grid-area: seek;
+  min-width: 0;
+}
+.result-layout > .play-time {
+  grid-area: time;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.result-layout > .quiet-link {
+  grid-area: again;
+  justify-self: start;
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 24px;
+  white-space: nowrap;
 }
 
 .playback-controls .play-button {
-  min-height: 28px;
-  height: 28px;
+  min-height: 40px;
+  height: 40px;
   min-width: 0;
   padding: 4px 10px;
 }
@@ -403,9 +509,10 @@
 }
 
 .more-options summary {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 32px;
+  padding: 4px 12px;
   font-size: 14px;
+  cursor: pointer;
 }
 
 .more-options > div,
@@ -416,13 +523,14 @@
 }
 
 .more-options .example-link,
-.more-options summary,
-.sample-credit,
-.sample-credit summary {
+.more-options summary {
   position: static;
   max-height: none;
   overflow: visible;
   opacity: 1;
+}
+.sample-credit:not([open]) .example-credit {
+  display: none;
 }
 
 .working-state,
@@ -465,7 +573,7 @@
 }
 
 .home-hero {
-  padding: 2px 0 2px;
+  padding: 0;
 }
 
 .hero-grid {
