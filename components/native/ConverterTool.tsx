@@ -349,9 +349,7 @@ export function ConverterTool({
     >
       {title ? <h1 id="hero-title">{title}</h1> : null}
       {lede ? <p className="lede">{renderCopy(lede, "hero")}</p> : null}
-      <div className="converter-head">
-        <h2>{t.toolRegion}</h2>
-      </div>
+      
       <div
         className={`drop-zone${drag ? " is-dragging" : ""}${files.length ? " has-file" : ""}`}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
@@ -366,6 +364,7 @@ export function ConverterTool({
           className="file-input"
           aria-label={t.toolChoose}
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
+          tabIndex={-1}
           multiple
           data-multiple="true"
           onChange={(event) => pick(event.target.files)}
@@ -374,17 +373,18 @@ export function ConverterTool({
           <path d="M12 16V3m0 0L7 8m5-5 5 5M4 14v6h16v-6" />
         </svg>
         <div className="drop-copy">
-          <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
-          <span className="drop-or">{t.toolDrop}</span>
+          <button type="button" className="choose-file" data-tool-primary={!files.length || undefined} aria-controls="video-input" onClick={() => inputRef.current?.click()}>{files.length > 1 ? t.toolChooseMore : t.toolChoose}</button>
+          <span className="drop-or">{t.toolDrop} · Up to 200 MB on Free</span>
         </div>
 
       </div>
-      <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
+      {phase === "idle" && <p className="local-note">Conversion runs in this browser. Your video is not uploaded.</p>}
+      <div className="sample-actions"><button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
         Try the sample clip
       </button>
-      <p className="example-credit" data-shipsite-example-credit="">
+      <details className="sample-info"><summary>Sample credit</summary><p className="example-credit" data-shipsite-example-credit="">
         Sample: &quot;<a href={SAMPLE.source}>{SAMPLE.title}</a>&quot; by <a href={SAMPLE.source}>{SAMPLE.creator}</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
-      </p>
+      </p></details></div>
 
       {files.length > 0 && (
         <div className="file-list" role="list" aria-label={t.toolSelected}>
@@ -401,7 +401,7 @@ export function ConverterTool({
 
       {files.length > 0 && phase !== "done" && <p className="output-promise">{t.toolOutputPromise}</p>}
 
-      {(files.length > 0 || phase === "idle") && phase !== "working" && phase !== "done" && phase !== "limit" && (
+      {files.length > 0 && phase !== "working" && phase !== "done" && phase !== "limit" && (
         <>
           <div className="capability-actions">
             <button

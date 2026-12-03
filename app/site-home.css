@@ -123,3 +123,9 @@
   .format-grid, .notes-grid, .step-list { grid-template-columns: 1fr; }
   .copy-block { padding-block: 36px; }
 }
+.home-hero .local-note { margin: 12px 0 4px; color: var(--text-muted); line-height: 1.45; }
+.sample-actions { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:18px; }
+.sample-actions button, .sample-actions summary { cursor:pointer; color:var(--text-muted); font-size:16px; background:none; border:0; padding:4px 0; text-decoration:underline; text-underline-offset:3px; }
+.sample-info[open] { flex-basis:100%; }
+.sample-info p { margin:4px 0; max-width:68ch; }
+.drop-copy { flex-wrap:wrap; }

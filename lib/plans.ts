@@ -1,8 +1,8 @@
 // Plan facts shared by the pages and the Worker. Sizes use decimal bytes.
 export const PLANS = {
-  free: { id: "free", name: "Free", files: 1, size: 200_000_000, monthly: 0, annual: 0 },
-  regular: { id: "regular", name: "Regular", files: 10, size: 1_000_000_000, monthly: 900, annual: 9000 },
-  studio: { id: "studio", name: "Studio", files: 30, size: 2_000_000_000, monthly: 1900, annual: 19000 },
+  free: { id: "free", name: "Free", files: 1, size: 200_000_000, monthly: 0 },
+  regular: { id: "regular", name: "Regular", files: 10, size: 1_000_000_000, monthly: 990 },
+  studio: { id: "studio", name: "Studio", files: 30, size: 2_000_000_000, monthly: 1999 },
 } as const;
 export type PlanId = keyof typeof PLANS;
 export const PLAN_ORDER: PlanId[] = ["free", "regular", "studio"];

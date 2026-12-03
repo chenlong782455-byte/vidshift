@@ -87,3 +87,25 @@ p.about-stub-mark { margin: 0; width: 44px; height: 44px; display: grid; place-i
   .legal-summary { position: static; }
   .contact-email { font-size: 22px; overflow-wrap: anywhere; }
 }
+.pricing-main { padding-block: clamp(28px,5vw,64px); }
+.pricing-heading .lede, .pricing-details p { max-width: 67ch; line-height: 1.55; }
+.pricing-main .tier-card { min-width:0; display:flex; flex-direction:column; align-items:stretch; padding:clamp(18px,2vw,28px); }
+.tier-label { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; }
+.tier-label h2 { margin:0; }
+.recommended-label { color: var(--accent); font-size:14px; font-weight:700; }
+.tier-card .price-line { margin:10px 0; display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; }
+.price-line strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tier-card ul { padding:12px 0 10px 1.1em; margin:0 0 auto; line-height:1.55; }
+.tier-card .tier-note { line-height:1.5; margin:4px 0 0; }
+.tier-card .coming-soon { font-weight:700; padding:13px 0; border-top:1px solid var(--line); }
+.pricing-details { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); margin-top:40px; padding-top:28px; border-top:1px solid var(--line); }
+.pricing-details section { margin:0; }
+.pricing-details h2 { font-size:clamp(24px,2.4vw,32px); line-height:1.2; margin:0 0 14px; }
+.pricing-details p { margin:0 0 14px; }
+.pricing-details table { width:100%; border-collapse:collapse; font-size:16px; }
+.pricing-details th,.pricing-details td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); }
+.pricing-details thead { background:var(--surface); }
+.pricing-faq details { padding:12px 0; border-bottom:1px solid var(--line); }
+.pricing-faq summary { cursor:pointer; font-weight:700; }
+.pricing-faq details p { margin:8px 0 0; }
+@media(max-width:800px){.pricing-details{grid-template-columns:1fr}.pricing-details th,.pricing-details td{padding:10px 4px}.pricing-details table{font-size:15px}.pricing-main .tier-card{gap:5px}}

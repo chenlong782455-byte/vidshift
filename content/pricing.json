@@ -1,8 +1,8 @@
 {
   "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-  "description": "Vidshift pricing: convert one file free, or pick Regular ($9/mo) or Studio ($19/mo) for local batches of 10 files at 1 GB or 30 files at 2 GB.",
+  "description": "Compare Vidshift monthly plans: Free at $0, Regular at $9.90 and Studio at $19.99. Compare local batch limits. Only Free is available today.",
   "h1": "Vidshift pricing: Free, Regular and Studio",
-  "heroText": "Vidshift pricing is simple: one converter, free to try on the [home page](/), and two paid plans, Regular and Studio, that add a local batch of 10 files at 1 GB or 30 files at 2 GB. Choose by how much you convert, not by features. Buying is not open until payment is connected.",
+  "heroText": "Monthly prices in USD. Free is available now; Regular and Studio are coming soon.",
   "ctas": [
     {
       "label": "Try the free converter",
@@ -22,18 +22,18 @@
         },
         {
           "title": "Regular: most popular",
-          "body": "For an occasional batch: $1 your first month (new customers only), then $9/mo. Yearly: $7.50/mo billed $90, save 17%."
+          "body": "For an occasional batch: $9.90/mo for up to 10 local files, each up to 1 GB."
         },
         {
           "title": "Studio: for heavy weeks",
-          "body": "For heavy converting weeks: $19/mo. Yearly: $15.83/mo billed $190, $38 less than paying monthly."
+          "body": "For heavy converting weeks: $19.99/mo for up to 30 local files, each up to 2 GB."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What each plan adds",
-      "body": "Every plan returns the same MP4 output, H.264 video with AAC audio, so the choice is only about batch size and caps.",
+      "title": "Compare file limits",
+      "body": "All three plans use the same local converter. Choose by queue length and the size of your largest file.",
       "table": {
         "caption": "Vidshift plans compared",
         "columns": [
@@ -45,7 +45,7 @@
         "rows": [
           {
             "cells": [
-              "Files in one batch queue",
+              "Files per queue",
               "1",
               "10",
               "30"
@@ -56,7 +56,7 @@
           },
           {
             "cells": [
-              "Largest single file",
+              "Max per file",
               "200 MB",
               "1 GB",
               "2 GB"
@@ -64,29 +64,21 @@
             "status": "working",
             "recordKey": "max-file-size",
             "observedAt": "2026-12-01"
-          },
-          {
-            "cells": [
-              "Sign-in required",
-              "No",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "sign-in-required",
-            "observedAt": "2026-12-01"
           }
         ],
         "lastCheckedAt": "2026-12-01"
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Short answers on paying, cancelling and refunds; for anything else, [write through the contact form](/contact/)."
     }
   ],
   "faq": [
+    {
+      "question": "Can I buy Regular or Studio now?",
+      "answer": "Not yet. Free is open without an account; there is no checkout for the paid plans."
+    },
+    {
+      "question": "Does a bigger plan change the output?",
+      "answer": "No. Each plan produces an MP4 with H.264 video and AAC audio when the source has sound. A larger queue still runs one file at a time on your device."
+    },
     {
       "question": "How do I cancel a paid plan?",
       "answer": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
@@ -101,7 +93,7 @@
     },
     {
       "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+      "answer": "No. Regular and Studio are planned monthly subscriptions. Paid subscriptions are not open for purchase."
     }
   ],
   "schema": {
@@ -129,6 +121,22 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can I buy Regular or Studio now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. Free is open without an account; there is no checkout for the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a bigger plan change the output?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each plan produces an MP4 with H.264 video and AAC audio when the source has sound. A larger queue still runs one file at a time on your device."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I cancel a paid plan?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -140,7 +148,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded."
+              "text": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded, as the terms of use spell out."
             }
           },
           {
@@ -156,7 +164,7 @@
             "name": "Can I switch between monthly and yearly billing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+              "text": "No. Regular and Studio are planned monthly subscriptions. Paid subscriptions are not open for purchase."
             }
           }
         ]
