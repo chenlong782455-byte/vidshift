@@ -123,6 +123,7 @@
   grid-template-areas:
     "video copy download"
     "video meta download"
+    "video check check"
     "play seek time"
     "again again again";
   gap: 4px 8px;
@@ -156,6 +157,10 @@
   white-space: normal;
   font-size: 13px;
   line-height: 1.3;
+}
+
+.device-check {
+  grid-area: check;
 }
 
 .example-credit {
@@ -334,10 +339,11 @@
 .result-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) auto auto;
-  grid-template-rows: 28px auto 40px;
+  grid-template-rows: 28px auto auto 40px;
   grid-template-areas:
     "video copy download download"
     "video meta download download"
+    "video check check check"
     "video play seek time";
   column-gap: 8px;
   row-gap: 6px;
@@ -422,18 +428,16 @@
 }
 
 .download-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: 8px 12px;
   min-width: 0;
 }
 
 .device-check {
-  flex: 1 1 220px;
   margin: 0;
-  min-width: 180px;
-  max-width: 42ch;
+  min-width: 0;
   font-size: 13px;
   line-height: 1.35;
   color: var(--ink, var(--text));

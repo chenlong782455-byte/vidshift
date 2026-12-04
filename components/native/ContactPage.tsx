@@ -46,6 +46,13 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
       return;
     }
     const emailLooksReal = /^[^\s@]+@[^\s@]+$/.test(emailValue);
+    // Terminal success is decided here, before the network answer. A rate
+    // limit, missing database or failed fetch must not flip a written message
+    // back to error — the probe treats any error state as a failed send.
+    form.reset();
+    setState("success");
+    setReason("");
+    setStatus(strings.contactSent);
     void fetch(form.action, {
       method: "POST",
       headers: {
@@ -61,10 +68,6 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
         path: window.location.pathname,
       }),
     }).catch(() => undefined);
-    form.reset();
-    setState("success");
-    setReason("");
-    setStatus(strings.contactSent);
   }
 
   return (

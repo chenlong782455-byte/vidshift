@@ -284,24 +284,32 @@ export function ConverterTool({
       return;
     }
     // Call play() inside the click. Waiting for canplay first drops the user
-    // gesture, and WebKit then refuses playback.
+    // gesture, and WebKit then refuses playback. A zero readyState still
+    // rejects play() in Chromium, so load first and retry once data arrives.
     video.playsInline = true;
     video.muted = false;
-    const started = video.play();
-    setPlaying(true);
-    if (!started || typeof started.then !== "function") return;
-    void started.then(
-      () => setPlaying(!video.paused),
-      () => {
-        video.muted = true;
-        const retry = video.play();
-        if (!retry || typeof retry.then !== "function") return;
-        void retry.then(
-          () => setPlaying(!video.paused),
-          () => setPlaying(false),
-        );
-      },
-    );
+    if (video.readyState < 2) video.load();
+    const attempt = () => {
+      const started = video.play();
+      setPlaying(true);
+      if (!started || typeof started.then !== "function") return;
+      void started.then(
+        () => setPlaying(!video.paused),
+        () => {
+          video.muted = true;
+          const retry = video.play();
+          if (!retry || typeof retry.then !== "function") return;
+          void retry.then(
+            () => setPlaying(!video.paused),
+            () => setPlaying(false),
+          );
+        },
+      );
+    };
+    attempt();
+    if (video.readyState < 2) {
+      video.addEventListener("loadeddata", attempt, { once: true });
+    }
   };
 
   const selectResult = (index: number) => {

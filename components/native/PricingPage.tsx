@@ -25,7 +25,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
     },
     { label: "Files per batch", values: PLAN_ORDER.map((id) => String(PLANS[id].files)) },
     { label: "Largest file", values: PLAN_ORDER.map((id) => formatBytes(PLANS[id].size)) },
-    { label: "Open now", values: ["Yes", "No", "No"] },
+    { label: "Available now", values: ["Yes", "Coming soon", "Coming soon"] },
   ];
 
   return (
@@ -97,16 +97,6 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
                   ))}
                 </tbody>
               </table>
-            </div>
-            <div className="compare-cards">
-              {PLAN_ORDER.map((id, index) => (
-                <article className="compare-card" key={id}>
-                  <h3>{PLANS[id].name}</h3>
-                  {rows.map((row) => (
-                    <p key={row.label}><span>{row.label}</span><strong>{row.values[index]}</strong></p>
-                  ))}
-                </article>
-              ))}
             </div>
           </section>
         ) : null}
