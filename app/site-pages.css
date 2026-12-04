@@ -71,3 +71,5 @@
 .tier-card .coming-soon { margin-top: auto; }
 .tier-card .price-line { font-variant-numeric: tabular-nums; }
 .pricing-main details { border-top: 1px solid var(--line); }
+
+.privacy-main .legal-heading h1 { font-size: var(--type-display); }

@@ -372,9 +372,12 @@ export function ConverterTool({
       <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
         Try the sample clip
       </button>
+      <details className="converter-options"><summary>More options</summary>
       <p className="example-credit" data-shipsite-example-credit="">
         Sample: &quot;<a href={SAMPLE.source}>{SAMPLE.title}</a>&quot; by <a href={SAMPLE.source}>{SAMPLE.creator}</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
       </p>
+      {note && <a href="/pricing/">Upgrade to Regular</a>}
+      </details>
 
       {files.length > 0 && (
         <div className="file-list" role="list" aria-label={t.toolSelected}>
@@ -444,7 +447,7 @@ export function ConverterTool({
           <p className="check-line">{t.toolCheck}</p>
           {note ? (
             <p className="plan-note" role="status">
-              {note} <a href="/pricing/">Upgrade to Regular</a>
+              {note}
             </p>
           ) : null}
           {results.length > 1 && (

@@ -124,3 +124,5 @@
 .copy-block-example-and-limits .table-scroll { margin-block:24px; }
 .copy-block-example-and-limits caption { text-align:left; font-weight:700; padding-bottom:8px; }
 .copy-block-example-and-limits .format-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,28ch),1fr)); }
+
+.converter-options summary { cursor: pointer; min-height: 24px; }

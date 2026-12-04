@@ -21,8 +21,8 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
   const [annual, setAnnual] = useState(false);
   const [plans, comparison, questions] = content.sections;
   const table = comparison.table;
-  return <><SiteHeader config={config} /><main id="main" tabIndex={-1} className="pricing-main"><div className="wrap"><p className="updated"><time dateTime="2026-12-01">Updated 1 December 2026</time></p>
-    <header className="page-heading pricing-heading"><h1 id="pricing-title">{renderCopy(content.h1, "pricing-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "pricing-hero")}</p>
+  return <><SiteHeader config={config} /><main id="main" tabIndex={-1} className="pricing-main"><div className="wrap">
+    <header className="page-heading pricing-heading"><h1 id="pricing-title">{renderCopy(content.h1, "pricing-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "pricing-hero")} <time dateTime="2026-12-01">Updated 1 December 2026.</time></p>
     </header>
     <section id={plans.id} aria-labelledby="plans-title"><h2 id="plans-title">{plans.title}</h2><p>{plans.body}</p>
       <div className="billing-toggle" role="group" aria-label="Billing period"><button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button><button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>Annual, two months free</button></div>
