@@ -2,7 +2,7 @@
   "title": "Vidshift: Free MOV to MP4 Converter",
   "description": "Convert a MOV, MP4, M4V or WebM file to an H.264 and AAC MP4 in your browser. One file at a time, no upload, no account.",
   "h1": "Vidshift: convert a MOV file to MP4",
-  "heroText": "Choose one local video. Vidshift rewrites it as an MP4 with H.264 video and AAC audio, then you download the new file.",
+  "heroText": "Choose a local video to convert to MP4. The new file contains H.264 video and AAC audio; the original stays on your device.",
   "sections": [
     {
       "id": "what-you-get",
@@ -12,22 +12,91 @@
     {
       "id": "how-it-works",
       "title": "How a conversion runs",
-      "body": "Choose the video, then convert it. The original file stays on your device. Vidshift accepts one local MOV, MP4, M4V, or WebM at a time on the free path, rewrites it in this browser, and offers the new MP4 for download. Nothing is uploaded, and you do not sign in to convert that one file. While it runs, the page names the current step and the time already used. It does not guess a remaining time. You can start the next file when this one is done."
+      "steps": [
+        {
+          "title": "Choose the source",
+          "body": "Select one local MOV, MP4, M4V or WebM. Nothing is uploaded, and you do not sign in to convert that one file."
+        },
+        {
+          "title": "Watch the conversion",
+          "body": "Vidshift rewrites the video in this browser. The page names the current step and the time already used; it does not guess a remaining time."
+        },
+        {
+          "title": "Download the new MP4",
+          "body": "Save the new file. The original stays on your device, and you can start the next file when this one is done."
+        }
+      ],
+      "body": ""
     },
     {
       "id": "verify-playback",
       "title": "Play it on the other device",
-      "body": "Play the downloaded MP4 on the device that could not open the original. Check the picture, the sound, and whether they stay together. A preview in this browser is not the proof. The file has to open where you will actually send it, with the picture and the sound starting together and staying together through the end. If an iPhone clip will not open on a colleague's laptop, send the downloaded file rather than a link to this tab. Open it in the app the recipient actually uses, play a section with speech or music, then skip toward the end. If the copy still will not play, use the contact form and include the original format, the receiving device and player, and whether the picture, the sound, or both failed."
+      "steps": [
+        {
+          "title": "Check the target device",
+          "body": "Play the downloaded MP4 on the device that could not open the original. Check the picture, the sound, and whether they stay together. A preview in this browser is not the proof. The file has to open where you will actually send it, with the picture and the sound starting together and staying together through the end."
+        },
+        {
+          "title": "Run a playback test",
+          "body": "If an iPhone clip will not open on a colleague's laptop, send the downloaded file rather than a link to this tab. Open it in the app the recipient actually uses, play a section with speech or music, then skip toward the end."
+        },
+        {
+          "title": "Report a failed check",
+          "body": "If the copy still will not play, use the contact form and include the original format, the receiving device and player, and whether the picture, the sound, or both failed."
+        }
+      ],
+      "body": ""
     },
     {
       "id": "example-and-limits",
       "title": "Size and batch limits",
-      "body": "The sample is \"Big Buck Bunny trailer\" under a Creative Commons Attribution license: https://peach.blender.org/. The free converter handles one file at a time on your device, up to 200 MB. Batch conversion is a paid local plan, and buying is not open yet. Regular is planned for up to ten local files at once, and Studio for up to thirty. Both stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open. A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit. Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
+      "table": {
+        "caption": "Local conversion limits",
+        "columns": [
+          "Plan",
+          "Files at once",
+          "Availability"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "1",
+              "Open now"
+            ]
+          },
+          {
+            "cells": [
+              "Regular",
+              "10",
+              "Planned"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "30",
+              "Planned"
+            ]
+          }
+        ]
+      },
+      "body": "The free converter handles one file at a time on your device, up to 200 MB. Paid batches also stay on this device. There is no cloud minute pack to buy, and nothing to purchase until those plans open.",
+      "items": [
+        {
+          "title": "Attachment size",
+          "body": "A 40 MB phone clip fits the free limit, but that size describes the input. If you are sending the result as an attachment, check the downloaded copy against your mail app's limit."
+        },
+        {
+          "title": "Time to finish",
+          "body": "Processing time depends on the clip and your device. There is no promised finish time, and the browser is not guaranteed to use hardware encoding."
+        }
+      ]
     },
     {
       "id": "back-to-converter",
       "title": "Ready to convert?",
-      "body": "Convert my video"
+      "body": "[Convert my video](#converter)"
     }
   ],
   "faq": [

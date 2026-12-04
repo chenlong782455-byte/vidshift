@@ -60,7 +60,7 @@ const en = {
   contactSent: "Your message was stored. We will reply to the email you provided.",
   contactError: "The message could not be stored. Please try again.",
   contactEmailInvalid: "Enter a valid email address.",
-  contactMessageShort: "Write at least 10 characters so we know what to look at.",
+  contactMessageShort: "Enter a message before sending.",
   signInContinue: "",
   signInChecking: "",
   signInSignedIn: "",

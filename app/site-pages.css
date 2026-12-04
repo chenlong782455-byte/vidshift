@@ -59,3 +59,15 @@
   .legal-summary { position: static; }
   .contact-email { font-size: 22px; overflow-wrap: anywhere; }
 }
+.pricing-main .pricing-heading h1 { font-size: var(--type-display); }
+.pricing-main .wrap > section + section { margin-top: clamp(40px, 5vw, 72px); }
+.pricing-main section > h2 { margin: 0 0 8px; font-size: var(--type-title); line-height: 1.1; }
+.pricing-main section > p, .pricing-heading .lede, .pricing-main details p { max-width: 68ch; margin: 0 0 20px; }
+.tier-label { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.tier-label h3 { font-size: 30px; line-height: 1.2; margin: 0; }
+.tier-label .recommendation { color: var(--accent); font-size: 16px; font-weight: 650; }
+.tier-card.recommended { outline: 2px solid var(--accent); }
+.tier-card p { margin: 0; }
+.tier-card .coming-soon { margin-top: auto; }
+.tier-card .price-line { font-variant-numeric: tabular-nums; }
+.pricing-main details { border-top: 1px solid var(--line); }

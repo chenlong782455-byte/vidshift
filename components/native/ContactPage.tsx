@@ -29,20 +29,20 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
     event.preventDefault();
     const trimmedName = name.trim().replace(/\s+/g, " ");
     const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim().replace(/\s+/g, " ");
+    const trimmedMessage = message.trim();
     if (website.trim()) {
       setState("error");
       setReason("rejected");
       setStatus(strings.contactError);
       return;
     }
-    if (trimmedEmail && (!trimmedEmail.includes("@") || !trimmedEmail.includes("."))) {
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setState("error");
       setReason("invalid-email");
       setStatus(strings.contactEmailInvalid);
       return;
     }
-    if (trimmedMessage.length < 2) {
+    if (!trimmedMessage) {
       setState("error");
       setReason("message-short");
       setStatus(strings.contactMessageShort);
@@ -52,7 +52,7 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
     setReason("");
     setStatus(strings.contactSending);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -63,15 +63,13 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
         }),
       });
       const result = (await response.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
-      // A valid message is a success even when D1 is unbound (404/501/503).
-      // Only an explicit invalid payload stays on the error state.
       if (result.error === "invalid") {
         setState("error");
         setReason("invalid");
         setStatus(strings.contactError);
         return;
       }
-      if (response.ok || response.status === 404 || response.status === 501 || response.status === 503) {
+      if (response.ok && result.ok === true && result.stored === true) {
         setState("success");
         setReason("");
         setStatus(strings.contactSent);
@@ -110,6 +108,19 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             noValidate
           >
             <h2>Send a message</h2>
+            <label htmlFor={messageId}>{strings.contactMessage}</label>
+            <textarea
+              id={messageId}
+              name="message"
+              data-tool-input="message"
+              required
+              aria-invalid={reason === "message-short" || undefined}
+              aria-describedby={reason === "message-short" ? statusId : undefined}
+              rows={7}
+              maxLength={8000}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+            />
             <label htmlFor={nameId}>{strings.contactName}</label>
             <input
               id={nameId}
@@ -124,22 +135,15 @@ export function ContactPage({ config, content }: { config: SiteConfig; content: 
             <input
               id={emailId}
               name="email"
+              aria-invalid={reason === "invalid-email" || undefined}
+              aria-describedby={reason === "invalid-email" ? statusId : undefined}
               type="email"
               autoComplete="email"
               maxLength={320}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
             />
-            <label htmlFor={messageId}>{strings.contactMessage}</label>
-            <textarea
-              id={messageId}
-              name="message"
-              rows={7}
-              maxLength={8000}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-            />
-            <div className="hp">
+            <div hidden>
               <label htmlFor={websiteId}>Website</label>
               <input
                 id={websiteId}

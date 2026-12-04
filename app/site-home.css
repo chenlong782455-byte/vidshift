@@ -119,3 +119,8 @@
   .format-grid, .notes-grid, .step-list { grid-template-columns: 1fr; }
   .copy-block { padding-block: 36px; }
 }
+.home-sections .copy-block-example-and-limits .section-heading { display:block; }
+.home-sections .section-heading p { max-width:68ch; }
+.copy-block-example-and-limits .table-scroll { margin-block:24px; }
+.copy-block-example-and-limits caption { text-align:left; font-weight:700; padding-bottom:8px; }
+.copy-block-example-and-limits .format-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,28ch),1fr)); }

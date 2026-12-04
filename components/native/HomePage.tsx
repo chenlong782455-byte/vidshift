@@ -43,6 +43,7 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
                   ))}
                 </ol>
               ) : null}
+              {section.table ? <div className="table-scroll"><table className="compare-table"><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row.cells[0]}><th scope="row">{row.cells[0]}</th>{row.cells.slice(1).map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div> : null}
               {section.items ? (
                 <div className="format-grid">
                   {section.items.map((item) => (
