@@ -2,7 +2,7 @@
   "title": "Vidshift: Free MOV to MP4 Converter",
   "description": "Convert a MOV, MP4, M4V or WebM file to an H.264 and AAC MP4 in your browser. One file at a time, no upload, no account.",
   "h1": "Vidshift: convert a MOV file to MP4",
-  "heroText": "Choose a local video to convert to MP4. The new file contains H.264 video and AAC audio; the original stays on your device.",
+  "heroText": "Choose a local video to convert to MP4 with H.264 video and AAC audio.",
   "sections": [
     {
       "id": "what-you-get",
@@ -23,10 +23,25 @@
         },
         {
           "title": "Download the new MP4",
-          "body": "Save the new file. The original stays on your device, and you can start the next file when this one is done."
+          "body": "Save the new file. For another clip, start the next conversion when this one is done."
         }
       ],
       "body": ""
+    },
+    {
+      "id": "supported-inputs",
+      "title": "Files you can open",
+      "body": "Start with a local MOV file, MP4, M4V, or WebM. If the clip is still in a message or cloud folder, save a copy to your device first.",
+      "items": [
+        {
+          "title": "File name vs. format",
+          "body": "Renaming the extension doesn’t rewrite the picture or sound inside the file. Use the original clip if your only other copy was compressed by a messaging app."
+        },
+        {
+          "title": "Where processing happens",
+          "body": "Browser conversion uses your device to do the work, as explained in this [browser media conversion guide](https://ffmpegwasm.netlify.app/docs/overview) (accessed December 1, 2026). The [privacy policy](/privacy/) explains how account and site data are handled."
+        }
+      ]
     },
     {
       "id": "verify-playback",
