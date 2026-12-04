@@ -1,0 +1,47 @@
+{
+  "title": "Vidshift: convert a file without an account",
+  "description": "Free conversion of one file does not need an account. Convert a video on this device.",
+  "h1": "Convert a file, no account",
+  "heroText": "One file converts on this device with no account. Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd.",
+  "ctas": [
+    {
+      "label": "Convert a file",
+      "href": "/",
+      "primary": true,
+      "action": "link"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-one-file-covers",
+      "title": "No account for one file",
+      "body": "If you only need to [convert one file for free](/), start on the converter. If you want to see what a batch plan will include later, [compare plans](/pricing/)."
+    },
+    {
+      "id": "if-something-is-missing",
+      "title": "If something is missing",
+      "body": "Questions go through the [contact form](/contact/). Do not include a password or card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Convert a file, no account",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vidshift",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  }
+}

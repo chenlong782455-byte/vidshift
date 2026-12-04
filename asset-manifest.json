@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/batch-queue-size.svg",
+    "/images/entities/max-file-size.svg",
+    "/images/entities/sessions-per-month.svg",
+    "/images/entities/sign-in-required.svg"
+  ],
+  "missing": []
+}

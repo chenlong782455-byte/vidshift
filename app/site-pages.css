@@ -1,0 +1,73 @@
+.page-heading, .about-heading, .legal-heading { max-width: none; margin: 0 0 28px; }
+.page-heading h1, .about-heading h1, .legal-heading h1, .contact-intro h1, .signin-card h1 { margin: 0 0 10px; font-size: var(--display); line-height: 1.05; text-wrap: balance; }
+.page-heading .lede, .about-heading .lede, .legal-heading .lede, .contact-intro .lede, .signin-card .lede { margin: 0 0 12px; font-size: 18px; color: var(--text-muted); text-wrap: pretty; }
+.page-heading, .about-heading, .legal-heading { text-align: left; }
+.billing-toggle { display: flex; justify-content: flex-start; gap: 8px; margin: 0 0 22px; }
+.billing-toggle button { min-height: 44px; padding: 8px 18px; border: 2px solid transparent; border-radius: 999px; background: var(--surface); color: var(--text); }
+.billing-toggle button[aria-pressed="true"] { background: var(--accent); color: #1a1208; border-color: var(--accent); }
+.billing-toggle button:hover { border-color: var(--accent); }
+.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin-inline: 0; width: 100%; }
+.tier-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--surface); border-radius: var(--radius); }
+.tier-card.popular { background: #1a5c48; outline: 3px solid var(--accent); }
+.tier-name { margin: 0; font-family: var(--display); font-size: 28px; }
+.price-line { display: flex; align-items: baseline; gap: 8px; margin: 4px 0; }
+.price-line strong { font-family: var(--display); font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+.price-line s, .price-note, .tier-note { color: var(--text-muted); }
+.price-note, .tier-note { margin: 0; }
+.feature-list { margin: 8px 0 16px; padding: 0; list-style: none; }
+.feature-list li { padding: 7px 0; }
+.tier-card .button, .tier-card .text-link { margin-top: auto; }
+.comparison { margin-top: 36px; }
+.comparison h2, .faq-section h2, .content-section h2, .contact-sections h2, .signin-copy h2, .legal-copy h2, .about-section h2 { margin: 0 0 12px; font-size: var(--title); text-wrap: balance; }
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th, .compare-table td { padding: 12px 10px; text-align: left; vertical-align: top; }
+@media (max-width: 400px) { .compare-table th, .compare-table td { padding-inline: 3px; } }
+.compare-table thead th { background: var(--surface); }
+.compare-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.faq-section { max-width: none; margin: 36px 0 0; width: 100%; }
+.faq-section details { padding: 12px 0; }
+.faq-section summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
+.contact-layout, .signin-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); gap: 28px; align-items: start; }
+.contact-direct, .contact-form, .signin-card, .legal-summary, .about-section { padding: 22px; background: var(--surface); border-radius: var(--radius); }
+.contact-email { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-size: 28px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.contact-form { display: grid; gap: 12px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 650; }
+.contact-form input, .contact-form textarea { min-height: 44px; padding: 10px 12px; border: 2px solid #8fbfa8; border-radius: 8px; background: #0c3d2e; color: var(--text); font: inherit; }
+.contact-form textarea { min-height: 140px; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--accent); border-color: var(--accent); }
+.hp { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.contact-sections, .signin-copy, .legal-copy { display: grid; gap: 22px; grid-column: 1 / -1; }
+.notes-grid, .legal-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.notes-grid article, .legal-points article { padding: 14px; background: #0c3d2e; border-radius: 10px; }
+.notes-grid h3, .legal-points h3 { margin: 0 0 6px; font-size: 18px; }
+.legal-layout { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 72ch); gap: 28px; align-items: start; }
+.legal-heading, .about-heading { grid-column: 1 / -1; }
+.legal-summary { position: sticky; top: 84px; }
+.about-ledger { display: grid; gap: 22px; }
+.about-section { max-width: 72ch; margin-inline: auto; }
+.signin-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+.ticket-stub { display: grid; place-items: center; min-height: 88px; background: var(--accent); color: #1a1208; font-family: var(--display); font-size: 28px; border-radius: 8px; }
+.google-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; border-radius: 8px; background: #f4efe4; color: #1a1208; font-weight: 700; text-decoration: none; }
+.google-button span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1a1208; color: #f4efe4; }
+.account-summary { display: grid; gap: 8px; }
+.step-list { margin: 0; padding-left: 1.2em; }
+.step-list li { margin: 0 0 10px; }
+@media (max-width: 800px) {
+  .tier-grid, .contact-layout, .signin-layout, .legal-layout, .notes-grid, .legal-points { grid-template-columns: 1fr; }
+  .price-line strong { font-size: 40px; }
+  .signin-card { grid-template-columns: 1fr; }
+  .legal-summary { position: static; }
+  .contact-email { font-size: 22px; overflow-wrap: anywhere; }
+}
+.pricing-main .pricing-heading h1 { font-size: var(--type-display); }
+.pricing-main .wrap > section + section { margin-top: clamp(40px, 5vw, 72px); }
+.pricing-main section > h2 { margin: 0 0 8px; font-size: var(--type-title); line-height: 1.1; }
+.pricing-main section > p, .pricing-heading .lede, .pricing-main details p { max-width: 68ch; margin: 0 0 20px; }
+.tier-label { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.tier-label h3 { font-size: 30px; line-height: 1.2; margin: 0; }
+.tier-label .recommendation { color: var(--accent); font-size: 16px; font-weight: 650; }
+.tier-card.recommended { outline: 2px solid var(--accent); }
+.tier-card p { margin: 0; }
+.tier-card .coming-soon { margin-top: auto; }
+.tier-card .price-line { font-variant-numeric: tabular-nums; }
+.pricing-main details { border-top: 1px solid var(--line); }

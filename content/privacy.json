@@ -1,0 +1,56 @@
+{
+  "title": "Vidshift Privacy Policy: Your Files Stay on Your Device",
+  "description": "Vidshift privacy policy: files are converted in your browser and never uploaded. What the site collects, how long it is kept, and how to ask for deletion.",
+  "h1": "Vidshift privacy policy",
+  "heroText": "Your video files never leave your device: Vidshift [converts them in your browser](/), so there is nothing to upload and nothing for us to store. This policy lists the little data the site does hold and how to have it deleted.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files-stay-local",
+      "title": "Your files never reach us",
+      "body": "Conversion runs entirely in your browser: Vidshift never receives, stores or sees the videos you convert. There is no upload step, so there is nothing to leak."
+    },
+    {
+      "id": "what-the-site-collects",
+      "title": "What the site does collect",
+      "body": "Running a paid plan and answering messages takes a small amount of data.",
+      "items": [
+        {
+          "title": "Account email",
+          "body": "If you sign in for a paid plan, your email address identifies your account and your sign-ins."
+        },
+        {
+          "title": "Payment details",
+          "body": "Buying is not open until payment is connected. When checkout opens, the payment provider handles the card; the card number never touches Vidshift's pages or servers."
+        },
+        {
+          "title": "Contact messages",
+          "body": "Messages sent through the [contact form](/contact/) are kept so the owner can read and answer them."
+        }
+      ]
+    },
+    {
+      "id": "deletion",
+      "title": "How long it is kept, and deletion",
+      "body": "Account and payment records are kept while your account is active and as long as billing rules require; contact messages are kept until they are no longer needed. To have your data deleted, write through the contact form and say what you want removed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

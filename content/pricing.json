@@ -1,0 +1,152 @@
+{
+  "title": "Vidshift Pricing: Free, Regular and Studio Plans",
+  "description": "Vidshift pricing: convert one file free, or pick Regular ($9/mo) or Studio ($19/mo) for local batches of 10 files at 1 GB or 30 files at 2 GB.",
+  "h1": "Vidshift pricing: Free, Regular and Studio",
+  "heroText": "Convert a single video free, or compare local batch limits for Regular and Studio.",
+  "ctas": [
+    {
+      "label": "Try the free converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "The free converter is open now. Regular and Studio are planned; paid subscriptions are not yet available."
+    },
+    {
+      "id": "comparison",
+      "title": "What each plan adds",
+      "body": "Every plan returns the same MP4 output, H.264 video with AAC audio, so the choice is only about batch size and caps.",
+      "table": {
+        "caption": "Vidshift plans compared",
+        "columns": [
+          "What you get",
+          "Free",
+          "Regular",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files in one batch queue",
+              "1",
+              "10",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "batch-queue-size",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Largest single file",
+              "200 MB",
+              "1 GB",
+              "2 GB"
+            ],
+            "status": "working",
+            "recordKey": "max-file-size",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Sign-in required",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "sign-in-required",
+            "observedAt": "2026-12-01"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "For help with a specific charge or subscription, [write through the contact form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a paid plan?",
+      "answer": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded, as the [terms of use](/terms/) spell out."
+    },
+    {
+      "question": "What happens if a file is larger than my plan allows?",
+      "answer": "A file over the single-file limit cannot be converted on that plan. A larger batch allowance lets you queue more files, not combine their size allowances. The limits apply per batch, not per month."
+    },
+    {
+      "question": "Can I switch between monthly and yearly billing?",
+      "answer": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel a paid plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a file is larger than my plan allows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A file over the single-file limit cannot be converted on that plan. A larger batch allowance lets you queue more files, not combine their size allowances. The limits apply per batch, not per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch between monthly and yearly billing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

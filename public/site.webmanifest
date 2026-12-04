@@ -1,0 +1,16 @@
+{
+  "name": "Vidshift",
+  "short_name": "Vidshift",
+  "description": "Turn one phone MOV into an H.264 and AAC MP4 on your device. One file is free, with no upload and no sign-in. Download it and test playback where it failed.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c3d2e",
+  "theme_color": "#0c3d2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
