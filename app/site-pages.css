@@ -60,7 +60,8 @@
   .contact-email { font-size: 22px; overflow-wrap: anywhere; }
 }
 .pricing-main .pricing-heading h1 { font-size: var(--type-display); }
-.pricing-main .wrap > section + section { margin-top: clamp(40px, 5vw, 72px); }
+.pricing-main .wrap > section { padding-block: 0; }
+.pricing-main .wrap > section + section { margin-top: var(--space-section); }
 .pricing-main section > h2 { margin: 0 0 8px; font-size: var(--type-title); line-height: 1.1; }
 .pricing-main section > p, .pricing-heading .lede, .pricing-main details p { max-width: 68ch; margin: 0 0 20px; }
 .tier-label { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
