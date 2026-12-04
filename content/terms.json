@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Renewal",
-          "body": "When paid plans open, they renew monthly until cancelled. A yearly plan is also offered, and the first month of Regular is $1 for new customers only."
+          "body": "When paid plans open, they renew monthly until cancelled. A yearly plan renews once a year."
         },
         {
           "title": "Cancellation",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Current prices",
-          "body": "Free is $0. Regular is $9/month, first month $1 for new customers only, or $90/year. Studio is $19/month, or $190/year. Paid plans are not open for purchase yet."
+          "body": "Free is $0. Regular is $9.90/month, or $90/year. Studio is $19.99/month, or $190/year. Paid plans are not open for purchase yet."
         }
       ]
     },

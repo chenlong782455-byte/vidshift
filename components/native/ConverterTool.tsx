@@ -453,7 +453,6 @@ export function ConverterTool({
               ref={videoRef}
               className="result-video"
               src={currentResult.url}
-              controls
               playsInline
               preload="auto"
               aria-label={currentResult.name}
@@ -461,6 +460,7 @@ export function ConverterTool({
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}
               onTimeUpdate={(event) => setPlayTime(event.currentTarget.currentTime)}
+              onDurationChange={(event) => { if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration); }}
               onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
             />
             <h3 className="result-title">{t.toolReady}</h3>
@@ -477,6 +477,7 @@ export function ConverterTool({
                 </div>
               ))}
             </div>
+            <div className="result-transport">
             <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
               <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}</svg>
               <span>{playing ? t.toolPause : t.toolPlay}</span>
@@ -498,6 +499,7 @@ export function ConverterTool({
               />
             </label>
             <output className="play-time">{clock(playTime)} / {clock(duration)}</output>
+            </div>
             <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
             {results.length > 1 && (
               <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>

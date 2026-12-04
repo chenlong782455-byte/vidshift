@@ -1,3 +1,4 @@
+import { PriceCards } from "./PriceCards";
 import Link from "next/link";
 import type { SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
@@ -15,7 +16,6 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
       label: "Monthly",
       values: PLAN_ORDER.map((id) => {
         const plan = PLANS[id];
-        if (plan.intro > 0) return `${money(plan.intro)} first month, then ${money(plan.monthly)}/month`;
         return `${money(plan.monthly)}/month`;
       }),
     },
@@ -41,35 +41,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
 
         <section id="plans" className="pricing-plans">
         <h2 className="section-label">Plans</h2>
-        <div className="pricing-grid" data-shipsite-price-view="monthly">
-          {PLAN_ORDER.map((id) => {
-            const plan = PLANS[id];
-            const paid = plan.monthly > 0;
-            return (
-              <article key={id} className={`tier-card${id === "regular" ? " featured" : ""}`} data-shipsite-plan={id}>
-                <h2>{plan.name}</h2>
-                <p className="price-amount">{money(plan.intro || plan.monthly)}</p>
-                <p className="price-period">
-                  {plan.intro
-                    ? `first month, then ${money(plan.monthly)}/month`
-                    : "/month"}
-                </p>
-                {plan.annual ? <p className="price-yearly">or {money(plan.annual)}/year, billed yearly</p> : <p className="price-yearly">No yearly charge</p>}
-                <p className="price-status">{paid ? "Not open yet" : "Available now"}</p>
-                <ul className="tier-benefits">
-                  <li>{plan.files} {plan.files === 1 ? "file" : "files"} per batch</li>
-                  <li>Up to {formatBytes(plan.size)} per file</li>
-                  <li>MP4 on this device</li>
-                </ul>
-                {paid ? (
-                  <button type="button" className="secondary-button" disabled>Coming soon</button>
-                ) : (
-                  <Link className="primary-button" href="/#converter">Use the free tool</Link>
-                )}
-              </article>
-            );
-          })}
-        </div>
+          <PriceCards />
         </section>
 
         <p className="pricing-return">

@@ -333,7 +333,7 @@
   }
 
   .table-scroll {
-    display: none;
+    display: block;
   }
 
   .compare-cards {
@@ -369,3 +369,7 @@
     color: var(--text-soft);
   }
 }
+
+.period-picker { display: inline-flex; gap: 4px; margin-bottom: 16px; }
+.period-picker button { padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.period-picker button[aria-pressed="true"] { background: var(--text); color: var(--surface); }

@@ -29,7 +29,7 @@ const en = {
   toolStepEncode: "Re-encoding to H.264 and AAC",
   toolStepWrite: "Packaging the MP4",
   toolElapsed: "Elapsed",
-  toolWorkingDetail: "Your tab is doing the work. You can keep using this page.",
+  toolWorkingDetail: "This tab re-encodes the video to H.264 and any audio to AAC in an MP4. It does not just change the file extension.",
   toolReady: "Your MP4 is ready",
   toolReadyDetail: "The preview or download is not proof the other device can play the file.",
   toolCheck: "Check picture, sound and sync on the other device. The preview or download is not proof the other device can play the file.",

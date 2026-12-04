@@ -1,9 +1,14 @@
 {
   "title": "Vidshift pricing: Free, Regular and Studio",
-  "description": "Free is $0. Regular is $9/month, first month $1 for new customers, or $90/year. Studio is $19/month or $190/year. Paid plans are coming soon.",
+  "description": "Free is $0. Regular is $9.90/month, or $90/year. Studio is $19.99/month or $190/year. Paid plans are coming soon.",
   "h1": "Vidshift pricing",
   "heroText": "Three plans. Free converts one video now. Regular and Studio list a monthly price and a yearly price, and are not open for purchase yet.",
-  "ctas": [{ "label": "Convert a video free", "href": "/#converter" }],
+  "ctas": [
+    {
+      "label": "Convert a video free",
+      "href": "/#converter"
+    }
+  ],
   "sections": [
     {
       "id": "compare",
@@ -13,7 +18,7 @@
     {
       "id": "billing",
       "title": "How billing works",
-      "body": "Each paid plan shows one monthly price and one yearly price. Yearly is the same plan billed once a year, not a fourth plan. Paid plans are not open for purchase yet."
+      "body": "The payment provider handles billing when checkout opens. No payment is due now."
     },
     {
       "id": "limits",
@@ -22,8 +27,13 @@
     }
   ],
   "faq": [
-    { "question": "What does each plan cost?", "answer": "Free is $0. Regular is $9/month, first month $1 for new customers only, or $90/year billed yearly. Studio is $19/month, or $190/year billed yearly." },
-    { "question": "Can I buy Regular or Studio today?", "answer": "No. Both paid plans are coming soon. Only the free converter is available now, with no login." },
-    { "question": "Is the first month $1 for everyone?", "answer": "No. The $1 first month is for new customers only, and only on Regular monthly. After that, Regular is $9/month. Yearly billing is $90 for Regular and $190 for Studio." }
+    {
+      "question": "What does each plan cost?",
+      "answer": "Free is $0. Regular is $9.90/month, or $90/year billed yearly. Studio is $19.99/month, or $190/year billed yearly."
+    },
+    {
+      "question": "Can I buy Regular or Studio today?",
+      "answer": "No. Both paid plans are coming soon. Only the free converter is available now, with no login."
+    }
   ]
 }
