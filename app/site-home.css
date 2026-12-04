@@ -295,10 +295,25 @@
 @media (max-width: 720px) {
   .result-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "video"
+      "copy"
+      "meta"
+      "download"
+      "play";
+  }
+
+  .result-layout > .seek-label,
+  .result-layout > .play-time,
+  .result-layout > .quiet-link {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .result-video {
     max-height: 140px;
+    width: 100%;
   }
 }
 
@@ -319,10 +334,10 @@
 .result-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) auto auto;
-  grid-template-rows: 28px 24px 72px;
+  grid-template-rows: 28px auto 40px;
   grid-template-areas:
     "video copy download download"
-    "video meta meta meta"
+    "video meta download download"
     "video play seek time";
   column-gap: 8px;
   row-gap: 6px;
@@ -398,8 +413,31 @@
 .download-list {
   grid-area: download;
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.download-row {
+  display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.device-check {
+  flex: 1 1 220px;
+  margin: 0;
+  min-width: 180px;
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink, var(--text));
+  overflow: visible;
 }
 
 .result-side .primary-button,

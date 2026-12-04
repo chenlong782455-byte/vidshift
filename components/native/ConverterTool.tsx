@@ -459,9 +459,14 @@ export function ConverterTool({
             <p className="size-change" title={`${currentResult.name} · H.264 + AAC · ${megabytes(currentResult.sourceBytes)} to ${megabytes(currentResult.size)}`}>{currentResult.hasAac ? "H.264 and AAC" : "H.264 + AAC when the source has audio. This file has no audio track."} · {megabytes(currentResult.sourceBytes)} to {megabytes(currentResult.size)}</p>
             <div className="download-list">
               {results.map((result, index) => (
-                <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
-                  {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
-                </a>
+                <div className="download-row" key={result.url}>
+                  <a className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
+                    {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
+                  </a>
+                  <p className="device-check" data-device-check>
+                    {t.toolCheck}
+                  </p>
+                </div>
               ))}
             </div>
             <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
