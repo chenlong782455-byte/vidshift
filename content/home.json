@@ -7,7 +7,7 @@
     {
       "id": "what-you-get",
       "title": "What the MP4 contains",
-      "body": "The converter writes a new MP4 with H.264 video and AAC audio. It does not just rename the file. A phone that refused the original MOV can open this MP4 because both tracks use codecs almost every player already has. The picture size and length stay close to the source. After the download, play the file on the device that could not open it and check the picture, the sound, and whether they stay in sync. If that device still refuses the file, convert once more from the original rather than renaming the download."
+      "body": "The new MP4 contains H.264 video and, if the source has sound, AAC audio. Conversion changes the tracks inside the file, not just its name. A phone that refused the original MOV can open this MP4 because both tracks use codecs almost every player already has. The picture size and length stay close to the source. After the download, play the file on the device that could not open it and check the picture, the sound, and whether they stay in sync. If that device still refuses the file, convert once more from the original rather than renaming the download."
     },
     {
       "id": "how-it-works",
@@ -15,7 +15,7 @@
       "steps": [
         {
           "title": "Choose the source",
-          "body": "Select one local MOV, MP4, M4V or WebM. Nothing is uploaded, and you do not sign in to convert that one file."
+          "body": "Use Choose file or drag the original clip into the converter. You do not need to sign in."
         },
         {
           "title": "Watch the conversion",
@@ -31,7 +31,7 @@
     {
       "id": "supported-inputs",
       "title": "Files you can open",
-      "body": "Start with a local MOV file, MP4, M4V, or WebM. If the clip is still in a message or cloud folder, save a copy to your device first.",
+      "body": "If the clip is still in a message or cloud folder, save a copy to your device first.",
       "items": [
         {
           "title": "File name vs. format",
@@ -132,8 +132,8 @@
       "answer": "No. The original stays on your device. Vidshift reads it in this browser, writes a new MP4 there, and never uploads the clip."
     },
     {
-      "question": "Which files can I convert?",
-      "answer": "Choose a MOV, MP4, M4V or WebM file. Vidshift writes a new MP4 with H.264 video and AAC audio if the source has sound. A damaged file, or any other type, stops with a reason you can retry."
+      "question": "What if the converter cannot read my clip?",
+      "answer": "Read the reason shown for the file. If the copy is damaged, get a fresh copy from the device that recorded it and try again. If its format is unsupported, choose a different source file."
     }
   ],
   "schema": {
