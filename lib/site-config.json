@@ -155,7 +155,7 @@
       "copyContractRef": "copy:2f5397a9fe2e749837d691a49e6d436f56f99e6af6a02e2b4bf0dd2b77f2e8a3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/about/",
@@ -772,5 +772,6 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }

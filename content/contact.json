@@ -34,8 +34,8 @@
       "body": "Three limits come up often enough to name here.",
       "items": [
         {
-          "title": "Recovering a file",
-          "body": "Files never leave your device, so a failed conversion leaves nothing on our side to recover; run it again on the [converter](/)."
+          "title": "Recovering a file after a failed conversion",
+          "body": "Your video stays on your device, so we don’t have a copy to recover. Open the [converter](/) and select your original file again. If it fails again, try the same file in another up-to-date browser on the same device. When you contact us, include the browser names and versions, which step failed in each, and any error message. No need to send the video."
         },
         {
           "title": "Formats the tool does not read",
