@@ -7,7 +7,7 @@ import type { PageContent } from "../../lib/content";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/render-copy";
 
-import { PLANS, PLAN_ORDER, money } from "../../lib/plans";
+import { PLANS, PLAN_ORDER, money, quote } from "../../lib/plans";
 
 const tierNotes = {
   free: "Convert one clip for a handoff.",
@@ -27,14 +27,15 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
     <div className="tier-grid">{PLAN_ORDER.map((id) => {
       const tier = PLANS[id];
       const isFree = tier.id === "free";
-      const headline = annual ? Math.round(tier.annual / 12) : tier.monthly;
+      const offer = quote(id, annual ? "annual" : "monthly", true);
       return <article className={`tier-card ${tier.name === "Regular" ? "recommended" : ""}`} key={tier.id}>
         <div className="tier-label"><h3>{tier.name}</h3>{tier.id === "regular" ? <span className="recommendation">Most popular</span> : null}</div><p>{tierNotes[id]}</p>
         <div className="price-line">
-          <strong>{money(headline)}</strong>
-          <span>/ month</span>
+          <strong>{money(offer.renewal)}</strong>
+          {!isFree && <span>/{annual ? "year" : "month"}</span>}
         </div>
-        <p className="billing-note">{isFree ? "No payment details" : annual ? `Billed ${money(tier.annual)} yearly, save ${Math.round((1 - tier.annual / (tier.monthly * 12)) * 100)}%` : "Monthly rate · cancel any time"}</p>
+        <p className="billing-note">{isFree ? "No payment details" : annual ? "Billed yearly" : `Or ${money(tier.annual)}/year (billed yearly)`}</p>
+        {offer.intro && <p>{money(offer.first)} for the first month for eligible first-time subscribers, then {money(offer.renewal)}/month.</p>}
         <ul className="tier-limits"><li>{isFree ? "1 file at a time" : `Up to ${tier.files} files per batch`}</li><li>{isFree ? "200 MB" : `${tier.size / 1e9} GB`} per file</li></ul>
         {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Not yet available</p>}
       </article>;

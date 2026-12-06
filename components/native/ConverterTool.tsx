@@ -119,7 +119,7 @@ export function ConverterTool({
   const freeNote = (count: number, oversized: boolean) => oversized
     ? fill(t.toolErrorSize, { mb: Math.round(plan.maxBytes / 1_000_000) })
     : count > plan.maxFiles
-      ? "Free converts one video at a time. Upgrade to Regular for up to 10 videos. The first file is converting."
+      ? "Free converts one video at a time. Regular batches are not yet available. The first file is converting."
       : "";
 
   const useSample = async () => {
@@ -442,10 +442,10 @@ export function ConverterTool({
               </a>
             ))}
           </div>
-          <p className="check-line">{t.toolCheck} Open the saved MP4 in the app you’ll use: play a few seconds, listen for sound if the source has audio, then seek near the end.</p>
+          <p className="check-line">{t.toolCheck} The preview is not proof of playback on the target device. Open the saved MP4 there: check picture, sound and sync, then seek near the end.</p>
           {note ? (
             <p className="plan-note" role="status">
-              {note} <a href="/pricing/">Upgrade to Regular</a>
+              {note} <a href="/pricing/">Compare plans</a>
             </p>
           ) : null}
           {results.length > 1 && (
