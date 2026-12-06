@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: convert one file free. Coming soon: Regular ($9.90/mo) for batches of 10 files at 1 GB each and Studio ($19.99/mo) for 30 at 2 GB each.",
+      "description": "Vidshift pricing: convert one file free. Coming soon: Regular for batches of 10 files at 1 GB each and Studio for batches of 30 files at 2 GB each.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",

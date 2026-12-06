@@ -15,7 +15,7 @@
       "steps": [
         {
           "title": "Choose the source",
-          "body": "Select one local MOV, MP4, M4V or WebM. Nothing is uploaded, and you do not sign in to convert that one file."
+          "body": "Click Choose file and select the clip you want to send. You don’t need to sign in."
         },
         {
           "title": "Watch the conversion",
@@ -31,7 +31,7 @@
     {
       "id": "supported-inputs",
       "title": "Files you can open",
-      "body": "Start with a local MOV file, MP4, M4V, or WebM. If the clip is still in a message or cloud folder, save a copy to your device first.",
+      "body": "If the clip is still in a message or cloud folder, save a copy to your device before opening it here.",
       "items": [
         {
           "title": "File name vs. format",
@@ -132,8 +132,8 @@
       "answer": "No. The original stays on your device. Vidshift reads it in this browser, writes a new MP4 there, and never uploads the clip."
     },
     {
-      "question": "Which files can I convert?",
-      "answer": "Choose a MOV, MP4, M4V or WebM file. Vidshift writes a new MP4 with H.264 video and AAC audio if the source has sound. A damaged file, or any other type, stops with a reason you can retry."
+      "question": "What should I do if my file won’t convert?",
+      "answer": "Read the reason shown beside the file. If the clip came from a message, check that the download finished and try that local copy. If the recording itself is damaged, ask the sender for a readable original."
     }
   ],
   "schema": {
