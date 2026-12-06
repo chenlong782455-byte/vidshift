@@ -19,22 +19,26 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
   const [annual, setAnnual] = useState(false);
   const [plans, comparison, questions] = content.sections;
   const table = comparison.table;
-  return <><SiteHeader config={config} /><main id="main" tabIndex={-1} className="pricing-main"><div className="wrap"><p className="updated"><time dateTime="2026-12-01">Updated 1 December 2026</time></p>
-    <header className="page-heading pricing-heading"><h1 id="pricing-title">{renderCopy(content.h1, "pricing-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "pricing-hero")}</p>
+  return <><SiteHeader config={config} /><main id="main" tabIndex={-1} className="pricing-main"><div className="wrap">
+    <header className="page-heading pricing-heading"><h1 id="pricing-title">{renderCopy(content.h1, "pricing-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "pricing-hero")} <time dateTime="2026-12-01">Updated 1 December 2026.</time></p>
     </header>
     <section id={plans.id} aria-labelledby="plans-title"><h2 id="plans-title">{plans.title}</h2><p>{plans.body}</p>
       <div className="billing-toggle" role="group" aria-label="Billing period"><button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button><button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>Annual</button></div>
     <div className="tier-grid">{PLAN_ORDER.map((id) => {
       const tier = PLANS[id];
       const isFree = tier.id === "free";
-      const headline = annual ? Math.round(tier.annual / 12) : tier.monthly;
+      const introductory = !annual && tier.id === "regular";
+      const headline = annual ? tier.annual : introductory ? tier.firstMonth : tier.monthly;
+      const monthlyTerms = tier.id === "regular"
+        ? `New customers: ${money(tier.firstMonth)} for the first month, then ${money(tier.monthly)}/month.`
+        : `${money(tier.monthly)}/month`;
       return <article className={`tier-card ${tier.name === "Regular" ? "recommended" : ""}`} key={tier.id}>
         <div className="tier-label"><h3>{tier.name}</h3>{tier.id === "regular" ? <span className="recommendation">Most popular</span> : null}</div><p>{tierNotes[id]}</p>
         <div className="price-line">
           <strong>{money(headline)}</strong>
-          <span>/ month</span>
+          {!isFree && <span>{annual ? "/year" : introductory ? "first month" : "/month"}</span>}
         </div>
-        <p className="billing-note">{isFree ? "No payment details" : annual ? `Billed ${money(tier.annual)} yearly, save ${Math.round((1 - tier.annual / (tier.monthly * 12)) * 100)}%` : "Monthly rate · cancel any time"}</p>
+        <p className="billing-note">{isFree ? "No payment details" : annual ? `Billed yearly. Monthly option: ${monthlyTerms}` : `${introductory ? `For new customers, then ${money(tier.monthly)}/month. ` : ""}Or ${money(tier.annual)}/year (billed yearly).`}</p>
         <ul className="tier-limits"><li>{isFree ? "1 file at a time" : `Up to ${tier.files} files per batch`}</li><li>{isFree ? "200 MB" : `${tier.size / 1e9} GB`} per file</li></ul>
         {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Not yet available</p>}
       </article>;
