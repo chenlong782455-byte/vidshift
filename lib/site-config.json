@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: convert one file free, or pick Regular ($9/mo) or Studio ($19/mo) for batch queues up to 30 files, bigger files and more monthly sessions.",
+      "description": "Vidshift pricing: convert one file free. Coming soon: Regular ($9.90/mo) for batches of 10 files at 1 GB each and Studio ($19.99/mo) for 30 at 2 GB each.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -766,12 +766,12 @@
     }
   ],
   "footerNote": "Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd. A download is not proof the other device can play the file.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "attribution": false
+  }
 }

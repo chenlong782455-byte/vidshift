@@ -355,6 +355,7 @@ export function ConverterTool({
           type="file"
           className="file-input"
           aria-label={t.toolChoose}
+          aria-describedby="source-formats"
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
           multiple
           data-multiple="true"
@@ -365,7 +366,7 @@ export function ConverterTool({
         </svg>
         <div className="drop-copy">
           <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
-          <span className="drop-or">{t.toolDrop}</span>
+          <span id="source-formats" className="drop-or">{t.toolDrop} · Free: one file up to 200 MB</span>
         </div>
 
       </div>
@@ -441,7 +442,7 @@ export function ConverterTool({
               </a>
             ))}
           </div>
-          <p className="check-line">{t.toolCheck}</p>
+          <p className="check-line">{t.toolCheck} Open the saved MP4 in the app you’ll use: play a few seconds, listen for sound if the source has audio, then seek near the end.</p>
           {note ? (
             <p className="plan-note" role="status">
               {note} <a href="/pricing/">Upgrade to Regular</a>

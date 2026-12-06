@@ -71,3 +71,10 @@
 .tier-card .coming-soon { margin-top: auto; }
 .tier-card .price-line { font-variant-numeric: tabular-nums; }
 .pricing-main details { border-top: 1px solid var(--line); }
+
+.pricing-main .tier-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pricing-main .tier-card > p, .pricing-main .tier-label h3 { margin: 0; }
+.pricing-main .tier-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pricing-main .price-line { margin: 14px 0 0; font-variant-numeric: tabular-nums; }
+.pricing-main .tier-limits { margin: 8px 0 auto; padding: 0 0 14px; list-style: none; line-height: 1.65; }
+.pricing-main .faq-section details p, .pricing-main .comparison-section > p { max-width: 72ch; }
