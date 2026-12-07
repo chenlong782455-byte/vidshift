@@ -85,7 +85,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: Free is $0. Regular is $9.90 a month or $99 a year. Studio is $19.99 a month or $199.90 a year. Paid checkout is not open yet.",
+      "description": "Vidshift pricing: Free is $0. Regular is $1 for the first month, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",

@@ -29,14 +29,16 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
       const isFree = tier.id === "free";
       const offer = quote(id, annual ? "annual" : "monthly", true);
       const period = annual ? "year" : "month";
+      const headline = isFree ? money(0) : annual ? money(tier.annual / 12) : money(offer.first);
       return <article className={`tier-card ${tier.id === "regular" ? "recommended" : ""}`} key={tier.id}>
         <div className="tier-label"><h3>{tier.name}</h3>{tier.id === "regular" ? <span className="recommendation">Most popular</span> : null}</div>
         <p className="tier-note">{tierNotes[id]}</p>
         <div className="price-line">
-          <strong>{isFree ? money(0) : annual ? `$${(tier.annual / 12 / 100).toFixed(2)}` : money(tier.monthly)}</strong>
+          <strong>{headline}</strong>
           {!isFree && <span>/month</span>}
+          {offer.intro && <s className="was-price">{money(offer.renewal)}</s>}
         </div>
-        <p className="billing-note">{isFree ? "Open now. No payment details." : annual ? `Billed ${money(tier.annual)} once a year. Save two months.` : `Billed ${money(tier.monthly)} each month.`}</p>
+        <p className="billing-note">{isFree ? "Open now. No payment details." : offer.intro ? `Then ${money(offer.renewal)} a month. New customers only.` : annual ? `Billed ${money(tier.annual)} a year. Save two months.` : `Billed ${money(tier.monthly)} each month.`}</p>
         <ul className="tier-limits"><li>{isFree ? "1 video" : `${tier.files} videos in one batch`}</li><li>{isFree ? "Up to 200 MB" : `Up to ${tier.size / 1e9} GB each`}</li><li>MP4 with H.264 and AAC</li></ul>
         {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Not yet available</p>}
       </article>;
