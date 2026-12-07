@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Free: $0. The free converter is open now.\n\nRegular: $9/month, with the first month for $1 on monthly billing, or $90/year (billed yearly).\n\nStudio: $19/month or $190/year (billed yearly).\n\nRegular and Studio are planned; paid subscriptions are not yet available."
+      "body": "Free is $0 and open now. Regular is $9 a month or $90 a year. Studio is $19 a month or $190 a year. Paid checkout is not open yet."
     },
     {
       "id": "comparison",

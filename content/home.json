@@ -1,8 +1,8 @@
 {
-  "title": "Vidshift: Free MOV to MP4 Converter",
-  "description": "Convert a MOV, MP4, M4V or WebM file to an H.264 and AAC MP4 in your browser. One file at a time, no upload, no account.",
-  "h1": "Vidshift: convert a MOV file to MP4",
-  "heroText": "Convert a video to MP4. Your original stays on this device and is not uploaded.",
+  "title": "Convert video to MP4 | Vidshift",
+  "description": "Convert a video to MP4 in your browser. MOV, MP4, M4V and WebM become H.264 and AAC MP4. One file at a time, no upload, no account.",
+  "h1": "Convert video to MP4",
+  "heroText": "Drop a MOV, MP4, M4V or WebM file. Vidshift writes a new H.264 and AAC MP4 on this device. The original is not uploaded.",
   "sections": [
     {
       "id": "what-you-get",
@@ -15,7 +15,7 @@
       "steps": [
         {
           "title": "Choose the source",
-          "body": "Click Choose file and select the clip you want to send. You don’t need to sign in."
+          "body": "Click Choose file and select the video you want as MP4."
         },
         {
           "title": "Watch the conversion",

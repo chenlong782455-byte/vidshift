@@ -366,7 +366,7 @@ export function ConverterTool({
         </svg>
         <div className="drop-copy">
           <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
-          <span id="source-formats" className="drop-or">{t.toolDrop} · Free: one file up to 200 MB</span>
+          <span id="source-formats" className="drop-or">{t.toolDrop}</span>
         </div>
 
       </div>
@@ -490,7 +490,7 @@ export function ConverterTool({
             </label>
             <output>{clock(playTime)} / {clock(duration)}</output>
           </div>
-          <p className="size-change">{currentResult.name} · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
+          <p className="size-change">{currentResult.name.replace(/\.[^.]+$/, "")}.mp4 · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
           <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
         </div>
       )}
