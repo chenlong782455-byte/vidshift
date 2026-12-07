@@ -1,0 +1,59 @@
+{
+  "title": "Convert Video to MP4: MOV, MP4, M4V and WebM",
+  "description": "See which source formats Vidshift can turn into an H.264 and AAC MP4, and convert an accepted file on your device. MOV, MP4, M4V and WebM are accepted. AVI, MKV and other containers are not.",
+  "h1": "Convert video to an H.264 and AAC MP4",
+  "heroText": "This page names the source formats Vidshift can turn into an H.264 and AAC MP4, and runs the same on-device converter as the home page. One file up to 200 MB is free, with no upload and no sign-in.",
+  "ctas": [
+    { "label": "Back to the MOV converter", "href": "/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "accepted-formats",
+      "title": "Source formats this converter accepts",
+      "body": "The file picker accepts .mov, .mp4, .m4v and .webm. Those four containers are the only sources this page will start. The result is always an MP4 with H.264 video and AAC audio, written on your device.",
+      "items": [
+        {
+          "title": "MOV",
+          "body": "Accepted. A QuickTime .mov from a phone or camera can become an H.264 and AAC MP4 here. The home page is the short path when you already know the file is MOV."
+        },
+        {
+          "title": "MP4",
+          "body": "Accepted. An existing .mp4 can be remuxed or re-encoded to H.264 and AAC so a device that refused the original file has a second file to try."
+        },
+        {
+          "title": "M4V",
+          "body": "Accepted. An .m4v that is not copy-protected can be converted to the same H.264 and AAC MP4. FairPlay or other protected M4V files cannot be read."
+        },
+        {
+          "title": "WebM",
+          "body": "Accepted. A .webm file can become an H.264 and AAC MP4. The source stays in the browser; nothing is uploaded."
+        }
+      ]
+    },
+    {
+      "id": "not-accepted",
+      "title": "Source formats this converter does not accept",
+      "body": "Anything outside .mov, .mp4, .m4v and .webm is refused before conversion starts. This page does not claim those files can become an H.264 and AAC MP4 here.",
+      "items": [
+        {
+          "title": "AVI, MKV, FLV and WMV",
+          "body": "Not accepted. The picker will not start an .avi, .mkv, .flv or .wmv file. Convert those with another tool first, then bring back a MOV, MP4, M4V or WebM if you still need this handoff."
+        },
+        {
+          "title": "Protected or incomplete files",
+          "body": "Not accepted as a usable source. A DRM-wrapped file, a partial download, or a file whose video track this browser cannot decode stops with an error instead of a download."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can every video become an H.264 and AAC MP4 on this page?",
+      "answer": "No. Only .mov, .mp4, .m4v and .webm are accepted. AVI, MKV, FLV, WMV and other containers are not."
+    },
+    {
+      "question": "Is this a different converter from the home page?",
+      "answer": "No. It is the same on-device converter. The home page is written for a MOV handoff. This page is where you check the source format before you start."
+    }
+  ]
+}

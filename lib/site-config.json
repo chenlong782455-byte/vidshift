@@ -45,10 +45,47 @@
       "lastModified": "2026-12-01"
     },
     {
+      "path": "/convert-video-to-mp4/",
+      "contentKey": "convert-video-to-mp4",
+      "title": "Convert Video to MP4: MOV, MP4, M4V and WebM",
+      "description": "See which source formats Vidshift can turn into an H.264 and AAC MP4, and convert an accepted file on your device. MOV, MP4, M4V and WebM are accepted. AVI, MKV and other containers are not.",
+      "index": true,
+      "canonical": "/convert-video-to-mp4/",
+      "navLabel": "Video to MP4",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/convert-video-to-mp4/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: convert one file free, or pick Regular ($9/mo) or Studio ($19/mo) for batch queues up to 30 files, bigger files and more monthly sessions.",
+      "description": "Vidshift pricing: Free is $0. Regular is $1 for the first month, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -155,7 +192,7 @@
       "copyContractRef": "copy:2f5397a9fe2e749837d691a49e6d436f56f99e6af6a02e2b4bf0dd2b77f2e8a3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/about/",
@@ -190,6 +227,10 @@
     {
       "label": "Convert",
       "href": "/"
+    },
+    {
+      "label": "Video to MP4",
+      "href": "/convert-video-to-mp4/"
     },
     {
       "label": "Pricing",
@@ -734,6 +775,10 @@
           "href": "/"
         },
         {
+          "label": "Video to MP4",
+          "href": "/convert-video-to-mp4/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         },
@@ -766,11 +811,13 @@
     }
   ],
   "footerNote": "Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd. A download is not proof the other device can play the file.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in"
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
 }

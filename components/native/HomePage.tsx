@@ -18,6 +18,9 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
               title={content.h1}
               lede={content.heroText ?? ""}
             />
+            <p className="format-back">
+              <a href="/convert-video-to-mp4/">Which source formats can become MP4</a>
+            </p>
           </div>
         </section>
 

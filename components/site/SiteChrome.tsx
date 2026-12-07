@@ -67,6 +67,9 @@ export function SiteFooter({ config }: ChromeProps) {
           </nav>
         ))}
         <p className="note">{config.footerNote}</p>
+        <p className="credit">
+          <a href="https://shipsite.ai">Made with ShipSite.ai</a>
+        </p>
       </div>
     </footer>
   );

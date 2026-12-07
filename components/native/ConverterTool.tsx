@@ -119,7 +119,7 @@ export function ConverterTool({
   const freeNote = (count: number, oversized: boolean) => oversized
     ? fill(t.toolErrorSize, { mb: Math.round(plan.maxBytes / 1_000_000) })
     : count > plan.maxFiles
-      ? "Free converts one video at a time. Upgrade to Regular for up to 10 videos. The first file is converting."
+      ? "Free converts one video at a time. Regular batches are not yet available. The first file is converting."
       : "";
 
   const useSample = async () => {
@@ -355,6 +355,7 @@ export function ConverterTool({
           type="file"
           className="file-input"
           aria-label={t.toolChoose}
+          aria-describedby="source-formats"
           accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
           multiple
           data-multiple="true"
@@ -365,7 +366,7 @@ export function ConverterTool({
         </svg>
         <div className="drop-copy">
           <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
-          <span className="drop-or">{t.toolDrop}</span>
+          <span id="source-formats" className="drop-or">{t.toolDrop}</span>
         </div>
 
       </div>
@@ -441,10 +442,10 @@ export function ConverterTool({
               </a>
             ))}
           </div>
-          <p className="check-line">{t.toolCheck}</p>
+          <p className="check-line">{t.toolCheck} The preview is not proof of playback on the target device. Open the saved MP4 there: check picture, sound and sync, then seek near the end.</p>
           {note ? (
             <p className="plan-note" role="status">
-              {note} <a href="/pricing/">Upgrade to Regular</a>
+              {note} <a href="/pricing/">Compare plans</a>
             </p>
           ) : null}
           {results.length > 1 && (
@@ -489,7 +490,7 @@ export function ConverterTool({
             </label>
             <output>{clock(playTime)} / {clock(duration)}</output>
           </div>
-          <p className="size-change">{currentResult.name} · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
+          <p className="size-change">{currentResult.name.replace(/\.[^.]+$/, "")}.mp4 · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
           <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
         </div>
       )}
