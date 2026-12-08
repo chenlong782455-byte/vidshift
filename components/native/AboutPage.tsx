@@ -1,66 +1,57 @@
-import type { SiteConfig } from "../../lib/site-config";
-import type { PageContent } from "../../lib/content";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../../lib/render-copy";
+import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import { Prose } from "./prose";
 
-export function AboutPage({ config, content }: { config: SiteConfig; content: PageContent }) {
-  const primary = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
+export function AboutPage({ content: page }: NativeRouteProps) {
+  const sections = page.sections;
+  const ctas = page.ctas ?? [];
+
   return (
     <>
-      <SiteHeader config={config} />
-      <main id="main" className="about-main">
-        <div className="wrap">
-          <header className="page-heading about-heading">
-            <h1>{renderCopy(content.h1, "about-h1")}</h1>
-            <p className="lede">{renderCopy(content.heroText || "", "about-hero")}</p>
-            {primary ? (
-              <a className="button primary" href={primary.href}>
-                {primary.label}
-              </a>
-            ) : null}
-          </header>
-          <div className="about-ledger">
-            {content.sections.map((section, index) => (
-              <section className={`about-section about-section-${index + 1}`} id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}
-                {section.steps ? (
-                  <ol className="step-list">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <h3>{step.title}</h3>
-                        <p>{renderCopy(step.body, `${section.id}-${step.title}`)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.items ? (
-                  <div className="notes-grid">
-                    {section.items.map((item) => (
-                      <article key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{renderCopy(item.body, `${section.id}-${item.title}`)}</p>
-                      </article>
-                    ))}
-                  </div>
-                ) : null}
-              </section>
-            ))}
+      <SiteHeader config={siteConfig} />
+
+    <main className="container page about-page">
+      <header className="page-head">
+        <h1>{page.h1}</h1>
+        <p className="lede">{page.heroText}</p>
+      </header>
+
+      {sections.map((section) => (
+        <section
+          className="section"
+          key={section.id}
+          id={section.id}
+          aria-labelledby={`${section.id}-h`}
+        >
+          <h2 id={`${section.id}-h`}>{section.title}</h2>
+          <div className="section-copy">
+            <Prose>{section.body ?? ""}</Prose>
           </div>
-          {content.faq?.length ? (
-            <section className="faq-section" aria-labelledby="about-faq">
-              <h2 id="about-faq">Common questions</h2>
-              {content.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderCopy(item.answer, item.question)}</p>
-                </details>
+          {section.items?.length ? (
+            <ul className="point-list">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <Prose>{item.body}</Prose>
+                </li>
               ))}
-            </section>
+            </ul>
           ) : null}
-        </div>
-      </main>
-      <SiteFooter config={config} />
+        </section>
+      ))}
+
+      <section className="section closing" aria-labelledby="closing-h">
+        <h2 id="closing-h">See it work</h2>
+        <p>Convert a video in your browser and take the MP4 with you.</p>
+        {ctas.map((cta) => (
+          <a className={cta.primary ? "btn btn-primary" : "link-quiet"} href={cta.href} key={cta.href}>
+            {cta.label}
+          </a>
+        ))}
+      </section>
+    </main>
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T16:57:39.162Z",
+  "assets": {
+    "/images/mp4-scrub.png": {
+      "path": "/images/mp4-scrub.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0b1314",
+        "#161a19",
+        "#38281a",
+        "#593c23",
+        "#674322"
+      ],
+      "contentDescription": "Close view of two hands using a laptop keyboard and trackpad in a dimly lit room; the dark screen shows a video clip with two silhouetted figures.",
+      "subjectTags": [
+        "laptop",
+        "hands",
+        "video",
+        "dark",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T16:57:39.162Z",
+      "sourceEtag": "bd75b6970b928e8835c7c0fc6d3382ef"
+    },
+    "/images/phone-wont-open.png": {
+      "path": "/images/phone-wont-open.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#171411",
+        "#15120f",
+        "#241d16",
+        "#0e0e0d",
+        "#252018"
+      ],
+      "contentDescription": "A person in a hoodie, seen from behind and side, holding a smartphone displaying a bright screen with small colorful glitch-like bars; dim interior setting.",
+      "subjectTags": [
+        "person",
+        "smartphone",
+        "phone",
+        "screen",
+        "commuter"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T05:22:02.637Z",
+      "sourceEtag": "f74ba939e8e5bbeaa9793c3602bcc574"
+    },
+    "/images/playback-check.png": {
+      "path": "/images/playback-check.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181612",
+        "#070e0f",
+        "#16130e",
+        "#090f10",
+        "#0e1111"
+      ],
+      "contentDescription": "A family of four sits on a sofa viewed from behind, watching a wall-mounted TV showing a sunset over a river in a dim living room; one person holds a remote.",
+      "subjectTags": [
+        "family",
+        "sofa",
+        "tv",
+        "living-room",
+        "video",
+        "sunset"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T16:57:39.162Z",
+      "sourceEtag": "68ab991d428794f0d198a3080549fba6"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T16:57:39.162Z"
+  }
+}

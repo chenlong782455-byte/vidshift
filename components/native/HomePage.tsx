@@ -1,78 +1,132 @@
-import type { SiteConfig } from "../../lib/site-config";
-import type { PageContent } from "../../lib/content";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import type { NativeRouteProps } from "./registry";
 import { ConverterTool } from "./ConverterTool";
-import { renderCopy } from "../../lib/render-copy";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { Prose } from "./prose";
 
-export function HomePage({ config, content }: { config: SiteConfig; content: PageContent }) {
+const STATUS_WORDS: Record<string, string> = {
+  working: "Accepted",
+  expired: "Refused",
+};
+
+export function HomePage({ content: page }: NativeRouteProps) {
+  const t = uiStringsFor();
+  const [converterSection, inputsSection, verifySection, limitsSection] = page.sections;
+
   return (
     <>
-      <SiteHeader config={config} currentPath="/" />
-      <main id="main">
-        <section className="hero home-hero" aria-labelledby="hero-title">
-          <div className="container hero-grid">
-            <p className="updated"><time dateTime="2026-12-01">Updated 1 December 2026</time></p>
-            <ConverterTool
-              strings={uiStringsFor("en")}
-              title={content.h1}
-              lede={content.heroText ?? ""}
+      <SiteHeader config={siteConfig} />
+
+    <main className="container home-page">
+      <div className="stage">
+        <div className="stage-intro">
+          <h1>{page.h1}</h1>
+          <p className="lede">{page.heroText}</p>
+        </div>
+
+        <section className="tool-card" id="converter" aria-label="Convert a video to MP4">
+          <h2 id={`${converterSection.id}-h`}>{converterSection.title}</h2>
+          <ConverterTool t={t} />
+          <figure className="hero-photo">
+            <img
+              src="/images/phone-wont-open.png"
+              alt="A person at night holding a phone whose video shows as unplayable, beside a laptop"
+              width={680}
+              height={452}
+              loading="lazy"
             />
-            <p className="format-back">
-              <a href="/convert-video-to-mp4/">Which source formats can become MP4</a>
-            </p>
+            <figcaption className="hero-note">
+              The moment before the fix: the receiver&rsquo;s player shows the file it cannot open.
+            </figcaption>
+          </figure>
+          <div className="tool-note">
+            <Prose>{converterSection.body ?? ""}</Prose>
           </div>
         </section>
+      </div>
 
-        <div className="container home-sections">
-          {(content.sections ?? []).map((section, index) => (
-            <section
-              key={section.id}
-              className={`copy-block copy-block-${section.id}`}
-              id={section.id}
-              aria-labelledby={`section-${section.id}`}
-            >
-              <div className="section-heading">
-                <h2 id={`section-${section.id}`}>{section.title}</h2>
-                {section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}
-              </div>
-              {section.steps ? (
-                <ol className="step-list">
-                  {section.steps.map((step) => (
-                    <li key={step.title}>
-                      <strong>{step.title}</strong>
-                      <span>{renderCopy(step.body ?? "", `${section.id}-${step.title}`)}</span>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              {section.table ? <div className="table-scroll"><table className="compare-table"><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row.cells[0]}><th scope="row">{row.cells[0]}</th>{row.cells.slice(1).map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div> : null}
-              {section.items ? (
-                <div className="format-grid">
-                  {section.items.map((item) => (
-                    <article className="format-item" key={item.title}>
-                      <h3>{item.title}</h3>
-                      <span>{renderCopy(item.body ?? "", `${section.id}-${item.title}`)}</span>
-                    </article>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          ))}
-          <section className="faq-section" aria-labelledby="faq-title">
-            <h2 id="faq-title">Questions before you convert</h2>
-            <div className="faq-list">
-              {(content.faq ?? []).map((item, index) => (
-                <details key={item.question} open={index === 0}>
-                  <summary>{item.question}</summary>
-                  <p>{renderCopy(item.answer, `faq-${index}`)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+      <section className="section" id={inputsSection.id} aria-labelledby={`${inputsSection.id}-h`}>
+        <h2 id={`${inputsSection.id}-h`}>{inputsSection.title}</h2>
+        <div className="section-pair">
+          <div className="section-copy">
+            <Prose>{inputsSection.body ?? ""}</Prose>
+            {inputsSection.table?.lastCheckedAt ? (
+              <p className="table-note">
+                Checked <time dateTime={inputsSection.table.lastCheckedAt}>{inputsSection.table.lastCheckedAt}</time> against the files listed.
+              </p>
+            ) : null}
+          </div>
+          {inputsSection.table ? (
+            <table className="data-table">
+              {inputsSection.table.caption ? <caption>{inputsSection.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  <th scope="col">Input</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {inputsSection.table.rows?.map((row) => (
+                  <tr key={row.cells[0]}>
+                    <td>{row.cells[0]}</td>
+                    <td>{STATUS_WORDS[row.status ?? ""] ?? row.cells[1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
         </div>
-      </main>
-      <SiteFooter config={config} currentPath="/" />
+      </section>
+
+      <section className="section" id={verifySection.id} aria-labelledby={`${verifySection.id}-h`}>
+        <h2 id={`${verifySection.id}-h`}>{verifySection.title}</h2>
+        <div className="section-copy">
+          <Prose>{verifySection.body ?? ""}</Prose>
+        </div>
+        {verifySection.steps ? (
+          <ol className="step-list">
+            {verifySection.steps.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <Prose>{step.body}</Prose>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </section>
+
+      <section className="section" id={limitsSection.id} aria-labelledby={`${limitsSection.id}-h`}>
+        <h2 id={`${limitsSection.id}-h`}>{limitsSection.title}</h2>
+        <div className="section-copy">
+          <Prose>{limitsSection.body ?? ""}</Prose>
+        </div>
+      </section>
+
+      <section className="section" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions people ask</h2>
+        {(page.faq ?? []).map((item) => (
+          <details key={item.question} className="faq-item">
+            <summary>{item.question}</summary>
+            <div className="faq-body">
+              <Prose>{item.answer}</Prose>
+            </div>
+          </details>
+        ))}
+      </section>
+
+      <section className="section closing" aria-labelledby="closing-h">
+        <h2 id="closing-h">Convert a video now</h2>
+        <p>
+          Put the file that will not open where you send it in, and walk away with an MP4 that does.
+        </p>
+        <a className="btn btn-primary" href="#converter">
+          Convert video to MP4
+        </a>
+      </section>
+
+    </main>
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

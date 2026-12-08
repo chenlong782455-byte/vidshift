@@ -1,75 +1,109 @@
 "use client";
-import Link from "next/link";
+
+// The site's own chrome: sticky header (brand, grouped nav, one header CTA)
+// and the footer's column groups. Styled entirely from app/globals.css.
+import { useState } from "react";
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "../../lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 
-type ChromeProps = {
-  config: SiteConfig;
-  currentPath?: string;
-};
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "";
 
-function Mark() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-      <path fill="#e6c229" d="M18 14h28a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" />
-      <circle cx="16" cy="32" r="5" fill="#0c3d2e" />
-      <circle cx="48" cy="32" r="5" fill="#0c3d2e" />
-    </svg>
-  );
-}
-
-export function SiteHeader({ config }: ChromeProps) {
-  const currentPath = usePathname() || "/";
   return (
     <header className="site-header">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <div className="bar">
-        <Link className="brand" href="/">
+      <div className="container bar">
+        <a className="brand" href="/" aria-label="Vidshift home">
           {config.brandLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={config.brandLogo} alt="" width={28} height={28} />
+            <img className="brand-logo" src={config.brandLogo} alt="" />
           ) : (
-            <Mark />
+            <span className="brand-mark" aria-hidden="true">
+              V
+            </span>
           )}
-          <span>{config.brandName}</span>
-        </Link>
-        <nav className="nav" aria-label="Primary">
-          {config.nav.map((item) => {
-            const current = item.href === currentPath;
-            return (
-              <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
+          <span className="brand-name">{config.brandName}</span>
+        </a>
+        <ul className="nav-links">
+          {config.nav.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                aria-current={path === item.href ? "page" : undefined}
+              >
                 {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className="header-cta" href="/#converter">
+          Convert a video
+        </a>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
+      {open && (
+        <div className="drawer open" id="mobile-menu">
+          <ul>
+            {config.nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={path === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
 
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
-      <div className="foot">
-        {(config.footerGroups ?? []).map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            <p>{group.title}</p>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-        <p className="note">{config.footerNote}</p>
-        <p className="credit">
-          <a href="https://shipsite.ai">Made with ShipSite.ai</a>
-        </p>
+      <div className="container">
+        <div className="foot-groups">
+          <div>
+            <a className="brand" href="/" aria-label="Vidshift home">
+              {config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" />
+              ) : (
+                <span className="brand-mark" aria-hidden="true">
+                  V
+                </span>
+              )}
+              <span className="brand-name">{config.brandName}</span>
+            </a>
+            {config.footerNote ? (
+              <p className="foot-note">{config.footerNote}</p>
+            ) : null}
+          </div>
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </footer>
   );

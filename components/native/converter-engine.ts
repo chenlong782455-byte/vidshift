@@ -221,7 +221,7 @@ export async function convertFiles(
           "-c:a",
           "aac",
           "-b:a",
-          "96k",
+          "128k",
           "-ac",
           "2",
           "-movflags",
@@ -237,6 +237,93 @@ export async function convertFiles(
       const raw = await ffmpeg.readFile(output, controller.signal);
       const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
       results.push({ name: outputName(file.name), bytes, sourceBytes: file.size });
+      await ffmpeg.deleteFile(input).catch(() => undefined);
+      await ffmpeg.deleteFile(output).catch(() => undefined);
+      onProgress({
+        fileIndex: index,
+        fileCount: files.length,
+        step: "write",
+        ratio: (index + 1) / files.length,
+        elapsedMs: performance.now() - started,
+      });
+    }
+    return results;
+  } finally {
+    if (active === controller) active = null;
+  }
+}
+
+export function mp3Name(name: string) {
+  const dot = name.lastIndexOf(".");
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  return base.replace(/[^\w.\- ()[\]]+/g, "_") + ".mp3";
+}
+
+/** Pulls the audio track out as MP3 (libmp3lame, 128 kbps) with the picture
+ *  dropped. Same worker pool and progress reporting as convertFiles. */
+export async function extractAudio(
+  files: File[],
+  onProgress: (progress: ConvertProgress) => void,
+): Promise<{ name: string; bytes: Uint8Array; sourceBytes: number }[]> {
+  cancelConversion();
+  const controller = new AbortController();
+  active = controller;
+  const started = performance.now();
+  let ffmpeg: FfmpegClient;
+  try {
+    ffmpeg = await getClient(controller.signal);
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    throw new Error("load: " + message);
+  }
+  const results: { name: string; bytes: Uint8Array; sourceBytes: number }[] = [];
+  const logs: string[] = [];
+  const onLog: FfmpegHandler = (event) => {
+    if (event.message) logs.push(event.message);
+  };
+  ffmpeg.on("log", onLog);
+
+  try {
+    for (let index = 0; index < files.length; index += 1) {
+      if (controller.signal.aborted) throw new DOMException("aborted", "AbortError");
+      const file = files[index];
+      const input = "in-" + index + "." + (extensionOf(file.name) || "mov");
+      const output = "out-" + index + ".mp3";
+      onProgress({
+        fileIndex: index,
+        fileCount: files.length,
+        step: "read",
+        ratio: index / files.length,
+        elapsedMs: performance.now() - started,
+      });
+      const data = new Uint8Array(await file.arrayBuffer());
+      await ffmpeg.writeFile(input, data, controller.signal);
+      let lastRatio = 0;
+      const onRatio: FfmpegHandler = (event) => {
+        const local = typeof event.progress === "number" && Number.isFinite(event.progress)
+          ? Math.max(0, Math.min(1, event.progress))
+          : lastRatio;
+        lastRatio = local;
+        onProgress({
+          fileIndex: index,
+          fileCount: files.length,
+          step: stepFromRatio(local),
+          ratio: (index + local) / files.length,
+          elapsedMs: performance.now() - started,
+        });
+      };
+      ffmpeg.on("progress", onRatio);
+      const code = await ffmpeg.exec(
+        ["-i", input, "-vn", "-c:a", "libmp3lame", "-b:a", "128k", output],
+        controller.signal,
+      );
+      if (code !== 0) {
+        const tail = logs.slice(-12).join(" | ").slice(0, 500);
+        throw new Error(tail || "ffmpeg exited " + code);
+      }
+      const raw = await ffmpeg.readFile(output, controller.signal);
+      const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+      results.push({ name: mp3Name(file.name), bytes, sourceBytes: file.size });
       await ffmpeg.deleteFile(input).catch(() => undefined);
       await ffmpeg.deleteFile(output).catch(() => undefined);
       onProgress({

@@ -1,59 +1,139 @@
 {
-  "title": "Convert Video to MP4: MOV, MP4, M4V and WebM",
-  "description": "See which source formats Vidshift can turn into an H.264 and AAC MP4, and convert an accepted file on your device. MOV, MP4, M4V and WebM are accepted. AVI, MKV and other containers are not.",
-  "h1": "Convert video to an H.264 and AAC MP4",
-  "heroText": "This page names the source formats Vidshift can turn into an H.264 and AAC MP4, and runs the same on-device converter as the home page. One file up to 200 MB is free, with no upload and no sign-in.",
+  "title": "Convert Video to MP4 Online Free – Vidshift",
+  "description": "Convert video to MP4 free in your browser. MOV, MP4, M4V and WebM files become H.264 MP4 files with AAC audio. Nothing uploads; download MP4 when it is done.",
+  "h1": "Convert video to MP4",
+  "heroText": "Vidshift converts a local MOV, MP4, M4V or WebM file into an MP4 with H.264 video and AAC audio — the MP4 output that plays on phones, TVs and editing apps. The file never leaves your device: the conversion runs in your browser, and you download the MP4 when it is finished.",
   "ctas": [
-    { "label": "Back to the MOV converter", "href": "/", "primary": false }
+    {
+      "label": "Convert my video",
+      "href": "/convert-video-to-mp4/",
+      "primary": true
+    },
+    {
+      "label": "See plan limits",
+      "href": "/pricing/",
+      "primary": false
+    }
   ],
   "sections": [
     {
-      "id": "accepted-formats",
-      "title": "Source formats this converter accepts",
-      "body": "The file picker accepts .mov, .mp4, .m4v and .webm. Those four containers are the only sources this page will start. The result is always an MP4 with H.264 video and AAC audio, written on your device.",
-      "items": [
+      "id": "steps",
+      "title": "Three steps",
+      "body": "One file at a time on the free tier; paid plans convert a batch of files in one go.",
+      "steps": [
         {
-          "title": "MOV",
-          "body": "Accepted. A QuickTime .mov from a phone or camera can become an H.264 and AAC MP4 here. The home page is the short path when you already know the file is MOV."
+          "title": "Pick your file",
+          "body": "Choose one MOV, MP4, M4V or WebM file from your device. Choose one MOV, MP4, M4V or WebM file from your device."
         },
         {
-          "title": "MP4",
-          "body": "Accepted. An existing .mp4 can be remuxed or re-encoded to H.264 and AAC so a device that refused the original file has a second file to try."
+          "title": "Convert in the browser",
+          "body": "Vidshift writes an H.264 video stream and an AAC audio track into a standards-compliant MP4 output. The source file stays on your device."
         },
         {
-          "title": "M4V",
-          "body": "Accepted. An .m4v that is not copy-protected can be converted to the same H.264 and AAC MP4. FairPlay or other protected M4V files cannot be read."
-        },
-        {
-          "title": "WebM",
-          "body": "Accepted. A .webm file can become an H.264 and AAC MP4. The source stays in the browser; nothing is uploaded."
+          "title": "Download MP4",
+          "body": "When conversion finishes, download MP4 straight from the page and play it anywhere."
         }
       ]
     },
     {
-      "id": "not-accepted",
-      "title": "Source formats this converter does not accept",
-      "body": "Anything outside .mov, .mp4, .m4v and .webm is refused before conversion starts. This page does not claim those files can become an H.264 and AAC MP4 here.",
-      "items": [
-        {
-          "title": "AVI, MKV, FLV and WMV",
-          "body": "Not accepted. The picker will not start an .avi, .mkv, .flv or .wmv file. Convert those with another tool first, then bring back a MOV, MP4, M4V or WebM if you still need this handoff."
-        },
-        {
-          "title": "Protected or incomplete files",
-          "body": "Not accepted as a usable source. A DRM-wrapped file, a partial download, or a file whose video track this browser cannot decode stops with an error instead of a download."
-        }
-      ]
+      "id": "formats",
+      "title": "Formats this page accepts",
+      "body": "Vidshift reads these four input formats and writes one output. Files without an audio track still convert; they get an MP4 with silent or no audio as the source allows.",
+      "table": {
+        "caption": "Input formats and what you get back",
+        "columns": [
+          "Input format",
+          "Typical source",
+          "Output"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MOV",
+              "iPhone and camera recordings",
+              "H.264 + AAC MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mov",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "MP4",
+              "Downloads and exports with codecs players reject",
+              "H.264 + AAC MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mp4",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "M4V",
+              "iTunes and Apple exports",
+              "H.264 + AAC MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-m4v",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "WebM",
+              "Browser and screen recordings",
+              "H.264 + AAC MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-webm",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "playback",
+      "title": "Check the result before you rely on it",
+      "body": "A converted file is only done once it plays. The homepage explains a 30-second playback test worth running on the device you actually watch on.",
+      "image": {
+        "src": "/images/playback-check.png",
+        "alt": "A converted MP4 playing back on a phone screen",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
+      }
+    },
+    {
+      "id": "why-mp4",
+      "title": "Why MP4 wins the handoff",
+      "body": "MP4 output in H.264 with AAC audio is the one combination every platform decodes: phones, smart TVs, Discord, email attachments and every editing app. Converting to it once removes the format error at the end of the chain instead of at every step."
     }
   ],
   "faq": [
     {
-      "question": "Can every video become an H.264 and AAC MP4 on this page?",
-      "answer": "No. Only .mov, .mp4, .m4v and .webm are accepted. AVI, MKV, FLV, WMV and other containers are not."
+      "question": "Does converting keep the audio?",
+      "answer": "Yes. Vidshift reads the audio track of your source file and writes it into the MP4 as AAC at the same timing as the video. A file with no audio track still converts; the result simply has no audio."
     },
     {
-      "question": "Is this a different converter from the home page?",
-      "answer": "No. It is the same on-device converter. The home page is written for a MOV handoff. This page is where you check the source format before you start."
+      "question": "Do I need to install anything?",
+      "answer": "No. The conversion runs inside your browser tab on your own device, so there is nothing to install and the source file is never uploaded to a server."
+    },
+    {
+      "question": "Do I need an account to download?",
+      "answer": "No. When the conversion finishes, the download button starts right away — no sign-in, no profile, nothing to cancel."
+    },
+    {
+      "question": "How many files can I convert at once?",
+      "answer": "The free tier converts one file at a time. Regular converts up to ten files in one batch and Studio up to thirty."
+    },
+    {
+      "question": "What about extracting just the audio?",
+      "answer": "Vidshift also writes a 128 kbps MP3 of a file's audio track, when you want the sound without the video. Both jobs run in the browser the same way."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Convert Video to MP4 Online Free – Vidshift",
+    "url": "https://cliptomp4.app/convert-video-to-mp4/"
+  }
 }

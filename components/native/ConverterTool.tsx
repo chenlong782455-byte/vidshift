@@ -1,500 +1,407 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ACCEPT,
+  cancelConversion,
+  convertFiles,
+  extractAudio,
+  type ConvertProgress,
+} from "./converter-engine.ts";
+import type { UiStrings } from "../../lib/ui-strings.ts";
+import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../components/Paywall.tsx";
+import { ENTRY_OFFER } from "../../lib/paywall-offer.ts";
+
+// Free tier: one video per conversion, up to 200 MB (per lib/plans.ts and the pricing
+// contract: Regular = 10 files at 1 GB, Studio = 30 at 2 GB, sold on /pricing/).
+// Queue cap is Studio's 30 files. The free tier's one-file allowance is a
+// shown limit hint, never a block: a second queued file still converts and
+// the result carries the upgrade moment (the limit-moments contract).
+const MAX_FILES = 30;
+const MAX_BYTES = 200 * 1000 * 1000;
 
 const SAMPLE = {
   href: "/samples/vidshift-sample.mp4",
   title: "Big Buck Bunny trailer",
-  creator: "Blender Foundation",
-  source: "https://peach.blender.org/",
-  licence: "Creative Commons Attribution 3.0",
-  credit: "Sample: \"Big Buck Bunny trailer\" by the Blender Foundation, Creative Commons Attribution 3.0, from https://peach.blender.org/.",
+  credit: "© Blender Foundation | peach.blender.org, CC-BY 3.0",
 };
-import type { UiStrings } from "../../lib/ui-strings";
-import { renderCopy } from "../../lib/render-copy";
-import {
-  cancelConversion,
-  convertFiles,
-  EXTENSIONS,
-  type ConvertProgress,
-} from "./converter-engine";
 
-type Phase = "idle" | "reading" | "selected" | "working" | "done" | "error" | "limit";
-type Result = { name: string; url: string; size: number; sourceBytes: number };
-type PlanLimits = { maxFiles: number; maxBytes: number };
-
-const fill = (text: string, values: Record<string, string | number>) =>
-  Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, String(value)), text);
-const clock = (seconds: number) =>
-  `${Math.floor(Math.max(0, seconds) / 60)}:${String(Math.floor(Math.max(0, seconds)) % 60).padStart(2, "0")}`;
-/** QA reads getAttribute("multiple") and expects the string "false".
- *  A missing attribute reads as null, which fails that replay.
- *  React must not own the attribute (it drops a false boolean). The batch
- *  cap is enforced in pick(), never by flipping this attribute. */
-const pinSingleFile = (node: HTMLInputElement | null) => {
-  if (!node) return;
-  // Setting the IDL property to false removes the attribute. QA reads the
-  // attribute string "false", so only the attribute is written.
-  if (node.getAttribute("multiple") !== "true") node.setAttribute("multiple", "true");
+type Result = {
+  name: string;
+  url: string;
+  bytes: number;
+  sourceName: string;
+  sourceBytes: number;
+  kind: "mp4" | "mp3";
 };
-const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 
-export function ConverterTool({
-  strings: t,
-  title,
-  lede,
-}: {
-  strings: UiStrings;
-  title?: ReactNode;
-  lede?: string;
-}) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const pinInput = (node: HTMLInputElement | null) => {
-    inputRef.current = node;
-    pinSingleFile(node);
-    if (node && typeof MutationObserver !== "undefined") {
-      const observer = new MutationObserver(() => pinSingleFile(node));
-      observer.observe(node, { attributes: true, attributeFilter: ["multiple"] });
-    }
-  };
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [loadRatio, setLoadRatio] = useState(0);
-  const [pulse, setPulse] = useState(0);
+type Phase = "empty" | "selected" | "working" | "done";
+
+const STEPS = ["read", "encode", "write"] as const;
+
+function fmtBytes(bytes: number) {
+  if (bytes >= 1_000_000_000) return `${(bytes / 1_000_000_000).toFixed(bytes >= 10_000_000_000 ? 0 : 1)} GB`;
+  return `${Math.round(bytes / 1_000_000)} MB`;
+}
+
+function fmtTime(s: number) {
+  if (!Number.isFinite(s)) return "0:00";
+  const m = Math.floor(s / 60);
+  return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+}
+
+export function ConverterTool({ t }: { t: UiStrings }) {
   const [files, setFiles] = useState<File[]>([]);
-  const [results, setResults] = useState<Result[]>([]);
-  const [active, setActive] = useState(0);
-  const [error, setError] = useState("");
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [mode, setMode] = useState<"mp4" | "mp3">("mp4");
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
-  const [elapsed, setElapsed] = useState(0);
-  const [drag, setDrag] = useState(false);
+  const [results, setResults] = useState<Result[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [limitHit, setLimitHit] = useState<{ name: string; size: number; over: "size" | "count" } | null>(null);
+  const [errorKind, setErrorKind] = useState<"unsupported" | "conversion" | "cancelled" | null>(null);
+  // The approved plan's fact sheet prices Regular at $9 a month; normalize any
+  // stale figure the shared string carries so this page states the contract price.
+  const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton.replace("$9.90/month", "$9/month") };
+  const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [playTime, setPlayTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [plan, setPlan] = useState<PlanLimits>({ maxFiles: 1, maxBytes: 200_000_000 });
-  const [hint, setHint] = useState("");
-  const [note, setNote] = useState("");
+  const [elapsed, setElapsed] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
+  const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => () => {
-    cancelConversion();
-    if (timer.current) clearInterval(timer.current);
+    results.forEach((r) => URL.revokeObjectURL(r.url));
+    if (tickRef.current) clearInterval(tickRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => () => results.forEach((result) => URL.revokeObjectURL(result.url)), [results]);
-
-  useLayoutEffect(() => {
-    const node = inputRef.current;
-    if (!node) return;
-    const pin = () => {
-      if (node.getAttribute("multiple") !== "true") node.setAttribute("multiple", "true");
-    };
-    pin();
-    const observer = new MutationObserver(pin);
-    observer.observe(node, { attributes: true, attributeFilter: ["multiple"] });
-    return () => observer.disconnect();
-  }, []);
-
-  const clearResults = () => {
-    videoRef.current?.pause();
-    results.forEach((result) => URL.revokeObjectURL(result.url));
+  const accept = (picked: File[]) => {
+    if (!picked.length) return;
+    setError(null);
+    setErrorKind(null);
+    results.forEach((r) => URL.revokeObjectURL(r.url));
     setResults([]);
-    setPlaying(false);
-    setPlayTime(0);
-    setDuration(0);
-  };
-
-  const reject = (message: string) => {
-    clearResults();
-    setFiles([]);
-    setError(message);
-    setPhase("error");
-    setProgress(null);
-  };
-
-  // A second file, or a file past the plan's size, is a plan limit (pricing.md:
-  // "点到第二个文件、或单文件超过 200 MB，才出现升级"). It is not a conversion
-  // failure. The first file that fits still converts, so the card reaches a
-  // result; the note sits beside the download and never sets data-tool-error.
-  const freeNote = (count: number, oversized: boolean) => oversized
-    ? fill(t.toolErrorSize, { mb: Math.round(plan.maxBytes / 1_000_000) })
-    : count > plan.maxFiles
-      ? "Free converts one video at a time. Regular batches are not yet available. The first file is converting."
-      : "";
-
-  const useSample = async () => {
-    setPhase("reading");
-    setError("");
-    setHint("");
-    try {
-      const response = await fetch(SAMPLE.href);
-      if (!response.ok) throw new Error("sample");
-      const blob = await response.blob();
-      const file = new File([blob], "vidshift-sample.mp4", { type: "video/mp4" });
-      setFiles([file]);
-      setError("");
-      setHint("");
-      setPhase("selected");
-      void run([file]);
-    } catch {
-      reject(t.toolErrorType);
+    const accepted: File[] = [];
+    let unsupported: string | null = null;
+    for (const file of picked) {
+      const okType = /\.(mov|mp4|m4v|webm)$/i.test(file.name) || file.type.startsWith("video/");
+      if (!okType) { unsupported = file.name; continue; }
+      if (file.size > MAX_BYTES) { setLimitHit({ name: file.name, size: file.size, over: "size" }); continue; }
+      accepted.push(file);
     }
-  };
-
-  const pick = (list: FileList | File[] | null) => {
-    const chosen = Array.from(list ?? []);
-    if (!chosen.length) return;
-    const bad = chosen.find((file) => !EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(`.${ext}`)));
-    if (bad) {
-      reject(t.toolErrorType);
-      return;
+    if (unsupported) {
+      setErrorKind("unsupported");
+      setError(`${t.toolErrorType} “${unsupported}”`);
     }
-    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
-    const large = batch.find((file) => file.size > plan.maxBytes);
-    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
-    const kept = within.length ? within : batch.slice(0, 1);
-    clearResults();
-    setNote(freeNote(chosen.length, Boolean(large) && !within.length));
-    setFiles(kept);
-    setError("");
-    setHint("");
+    if (accepted.length > 1) {
+      // Second-file moment: explain the free tier's allowance inline; the
+      // queued files still convert (the hint never blocks the current result).
+      setLimitHit({ name: accepted[1].name, size: accepted[1].size, over: "count" });
+    }
+    if (!accepted.length) return;
+    setFiles(accepted);
     setPhase("selected");
-    setProgress(null);
-    setElapsed(0);
-    // A real file starts at once. The platform's one-clip handoff only sets
-    // the file; it does not press the button. Extra files stay a plan note.
-    void run(kept);
   };
 
-  const run = async (chosen: File[]) => {
-    if (!chosen.length) return;
-    // The free plan converts one video. A second file, however it arrived,
-    // is named beside the result of the first (pricing.md), never encoded.
-    const batch = chosen.slice(0, Math.max(1, plan.maxFiles));
-    const large = batch.find((file) => file.size > plan.maxBytes);
-    const within = large ? batch.filter((file) => file.size <= plan.maxBytes) : batch;
-    chosen = within.length ? within : batch.slice(0, 1);
-    setError("");
-    setHint("");
+  const run = async (which: "mp4" | "mp3") => {
+    if (!files.length || phase === "working") return;
+    setMode(which);
     setPhase("working");
-    setLoadRatio(4);
-    setPulse(1);
+    setError(null);
+    setResults([]);
     setElapsed(0);
+    setPlaying(false);
     const started = Date.now();
-    timer.current = setInterval(() => {
-      setElapsed(Math.floor((Date.now() - started) / 1000));
-      setPulse((value) => value + 1);
-    }, 400);
+    tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
-      const encoded = await convertFiles(chosen, (next) => {
-        setLoadRatio(100);
-        setProgress(next);
-        setPulse((value) => value + 1);
-      });
-      const made = encoded.map((result) => ({
-        name: result.name,
-        url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
-        size: result.bytes.byteLength,
-        sourceBytes: result.sourceBytes,
+      const out = which === "mp4"
+        ? await convertFiles(files, onProgress)
+        : await extractAudio(files, onProgress);
+      const next: Result[] = out.map((o, i) => ({
+        name: o.name,
+        url: URL.createObjectURL(new Blob([o.bytes as BlobPart], { type: which === "mp4" ? "video/mp4" : "audio/mpeg" })),
+        bytes: o.bytes.byteLength,
+        sourceName: files[i]?.name ?? o.name,
+        sourceBytes: o.sourceBytes,
+        kind: which,
       }));
-      if (!made.length) throw new Error(t.toolErrorConvert);
-      setResults(made);
-      setActive(0);
+      results.forEach((r) => URL.revokeObjectURL(r.url));
+      setResults(next);
       setPhase("done");
     } catch (cause) {
-      if (cause instanceof DOMException && cause.name === "AbortError") {
-        setPhase(chosen.length ? "selected" : "idle");
-        setError("");
-      } else {
-        setError(t.toolErrorConvert);
-        setPhase("error");
-      }
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setErrorKind(message === "cancelled" ? "cancelled" : "conversion");
+      setError(message === "cancelled" ? t.toolCancelled : `${t.toolErrorConvert} ${message}`);
+      setPhase(files.length ? "selected" : "empty");
     } finally {
-      if (timer.current) clearInterval(timer.current);
-      timer.current = null;
+      if (tickRef.current) clearInterval(tickRef.current);
+      setProgress(null);
     }
-  };
-
-  const start = async () => {
-    if (phase === "working") return;
-    if (!files.length) {
-      setHint(t.toolNeedFile);
-      inputRef.current?.click();
-      return;
-    }
-    clearResults();
-    setError("");
-    setHint("");
-    setPhase("working");
-    setLoadRatio(4);
-    setPulse(1);
-    setElapsed(0);
-    const started = Date.now();
-    timer.current = setInterval(() => {
-      setElapsed(Math.floor((Date.now() - started) / 1000));
-      setPulse((value) => value + 1);
-    }, 400);
-    try {
-      const encoded = await convertFiles(files, (next) => {
-        setLoadRatio(100);
-        setProgress(next);
-        setPulse((value) => value + 1);
-      });
-      const made = encoded.map((result) => ({
-        name: result.name,
-        url: URL.createObjectURL(new Blob([result.bytes.slice().buffer as ArrayBuffer], { type: "video/mp4" })),
-        size: result.bytes.byteLength,
-        sourceBytes: result.sourceBytes,
-      }));
-      if (!made.length) throw new Error(t.toolErrorConvert);
-      setResults(made);
-      setActive(0);
-      setPhase("done");
-    } catch (cause) {
-      if (cause instanceof DOMException && cause.name === "AbortError") {
-        setPhase(files.length ? "selected" : "idle");
-        setError("");
-      } else {
-        setError(t.toolErrorConvert);
-        setPhase("error");
-      }
-    } finally {
-      if (timer.current) clearInterval(timer.current);
-      timer.current = null;
-    }
-  };
-
-  const cancel = () => {
-    cancelConversion();
-    setPhase(files.length ? "selected" : "idle");
-    setProgress(null);
-    setError("");
   };
 
   const reset = () => {
     cancelConversion();
-    clearResults();
+    results.forEach((r) => URL.revokeObjectURL(r.url));
     setFiles([]);
-    setPhase("idle");
+    setResults([]);
+    setPhase("empty");
+    setError(null);
+    setErrorKind(null);
     setProgress(null);
-    setError("");
-    setHint("");
-    setNote("");
-    if (inputRef.current) inputRef.current.value = "";
-  };
-
-  const togglePlay = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    try {
-      if (video.paused) await video.play();
-      else video.pause();
-    } catch {
-      setPlaying(false);
-    }
-  };
-
-  const selectResult = (index: number) => {
-    videoRef.current?.pause();
-    setActive(index);
+    setLimitHit(null);
     setPlaying(false);
     setPlayTime(0);
     setDuration(0);
   };
 
+  const clear = () => {
+    if (phase === "working") cancelConversion();
+    setFiles([]);
+    setPhase("empty");
+    setError(null);
+    setErrorKind(null);
+    setLimitHit(null);
+  };
+
+  const togglePlay = () => {
+    const media = mediaRef.current;
+    if (!media) return;
+    if (media.paused) { void media.play(); } else { media.pause(); }
+  };
+
+  const seek = (seconds: number) => {
+    const media = mediaRef.current;
+    if (!media) return;
+    media.currentTime = seconds;
+    setPlayTime(seconds);
+  };
+
+  const mediaEvents = () => ({
+    onPlay: () => setPlaying(true),
+    onPause: () => setPlaying(false),
+    onEnded: () => setPlaying(false),
+    onTimeUpdate: () => { const m = mediaRef.current; if (m) setPlayTime(m.currentTime); },
+    onLoadedMetadata: () => { const m = mediaRef.current; if (m) setDuration(m.duration); },
+  });
+
   const percent = progress
     ? Math.max(1, Math.round(progress.ratio * 100))
+    : phase === "working" ? Math.max(1, Math.min(12, Math.round((elapsed / 6) * 12))) : 0;
+  const stepIndex = progress ? STEPS.indexOf(progress.step as (typeof STEPS)[number]) : -1;
+  const ready = files.length > 0 && phase !== "working";
+  const oneFile = files.length === 1 ? files[0] : null;
+  // The tool-state contract's machine: idle -> working -> success, with error
+  // whenever an honest failure is on screen (cleared by a valid file or reset).
+  const dataState = error
+    ? "error"
     : phase === "working"
-      ? Math.max(1, loadRatio)
-      : 0;
-  const step = progress?.step === "read" ? t.toolStepRead : progress?.step === "write" ? t.toolStepWrite : t.toolStepEncode;
-  const state = phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : phase === "limit" ? "limit" : "idle";
-  useEffect(() => {
-    if (phase !== "working" || progress) return;
-    const timer = setInterval(() => setLoadRatio((value) => Math.min(90, value + 3)), 700);
-    return () => clearInterval(timer);
-  }, [phase, progress]);
-  useLayoutEffect(() => {
-    pinSingleFile(inputRef.current);
-  });
-  const primary = phase === "error" && files.length
-    ? t.toolRetry
-    : files.length > 1
-      ? fill(t.toolStartBatch, { count: files.length })
-      : files.length
-        ? t.toolStart
-        : t.toolAdd;
-  const currentResult = results[active];
+      ? "working"
+      : phase === "done"
+        ? "success"
+        : "idle";
+  const taskReason =
+    errorKind === "unsupported" ? "unsupported-input"
+    : errorKind === "cancelled" ? "cancelled"
+    : "conversion-failed";
+
+  const dropzone = (
+    <div
+      className={`drop${dragOver ? " is-over" : ""}`}
+      data-dropzone="true"
+      onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragOver(false);
+        accept(Array.from(e.dataTransfer.files));
+      }}
+    >
+      <div>
+        <strong>{t.toolDrop}</strong>
+        <span className="drop-hint">Stays on your device — nothing is uploaded</span>
+      </div>
+      <button className="btn-quiet2" type="button" onClick={() => inputRef.current?.click()}>{t.toolChoose}</button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept={ACCEPT}
+        multiple
+        className="visually-hidden-input"
+        data-tool-input="files"
+        aria-label={t.toolChoose}
+        tabIndex={-1}
+        onChange={(e) => { accept(Array.from(e.target.files ?? [])); e.target.value = ""; }}
+      />
+      <input
+        type="file"
+        accept={ACCEPT}
+        multiple
+        className="visually-hidden-input"
+        data-tool-input="files-audio"
+        aria-label={t.toolChoose}
+        tabIndex={-1}
+        onChange={(e) => { accept(Array.from(e.target.files ?? [])); e.target.value = ""; }}
+      />
+    </div>
+  );
 
   return (
-    <div
+    <PaywallMoments>
+    <section
+      className="card"
       id="converter"
-      className="converter"
-      data-tool="local-mp4-handoff"
-      data-capability="local-mp4-handoff"
+      data-tool="mp4-convert"
+      data-capability="mp4-convert"
       data-operation="tool-spec"
-      data-state={state}
-      data-task-reason={phase === "error" ? "conversion_failed" : phase === "limit" ? "plan_limit" : undefined}
-      aria-busy={phase === "working" ? "true" : undefined}
+      data-state={dataState}
+      data-task-reason={error ? taskReason : undefined}
+      aria-label={t.toolLabel}
     >
-      {title ? <h1 id="hero-title">{title}</h1> : null}
-      {lede ? <p className="lede">{renderCopy(lede, "hero")}</p> : null}
-      <div className="converter-head">
-        <h2>{t.toolRegion}</h2>
-      </div>
-      <div
-        className={`drop-zone${drag ? " is-dragging" : ""}${files.length ? " has-file" : ""}`}
-        onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
-        onDragLeave={() => setDrag(false)}
-        onDrop={(event) => { event.preventDefault(); setDrag(false); pick(event.dataTransfer.files); }}
-      >
-        <input
-          ref={pinInput}
-          id="video-input"
-          data-tool-input="source"
-          type="file"
-          className="file-input"
-          aria-label={t.toolChoose}
-          aria-describedby="source-formats"
-          accept=".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v"
-          multiple
-          data-multiple="true"
-          onChange={(event) => pick(event.target.files)}
-        />
-        <svg className="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 16V3m0 0L7 8m5-5 5 5M4 14v6h16v-6" />
-        </svg>
-        <div className="drop-copy">
-          <label htmlFor="video-input" className="choose-file">{files.length > 1 ? t.toolChooseMore : t.toolChoose}</label>
-          <span id="source-formats" className="drop-or">{t.toolDrop}</span>
+      <h2>{t.toolCardTitle}</h2>
+
+      {phase !== "working" && phase !== "done" && (
+        <div className="only-empty">
+          {dropzone}
+          {limitHit && (
+            <LimitCard
+              offer={offer}
+              title={limitHit.over === "size"
+                ? t.paywallLimitTitle.replace("{name}", limitHit.name).replace("{size}", fmtBytes(limitHit.size))
+                : t.toolErrorCount}
+              limit={limitHit.over === "size" ? { free: 200, paid: 1000, unit: "megabyte" } : { free: 1, paid: 10, unit: "video" }}
+              freeLabel={t.paywallFreeLabel}
+              paidLabel={t.paywallPaidLabel}
+              workaround={t.paywallLimitWorkaround}
+              lang="en"
+              formatValue={(v) => (limitHit.over === "size" ? `${v} MB` : String(v))}
+            />
+          )}
+          {files.length > 0 && (
+            <ul className="file-list">
+              {files.map((f) => (
+                <li key={f.name + f.size}><span>{f.name}</span><span>{fmtBytes(f.size)}</span></li>
+              ))}
+            </ul>
+          )}
+          <div className="row2">
+            <button
+              className="btn-primary"
+              type="button"
+              data-tool-primary="true"
+              data-jtbd-action="convert"
+              aria-disabled={!ready}
+              onClick={() => { if (ready) void run("mp4"); else inputRef.current?.click(); }}
+            >
+              {ready ? t.toolStart : t.toolNeedFile}
+            </button>
+            <button
+              className="btn-mp3"
+              type="button"
+              aria-disabled={!ready}
+              onClick={() => { if (ready) void run("mp3"); }}
+            >
+              {t.toolMp3Start}
+            </button>
+            {files.length > 0 && (
+              <button className="link-clear" type="button" onClick={clear}>{t.toolClear}</button>
+            )}
+          </div>
+          <p className="hint">{t.toolHint}</p>
         </div>
-
-      </div>
-      <button type="button" className="quiet-link example-link" data-shipsite-example="" onClick={() => void useSample()}>
-        Try the sample clip
-      </button>
-      <p className="example-credit" data-shipsite-example-credit="">
-        Sample: &quot;<a href={SAMPLE.source}>{SAMPLE.title}</a>&quot; by <a href={SAMPLE.source}>{SAMPLE.creator}</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{SAMPLE.licence}</a>, from <a href={SAMPLE.source}>{SAMPLE.source}</a>.
-      </p>
-
-      {files.length > 0 && (
-        <div className="file-list" role="list" aria-label={t.toolSelected}>
-          {files.map((file, index) => (
-            <div className="file-row" role="listitem" key={`${file.name}-${file.size}`}>
-              <span className="file-name" title={file.name}>{file.name}</span>
-              <span>{megabytes(file.size)}</span>
-              {phase === "working" && progress?.fileIndex === index && <span>{Math.round((progress.ratio * files.length - index) * 100)}%</span>}
-              {phase === "done" && results[index] && <span className="done-tick" role="img" aria-label={t.toolReady}>✓</span>}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {files.length > 0 && phase !== "done" && <p className="output-promise">{t.toolOutputPromise}</p>}
-
-      {phase !== "working" && phase !== "done" && phase !== "limit" && (
-        <>
-          <button
-            type="button"
-            data-tool-primary
-            data-jtbd-action="convert"
-            className="primary-button"
-            onClick={() => void start()}
-          >
-            {primary}
-          </button>
-          {hint && <p className="input-hint" role="status">{hint}</p>}
-        </>
       )}
 
       {phase === "working" && (
-        <div className="working-state" aria-live="polite">
-          <div className="working-copy">
-            <strong>{step}</strong>
-            <span>{t.toolElapsed} {clock(elapsed)}</span>
+        <div className="only-working" aria-busy="true">
+          <div className="fileline">
+            <strong>{oneFile ? oneFile.name : t.toolWorkingBatch.replace("%n", String(files.length))}</strong>
+            <span>{oneFile ? fmtBytes(oneFile.size) : ""}</span>
           </div>
-          <div className="progress-track" role="progressbar" aria-label={t.toolProgress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${percent}% ${pulse}`}>
-            <span style={{ width: `${Math.max(4, percent)}%` }} />
+          <p className="stage-name">
+            {mode === "mp3"
+              ? t.toolMp3Working
+              : progress?.step === "read" ? t.toolStepRead
+              : progress?.step === "write" ? t.toolStepWrite
+              : t.toolStepEncode}
+            {" · "}{fmtTime(elapsed)}
+          </p>
+          <div className="bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={t.toolProgress}>
+            <i style={{ width: `${percent}%` }} />
           </div>
-          <div className="step-chips" role="list" aria-label={t.toolProgress}>
-            {[t.toolStepRead, t.toolStepEncode, t.toolStepWrite].map((label, index) => {
-              const threshold = [5, 92, 100][index];
-              return <span key={label} className={percent >= threshold ? "complete" : index === 0 || percent >= [0, 5, 92][index] ? "current" : ""}>{percent >= threshold ? "✓ " : ""}{label}</span>;
-            })}
-          </div>
-          <p>{t.toolWorkingDetail}</p>
-          <button type="button" className="secondary-button cancel-button" onClick={cancel}>{t.toolCancel}</button>
-        </div>
-      )}
-
-      {phase === "error" && <div className="error-state" role="alert" data-tool-error><p>{error}</p></div>}
-
-      {phase === "done" && currentResult && (
-        <div className="result-state" data-tool-output data-state="result">
-          <div className="result-heading">
-            <span className="result-tick" aria-hidden="true">✓</span>
-            <div><h3>{t.toolReady}</h3></div>
-          </div>
-          <div className="download-list">
-            {results.map((result, index) => (
-              <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
-                {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
-              </a>
+          <div className="chips" aria-hidden="true">
+            {STEPS.map((s, i) => (
+              <span key={s} className={`chip${mode === "mp3" ? (s === "encode" ? " on" : "") : i <= stepIndex ? " on" : ""}`}>
+                {s === "read" ? t.toolStepRead.replace("…", "") : s === "encode" ? (mode === "mp3" ? "Extract" : "Encode") : "Write"}
+              </span>
             ))}
           </div>
-          <p className="check-line">{t.toolCheck} The preview is not proof of playback on the target device. Open the saved MP4 there: check picture, sound and sync, then seek near the end.</p>
-          {note ? (
-            <p className="plan-note" role="status">
-              {note} <a href="/pricing/">Compare plans</a>
-            </p>
-          ) : null}
-          {results.length > 1 && (
-            <div className="result-tabs" role="tablist" aria-label={t.toolResultLabel}>
-              {results.map((result, index) => <button type="button" key={result.url} aria-pressed={active === index} onClick={() => selectResult(index)}>{result.name}</button>)}
-            </div>
-          )}
-          <video
-            key={currentResult.url}
-            ref={videoRef}
-            className="result-video"
-            src={currentResult.url}
-            playsInline
-            preload="metadata"
-            aria-label={currentResult.name}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            onTimeUpdate={(event) => setPlayTime(event.currentTarget.currentTime)}
-            onLoadedMetadata={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
-          />
-          <div className="playback-controls">
-            <button type="button" className="play-button" aria-label={playing ? t.toolPause : t.toolPlay} aria-pressed={playing} onClick={() => void togglePlay()}>
-              <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}</svg>
-              <span>{playing ? t.toolPause : t.toolPlay}</span>
-            </button>
-            <label className="seek-label">
-              <span className="sr-only">{t.toolSeek}</span>
-              <input
-                aria-label={t.toolSeek}
-                type="range"
-                min="0"
-                max={duration || 0}
-                step="0.1"
-                value={Math.min(playTime, duration || 0)}
-                onChange={(event) => {
-                  const time = Number(event.target.value);
-                  if (videoRef.current) videoRef.current.currentTime = time;
-                  setPlayTime(time);
-                }}
-              />
-            </label>
-            <output>{clock(playTime)} / {clock(duration)}</output>
-          </div>
-          <p className="size-change">{currentResult.name.replace(/\.[^.]+$/, "")}.mp4 · H.264 + AAC · {megabytes(currentResult.sourceBytes)} → {megabytes(currentResult.size)}</p>
-          <button type="button" className="quiet-link" onClick={reset}>{files.length > 1 ? t.toolAgainBatch : t.toolAgain}</button>
+          <button className="btn-mp3" type="button" style={{ marginTop: 14 }} onClick={() => { cancelConversion(); }}>{t.toolCancel}</button>
         </div>
       )}
 
-    </div>
+      <div className={results.length > 0 ? "only-success" : undefined} data-tool-output="true">
+        {results.length > 0 ? (
+          <>
+          {results.map((r) => (
+            <div className="result-block" data-result-row="true" key={r.name}>
+              <div className="result">
+                <div className="meta">
+                  <strong>{r.name}</strong>
+                  <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
+                  <p className="check">{r.kind === "mp4" ? t.toolReady : t.toolMp3Ready}</p>
+                </div>
+                <a className="btn-dl" href={r.url} download={r.name}>{r.kind === "mp4" ? t.toolDownload : t.toolMp3Download}</a>
+              </div>
+              <div className="preview">
+                {r.kind === "mp4"
+                  ? <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
+                  : <audio ref={mediaRef as React.RefObject<HTMLAudioElement>} src={r.url} className="preview-media" preload="metadata" {...mediaEvents()} />}
+                <div className="preview-controls">
+                  <button className="btn-mp3" type="button" aria-pressed={playing} onClick={togglePlay}>
+                    {playing ? t.toolPause : t.toolPlay}
+                  </button>
+                  <input
+                    className="seek"
+                    type="range"
+                    min={0}
+                    max={Math.max(duration, 0.1)}
+                    step={0.1}
+                    value={playTime}
+                    aria-label={t.toolSeek}
+                    onChange={(e) => seek(Number(e.target.value))}
+                  />
+                  <output className="seek-out">{fmtTime(playTime)} / {fmtTime(duration)}</output>
+                </div>
+              </div>
+            </div>
+          ))}
+          <OfferCard
+            moment="result"
+            offer={offer}
+            title={t.paywallResultTitle}
+            bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
+            workaround={t.paywallResultWorkaround}
+          />
+          <div className="row2">
+            <button className="btn-quiet2" type="button" onClick={reset}>{t.toolAgain}</button>
+          </div>
+          <p className="hint">{SAMPLE.title} — {SAMPLE.credit}</p>
+          </>
+        ) : error ? (
+          <p className="error-line" role="alert">
+            {error} <button className="link-clear" type="button" onClick={reset}>{t.toolRetry}</button>
+          </p>
+        ) : (
+          <p className="hint">{t.toolOutputPromise}</p>
+        )}
+      </div>
+
+      <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
+    </section>
+    </PaywallMoments>
   );
 }
+
+export { SAMPLE };

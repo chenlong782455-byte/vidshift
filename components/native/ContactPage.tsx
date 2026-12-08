@@ -1,190 +1,167 @@
 "use client";
 
-import { FormEvent, useId, useState } from "react";
-import type { SiteConfig } from "../../lib/site-config";
-import type { PageContent } from "../../lib/content";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../../lib/render-copy";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { useState, type FormEvent } from "react";
+import type { NativeRouteProps } from "./registry.tsx";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import { Prose } from "./prose.tsx";
 
-type ToolState = "idle" | "working" | "success" | "error";
+type FieldErrors = { email?: string; message?: string };
 
-export function ContactPage({ config, content }: { config: SiteConfig; content: PageContent }) {
-  const strings = uiStringsFor(config.language);
-  const formId = useId();
-  const nameId = `${formId}-name`;
-  const emailId = `${formId}-email`;
-  const messageId = `${formId}-message`;
-  const websiteId = `${formId}-website`;
-  const statusId = `${formId}-status`;
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState("");
-  const [state, setState] = useState<ToolState>("idle");
+export function ContactPage({ content: page }: NativeRouteProps) {
   const [status, setStatus] = useState("");
-  const [reason, setReason] = useState("");
+  const [statusTone, setStatusTone] = useState<"idle" | "ok" | "bad">("idle");
+  const [sending, setSending] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [whatSection, notHandledSection] = page.sections;
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmedName = name.trim().replace(/\s+/g, " ");
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-    if (website.trim()) {
-      setState("error");
-      setReason("rejected");
-      setStatus(strings.contactError);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const errors: FieldErrors = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = "Enter the email address the reply should go to.";
+    }
+    if (!message) {
+      errors.message = "Write your message.";
+    }
+    setFieldErrors(errors);
+    if (errors.email || errors.message) {
+      setStatusTone("bad");
+      setStatus("The message was not sent. Fix the highlighted fields and send it again.");
       return;
     }
-    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setState("error");
-      setReason("invalid-email");
-      setStatus(strings.contactEmailInvalid);
-      return;
-    }
-    if (!trimmedMessage) {
-      setState("error");
-      setReason("message-short");
-      setStatus(strings.contactMessageShort);
-      return;
-    }
-    setState("working");
-    setReason("");
-    setStatus(strings.contactSending);
+    setSending(true);
+    setStatusTone("idle");
+    setStatus("Sending…");
     try {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage,
-          website: "",
+          name: data.get("name"),
+          email,
+          message,
+          website: data.get("website"),
         }),
       });
-      const result = (await response.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
-      if (result.error === "invalid") {
-        setState("error");
-        setReason("invalid");
-        setStatus(strings.contactError);
-        return;
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (response.ok && result.ok) {
+        setStatusTone("ok");
+        setStatus("Message stored. We read every message and reply to the address you left.");
+        form.reset();
+      } else {
+        setStatusTone("bad");
+        setStatus("The message could not be stored just now. Please try again in a moment.");
       }
-      if (response.ok && result.ok === true && result.stored === true) {
-        setState("success");
-        setReason("");
-        setStatus(strings.contactSent);
-        setName("");
-        setEmail("");
-        setMessage("");
-        return;
-      }
-      setState("error");
-      setReason("not_stored");
-      setStatus(strings.contactError);
     } catch {
-      setState("error");
-      setReason("not_stored");
-      setStatus(strings.contactError);
+      setStatusTone("bad");
+      setStatus("The message could not be sent. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
   return (
     <>
-      <SiteHeader config={config} />
-      <main id="main" className="contact-main">
-        <div className="wrap contact-layout">
-          <div className="contact-intro">
-            <h1>{renderCopy(content.h1, "contact-h1")}</h1>
-            <p className="lede">{renderCopy(content.heroText || "", "contact-hero")}</p>
-          </div>
-          <form
-            className="contact-form"
-            data-capability="contact-message"
-            data-operation="text-transform"
-            data-state={state}
-            data-task-reason={reason || undefined}
-            data-shipsite-contact
-            onSubmit={submit}
-            noValidate
-          >
-            <h2>Send a message</h2>
-            <label htmlFor={messageId}>{strings.contactMessage}</label>
-            <textarea
-              id={messageId}
-              name="message"
-              data-tool-input="message"
-              required
-              aria-invalid={reason === "message-short" || undefined}
-              aria-describedby={reason === "message-short" ? statusId : undefined}
-              rows={7}
-              maxLength={8000}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-            />
-            <label htmlFor={nameId}>{strings.contactName}</label>
-            <input
-              id={nameId}
-              name="name"
-              type="text"
-              autoComplete="name"
-              maxLength={200}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-            <label htmlFor={emailId}>{strings.contactEmail}</label>
-            <input
-              id={emailId}
-              name="email"
-              aria-invalid={reason === "invalid-email" || undefined}
-              aria-describedby={reason === "invalid-email" ? statusId : undefined}
-              type="email"
-              autoComplete="email"
-              maxLength={320}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-            <div hidden>
-              <label htmlFor={websiteId}>Website</label>
-              <input
-                id={websiteId}
-                name="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={website}
-                onChange={(event) => setWebsite(event.target.value)}
-              />
-            </div>
-            <div className="capability-actions">
-              <button className="button primary" type="submit" data-jtbd-action="send" disabled={state === "working"}>
-                {state === "working" ? strings.contactSending : strings.contactSend}
-              </button>
-            </div>
-            <p id={statusId} data-shipsite-status data-tool-output role="status" aria-live="polite">
-              {status}
+      <SiteHeader config={siteConfig} />
+
+    <main className="container page contact-page">
+      <header className="page-head">
+        <h1>{page.h1}</h1>
+        <p className="lede">{page.heroText}</p>
+      </header>
+
+      <section className="section" id={whatSection.id} aria-label="Write to us">
+        <form
+          className="contact-form"
+          data-shipsite-contact
+          data-tool-output="true"
+          noValidate
+          onSubmit={onSubmit}
+        >
+          <label htmlFor="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autoComplete="name" />
+          <label htmlFor="cf-email">Your email (for the reply)</label>
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            aria-invalid={fieldErrors.email ? true : undefined}
+            aria-describedby={fieldErrors.email ? "cf-email-error" : undefined}
+          />
+          {fieldErrors.email ? (
+            <p className="status-line bad" id="cf-email-error">
+              {fieldErrors.email}
             </p>
-          </form>
-          <div className="contact-sections">
-            {content.sections.map((section) => (
-              <section className="content-section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}
-                {section.items ? (
-                  <div className="notes-grid">
-                    {section.items.map((item) => (
-                      <article key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{renderCopy(item.body, item.title)}</p>
-                      </article>
-                    ))}
-                  </div>
-                ) : null}
-              </section>
-            ))}
-          </div>
+          ) : null}
+          <label htmlFor="cf-message">Your message</label>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows={7}
+            required
+            aria-invalid={fieldErrors.message ? true : undefined}
+            aria-describedby={fieldErrors.message ? "cf-message-error" : undefined}
+          />
+          {fieldErrors.message ? (
+            <p className="status-line bad" id="cf-message-error">
+              {fieldErrors.message}
+            </p>
+          ) : null}
+          <input type="text" name="website" hidden autoComplete="off" tabIndex={-1} />
+          <button className="btn btn-primary" type="submit" aria-busy={sending} disabled={sending}>
+            Send message
+          </button>
+          <p
+            data-shipsite-status
+            role="status"
+            aria-live="polite"
+            className={
+              "status-line" + (statusTone === "ok" ? " ok" : statusTone === "bad" ? " bad" : "")
+            }
+          >
+            {status}
+          </p>
+        </form>
+
+        <aside className="section-copy">
+          <h2 id={`${whatSection.id}-h`}>{whatSection.title}</h2>
+          <Prose>{whatSection.body ?? ""}</Prose>
+          {whatSection.items?.length ? (
+            <ul className="point-list">
+              {whatSection.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <Prose>{item.body}</Prose>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </aside>
+      </section>
+
+      <section className="section" id={notHandledSection.id} aria-labelledby={`${notHandledSection.id}-h`}>
+        <h2 id={`${notHandledSection.id}-h`}>{notHandledSection.title}</h2>
+        <div className="section-copy">
+          <Prose>{notHandledSection.body ?? ""}</Prose>
         </div>
-      </main>
-      <SiteFooter config={config} />
+      </section>
+
+      <section className="section closing">
+        {page.ctas.map((cta) => (
+          <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-mp3"} href={cta.href}>
+            {cta.label}
+          </a>
+        ))}
+      </section>
+    </main>
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
