@@ -85,7 +85,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: Free is $0. Regular is $1 for the first month, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year.",
+      "description": "Vidshift pricing: Free is $0. Regular is $9.90 a month. Studio is $19.99 a month.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -384,7 +384,7 @@
           },
           {
             "type": "cards",
-            "variant": "three plan cards side by side with a monthly yearly toggle",
+            "variant": "three plan cards side by side with monthly billing",
             "source": "plans",
             "emphasis": "lead"
           },
@@ -813,9 +813,8 @@
   "footerNote": "Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd. A download is not proof the other device can play the file.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]
