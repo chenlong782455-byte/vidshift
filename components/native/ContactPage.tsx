@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
-import { Prose } from "./prose.tsx";
+import { Prose } from "./prose";
 
 type FieldErrors = { email?: string; message?: string };
 

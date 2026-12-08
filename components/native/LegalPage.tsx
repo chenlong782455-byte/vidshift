@@ -1,7 +1,7 @@
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
-import { Prose } from "./prose.tsx";
+import { Prose } from "./prose";
 
 export function LegalPage({ content: page }: NativeRouteProps) {
   const ctas = page.ctas ?? [];

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { entityIconPath } from "@/lib/content";
-import { Prose } from "./prose.tsx";
+import { Prose } from "./prose";
 
 // The route's frozen copy, rendered verbatim. content/pricing.json in the tree
 // still carries a retired pass's words ($9.90/$19.99 monthly-only cards and a

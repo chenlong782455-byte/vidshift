@@ -7,10 +7,10 @@ import {
   convertFiles,
   extractAudio,
   type ConvertProgress,
-} from "./converter-engine.ts";
-import type { UiStrings } from "../../lib/ui-strings.ts";
-import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../components/Paywall.tsx";
-import { ENTRY_OFFER } from "../../lib/paywall-offer.ts";
+} from "./converter-engine";
+import type { UiStrings } from "../../lib/ui-strings";
+import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../components/Paywall";
+import { ENTRY_OFFER } from "../../lib/paywall-offer";
 
 // Free tier: one video per conversion, up to 200 MB (per lib/plans.ts and the pricing
 // contract: Regular = 10 files at 1 GB, Studio = 30 at 2 GB, sold on /pricing/).
@@ -233,7 +233,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         data-tool-input="files"
         aria-label={t.toolChoose}
         tabIndex={-1}
-        onChange={(e) => { accept(Array.from(e.target.files ?? [])); e.target.value = ""; }}
+        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
       />
       <input
         type="file"
@@ -243,7 +243,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         data-tool-input="files-audio"
         aria-label={t.toolChoose}
         tabIndex={-1}
-        onChange={(e) => { accept(Array.from(e.target.files ?? [])); e.target.value = ""; }}
+        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
       />
     </div>
   );
