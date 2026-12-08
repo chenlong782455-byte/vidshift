@@ -14,6 +14,12 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
 
+  // The page calls /api/auth/session once on mount. Free-first launch: Google
+  // sign-in is dormant until the owner's client keys are on this Worker.
+  if ((path === "/api/auth/config" || path === "/api/auth/session") && request.method === "GET") {
+    return json({ configured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), signedIn: false });
+  }
+
   if (path.startsWith("/api/a") || path.startsWith("/api/p")) {
     return json({ error: "not_open", reason: "free_first" }, 404);
   }

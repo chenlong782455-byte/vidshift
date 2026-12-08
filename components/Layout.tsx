@@ -53,6 +53,7 @@ const LAYOUT_CSS = `@layer theme, base, components, utilities;
 .ss-section[data-reading]>.ss-container{max-width:calc(80ch + 2 * var(--gutter,clamp(16px,4vw,32px)))}
 .ss-head,.ss-flow,.ss-point{display:flex;flex-direction:column;gap:var(--space-related,12px);min-width:0}
 .ss-head{max-width:880px}
+.ss-head .ss-lead{max-width:80ch}
 .ss-head>*,.ss-flow>*,.ss-point>*{margin-block:0}
 .ss-flow>p{max-width:80ch}
 .ss-body{display:grid;gap:var(--space-group,clamp(20px,3vw,32px))}

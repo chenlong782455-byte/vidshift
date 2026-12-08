@@ -2,7 +2,7 @@
   "title": "Vidshift – Free MOV to MP4 Converter in Your Browser",
   "description": "Convert a MOV file to MP4 free, right in your browser. Nothing is uploaded, there is no watermark and no sign-up. H.264 video and AAC audio that plays where you send it.",
   "h1": "Convert MOV to MP4 with Vidshift, right in your browser",
-  "heroText": "Pick the video that won't play where you sent it, and Vidshift turns it into an MP4 with H.264 video and AAC audio while it stays on your device. The conversion runs entirely in your browser, so there is no upload, no watermark and no account — the free tool converts one file at a time, up to 2048 MB.",
+  "heroText": "Pick the video that won't play where you sent it, and Vidshift turns it into an MP4 with H.264 video and AAC audio while it stays on your device. The conversion runs entirely in your browser, so there is no upload, no watermark and no account — the free tool converts one file at a time, up to 200 MB.",
   "ctas": [
     {
       "label": "Convert my video now",
@@ -19,11 +19,11 @@
     {
       "id": "converter",
       "title": "The converter",
-      "body": "The tool sits above this text. Choose a video, let your browser do the conversion, then play the result before you download it.",
+      "body": "Choose a video, let your browser do the conversion, then play the result before you download it.",
       "items": [
         {
           "title": "What you give it",
-          "body": "One video file at a time on the free tool — an iPhone recording, a screen capture, any .mov or .mp4 file up to 2048 MB."
+          "body": "One video file at a time on the free tool — an iPhone recording, a screen capture, any .mov or .mp4 file up to 200 MB."
         },
         {
           "title": "What you get back",
@@ -106,11 +106,11 @@
         },
         {
           "title": "File size",
-          "body": "Free conversion handles files up to 2048 MB. Larger sources need a paid plan: Regular converts files up to 4096 MB, Studio up to 8192 MB."
+          "body": "Free conversion handles files up to 200 MB. Larger sources need a paid plan: Regular converts files up to 1 GB, Studio up to 2 GB."
         },
         {
           "title": "One file at a time",
-          "body": "The free tool converts a single file per run. Batch conversion of up to 20 files in one queue is part of Regular; Studio raises it to 100."
+          "body": "The free tool converts a single file per run. Batch conversion of up to 10 files in one queue is part of Regular; Studio raises it to 30."
         },
         {
           "title": "No speed promise on free",
@@ -130,7 +130,7 @@
   "faq": [
     {
       "question": "Is Vidshift really free?",
-      "answer": "Yes. The free tool converts one file at a time, up to 2048 MB, with no watermark and no account. The paid Regular and Studio plans exist for visitors who need batch queues, bigger files or output presets — pricing is on [the plans page](/pricing/)."
+      "answer": "Yes. The free tool converts one file at a time, up to 200 MB, with no watermark and no account. The paid Regular and Studio plans exist for visitors who need batch queues, bigger files or output presets — pricing is on [the plans page](/pricing/)."
     },
     {
       "question": "Does my video get uploaded anywhere?",

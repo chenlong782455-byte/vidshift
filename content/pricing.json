@@ -1,15 +1,9 @@
 {
   "title": "Vidshift Pricing – Free, Regular & Studio Plans",
-  "description": "Vidshift pricing: use the browser converter free, or take Regular or Studio for bigger files and batch queue conversion. Monthly or yearly, cancel anytime.",
+  "description": "Vidshift pricing: use the browser converter free, or take Regular or Studio for bigger files and batch queue conversion. Monthly billing, cancel anytime.",
   "h1": "Vidshift pricing",
   "heroText": "",
-  "ctas": [
-    {
-      "label": "Convert a video free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "ctas": [{ "label": "Convert a video free", "href": "/", "primary": true }],
   "sections": [
     {
       "id": "plans",
@@ -18,15 +12,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full browser converter: H.264 video, AAC audio, playable preview and download MP4, no account needed. Best for one video at a time."
+          "body": "$0. The full browser converter: H.264 video, AAC audio, playable preview and download MP4, no account needed. One video at a time, up to 200 MB."
         },
         {
           "title": "Regular",
-          "body": "$9.90 a month, or $99 a year. Built for a working day of conversions: up to 20 files in a batch queue, each up to 4096 MB."
+          "body": "$9.90 a month. Built for a working day of conversions: batch queues of up to 10 files, each up to 1 GB."
         },
         {
           "title": "Studio",
-          "body": "$19.99 a month, or $199.90 a year. For heavy, repeat work: up to 100 files per batch queue, each up to 8192 MB."
+          "body": "$19.99 a month. For heavy, repeat work: batch queues of up to 30 files, each up to 2 GB."
         }
       ]
     },
@@ -36,54 +30,13 @@
       "body": "The differences are the batch queue size, the per-file size limit and the price. Everything else is the same converter.",
       "table": {
         "caption": "Vidshift plans compared",
-        "columns": [
-          "Free",
-          "Regular",
-          "Studio"
-        ],
+        "columns": ["", "Free", "Regular", "Studio"],
         "rows": [
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$9.90/month"
-            ],
-            "status": "working",
-            "recordKey": "plan-prices",
-            "observedAt": "2026-12-01"
-          },
-          {
-            "cells": [
-              "Yearly option",
-              "—",
-              "$99 a year ($8.25/mo, save 17%)"
-            ],
-            "status": "working",
-            "recordKey": "plan-yearly",
-            "observedAt": "2026-12-01"
-          },
-          {
-            "cells": [
-              "Batch queue files",
-              "One at a time",
-              "Up to 20"
-            ],
-            "status": "working",
-            "recordKey": "plan-batch",
-            "observedAt": "2026-12-01"
-          },
-          {
-            "cells": [
-              "Max file size",
-              "Same limits as the free converter",
-              "4096 MB"
-            ],
-            "status": "working",
-            "recordKey": "plan-filesize",
-            "observedAt": "2026-12-01"
-          }
-        ],
-        "lastCheckedAt": "2026-12-01"
+          { "cells": ["Price", "$0", "$9.90/month", "$19.99/month"], "status": "working", "recordKey": "plan-prices", "observedAt": "2026-12-08" },
+          { "cells": ["Batch queue", "One file at a time", "Up to 10 files", "Up to 30 files"] },
+          { "cells": ["Max file size", "200 MB", "1 GB", "2 GB"] },
+          { "cells": ["Billing", "Free forever", "Monthly", "Monthly"] }
+        ]
       }
     },
     {
@@ -95,7 +48,7 @@
   "faq": [
     {
       "question": "How does billing work on a paid plan?",
-      "answer": "Regular and Studio are subscriptions through Stripe. You pay for the plan at the moment you subscribe, then on the same date each month or year until you cancel. The yearly plans bill once ($99 or $199.90) and cover twelve months, priced as ten."
+      "answer": "Regular and Studio are monthly subscriptions. You pay when you subscribe, then on the same date each month until you cancel."
     },
     {
       "question": "Can I cancel anytime?",
@@ -110,26 +63,17 @@
       "answer": "If a paid plan did not work for you, write to us through the contact page within 14 days of the charge and we will refund it."
     },
     {
-      "question": "What does the yearly plan actually charge?",
-      "answer": "It charges once a year: $99 for Regular, $199.90 for Studio. The monthly-equivalent figure on the card ($8.25 or $16.66) is what that works out to per month."
+      "question": "Do you offer annual plans?",
+      "answer": "Not at the moment. Both paid plans bill monthly, so you can stop whenever you like."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Vidshift",
-        "item": "https://cliptomp4.app/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Pricing",
-        "item": "https://cliptomp4.app/pricing/"
-      }
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does billing work on a paid plan?", "acceptedAnswer": { "@type": "Answer", "text": "Regular and Studio are monthly subscriptions. You pay when you subscribe, then on the same date each month until you cancel." } },
+      { "@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel from your account and the plan stops renewing at the end of the period you have already paid for. Nothing is charged after that." } },
+      { "@type": "Question", "name": "Do you offer refunds?", "acceptedAnswer": { "@type": "Answer", "text": "If a paid plan did not work for you, write to us through the contact page within 14 days of the charge and we will refund it." } }
     ]
   }
 }

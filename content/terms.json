@@ -24,7 +24,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Regular and Studio are subscriptions billed through Stripe at the prices shown on the [pricing page](/pricing/) — $9.90 or $19.99 a month, or $99 or $199.90 a year — renewing until you cancel. Cancelling stops the next charge and keeps the plan active to the end of the paid period. If the plan did not work for you, write within 14 days of a charge for a refund."
+      "body": "Regular and Studio are monthly subscriptions billed through the payment provider at the prices shown on the [pricing page](/pricing/) — $9.90 or $19.99 a month — renewing until you cancel. Cancelling stops the next charge and keeps the plan active to the end of the paid period. If the plan did not work for you, write within 14 days of a charge for a refund."
     },
     {
       "id": "independence",

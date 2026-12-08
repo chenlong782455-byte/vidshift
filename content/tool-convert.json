@@ -67,7 +67,7 @@
     {
       "id": "limits",
       "title": "Big batches and larger files",
-      "body": "The free converter handles one file at a time, and very large source files can take a while because the work runs on your device. If you move many clips a day, the paid [Vidshift pricing](/pricing/) plans add a batch queue: drop in up to 20 or 100 files and the converter works through them. Every plan uses the same converter and the same MP4 output."
+      "body": "The free converter handles one file at a time, and very large source files can take a while because the work runs on your device. If you move many clips a day, the paid [Vidshift pricing](/pricing/) plans add a batch queue: drop in up to 10 or 30 files and the converter works through them. Every plan uses the same converter and the same MP4 output."
     },
     {
       "id": "closing",
