@@ -19,9 +19,7 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
-
-const cspManifestCache = new WeakMap();
+import { handleApi } from "./backend/api.mjs";const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);

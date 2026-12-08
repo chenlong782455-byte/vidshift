@@ -1,3 +1,5 @@
+import { handleAuthApi } from "./auth.mjs";
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -8,11 +10,18 @@ function json(data, status = 200) {
   });
 }
 
-/** Free-first launch: no account, no checkout. Contact messages are stored. */
+/** Free-first launch: no checkout. Contact messages are stored. Google
+ *  sign-in lives in backend/auth.mjs (owner request: downloads open after the
+ *  visitor signs in with their own Google account). */
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
+
+  // Auth first: /api/auth/* also matches the /api/a catch below.
+  if (path.startsWith("/api/auth/")) {
+    return handleAuthApi(request, env, url);
+  }
 
   if (path.startsWith("/api/a") || path.startsWith("/api/p")) {
     return json({ error: "not_open", reason: "free_first" }, 404);

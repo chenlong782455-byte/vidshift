@@ -64,6 +64,9 @@
 .size-change { margin: 8px 0 12px; font-size: 15px; color: var(--text-muted); overflow-wrap: anywhere; }
 .download-list { display: grid; gap: 8px; }
 .download-list a { justify-content: space-between; }
+.signin-wall { display: grid; gap: 8px; }
+.signin-note { margin: 0; font-size: 0.95rem; color: var(--text); }
+.signin-state { margin: 12px 0 0; font-size: 0.95rem; }
 .download-list a span { font-weight: 400; font-size: 15px; }
 .result-state > .quiet-link { margin-top: 8px; }
 @keyframes answer-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

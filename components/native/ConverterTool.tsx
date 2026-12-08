@@ -75,6 +75,35 @@ export function ConverterTool({
   const [plan, setPlan] = useState<PlanLimits>({ maxFiles: 1, maxBytes: 200_000_000 });
   const [hint, setHint] = useState("");
   const [note, setNote] = useState("");
+  // The owner asks (2026-12) that a converted MP4 downloads only after the
+  // visitor signs in to their own Google account. The session is judged by the
+  // Worker (/api/auth/me, D1-backed); the wall sits where the download was.
+  type AuthState = "checking" | "in" | "out";
+  const [auth, setAuth] = useState<AuthState>("checking");
+  const [signReady, setSignReady] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/me")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { signedIn?: boolean } | null) => {
+        if (alive) setAuth(body?.signedIn ? "in" : "out");
+      })
+      .catch(() => {
+        if (alive) setAuth("out");
+      });
+    fetch("/api/auth/config")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { sign_in_ready?: boolean } | null) => {
+        if (alive) setSignReady(body?.sign_in_ready === true);
+      })
+      .catch(() => {
+        if (alive) setSignReady(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => () => {
     cancelConversion();
@@ -436,11 +465,34 @@ export function ConverterTool({
             <div><h3>{t.toolReady}</h3></div>
           </div>
           <div className="download-list">
-            {results.map((result, index) => (
-              <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
-                {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
-              </a>
-            ))}
+            {/* The wall only stands while Google sign-in is actually connected
+                (GOOGLE_CLIENT_ID/SECRET on the Worker). Until the owner adds
+                those keys nobody could sign in at all, so the download flows
+                as before and the tool never locks visitors out of their file. */}
+            {auth === "in" || signReady === false ? (
+              results.map((result, index) => (
+                <a key={result.url} className={index === 0 ? "primary-button" : "secondary-button"} href={result.url} download={result.name}>
+                  {results.length > 1 ? `Download ${index + 1}` : t.toolDownload}<span>{megabytes(result.size)}</span>
+                </a>
+              ))
+            ) : (
+              <div className="signin-wall" data-shipsite-signin-wall="">
+                {auth === "checking" || signReady === null ? (
+                  <p className="signin-note" role="status">{t.signInChecking}</p>
+                ) : (
+                  <>
+                    <a
+                      className="primary-button"
+                      data-shipsite-signin-cta=""
+                      href={`/api/auth/google/start?next=${encodeURIComponent("/#converter")}`}
+                    >
+                      {t.signInToDownload}
+                    </a>
+                    <p className="signin-note" role="status">{t.signInWallNote}</p>
+                  </>
+                )}
+              </div>
+            )}
           </div>
           <p className="check-line">{t.toolCheck} The preview is not proof of playback on the target device. Open the saved MP4 there: check picture, sound and sync, then seek near the end.</p>
           {note ? (

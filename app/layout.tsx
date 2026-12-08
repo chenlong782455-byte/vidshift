@@ -8,6 +8,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/source-sans-3/400.css";
 import "@fontsource/source-sans-3/600.css";
 import "@fontsource/source-sans-3/700.css";
+import SiteAnalytics from "../components/SiteAnalytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -15,5 +16,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {/* The site's analytics tags (lib/site-config.json, key analyticsTags)
+          are appended in this layout component on the production build only;
+          the component itself renders nothing. */}
+      <SiteAnalytics />
+      {children}
+    </>
+  );
 }
