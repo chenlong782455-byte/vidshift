@@ -1,7 +1,7 @@
 {
   "name": "Vidshift",
   "short_name": "Vidshift",
-  "description": "Turn one phone MOV into an H.264 and AAC MP4 on your device. One file is free, with no upload and no sign-in. Download it and test playback where it failed.",
+  "description": "Convert video to MP4 or extract MP3 audio in your browser. No upload, no sign-up, files never leave your device. Free for one file up to 200 MB.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0c3d2e",

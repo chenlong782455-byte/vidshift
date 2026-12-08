@@ -1,73 +1,50 @@
 {
-  "title": "Contact Vidshift: Questions, Billing and Bug Reports",
-  "description": "Contact Vidshift through the message form on this page: wrong conversion results, missing features, plan and billing questions, privacy or deletion requests.",
+  "title": "Contact Vidshift",
+  "description": "Contact Vidshift through the message form: report a wrong conversion result, ask about a paid plan or billing, or request deletion of your data.",
   "h1": "Contact Vidshift",
-  "heroText": "A result that looks wrong, a missing feature, billing, or a deletion request: write through the form on this page and the owner of Vidshift answers. Tell us what you tried and what you expected, and we can act on it faster.",
+  "heroText": "The form below reaches the site's owner directly. Write in English or any language you like — you will get an answer, usually within a few days.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Four kinds of message cover most of what arrives; each one below says what to include.",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Give the input file's format and size, what the output looked like, and what you expected instead."
-        },
-        {
-          "title": "A missing feature",
-          "body": "Describe what you are trying to convert, the result you need, and which format or option is missing."
-        },
-        {
-          "title": "A plan or billing question",
-          "body": "Name the plan from the [pricing page](/pricing/), monthly or yearly, and the email you signed in with."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed, whether an account, a message, or both, and it is handled as the [privacy policy](/privacy/) describes."
-        }
-      ]
+      "body": "A result that looks wrong: tell us the input file's format and roughly how long it is, what you did, and what you expected. That is what makes it possible to reproduce. A plan or billing question: name the plan and, if it is a payment issue, the date of the charge. A privacy or deletion request: say what you asked us to remove, and we will confirm once it is done. A missing feature: describe the job you were trying to finish — feature requests that name the job get built first."
     },
     {
-      "id": "what-we-cannot-help-with",
+      "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "Three limits come up often enough to name here.",
-      "items": [
-        {
-          "title": "Recovering a file after a failed conversion",
-          "body": "Your video stays on your device, so we don’t have a copy to recover. Open the [converter](/) and select your original file again. If it fails again, try the same file in another up-to-date browser on the same device. When you contact us, include the browser names and versions, which step failed in each, and any error message. No need to send the video."
-        },
-        {
-          "title": "Formats the tool does not read",
-          "body": "Only MOV, MP4, M4V and WebM go in. Tell us what you need anyway, and it shapes what gets added."
-        },
-        {
-          "title": "Other sites' tools",
-          "body": "Questions about another converter's plans or output are best asked of that site."
-        }
-      ]
+      "body": "Vidshift cannot help convert material you have no right to convert, and cannot recover a file that was damaged before conversion. The [terms page](/terms/) covers this in full."
     },
     {
-      "id": "when-to-expect-an-answer",
-      "title": "When to expect an answer",
-      "body": "The owner reads every message, and most get an answer within two working days."
+      "id": "form-note",
+      "title": "Before you write",
+      "body": "Most playback questions are answered by the playback test on the [convert video to MP4 page](/convert-video-to-mp4/), and billing questions by the FAQ on the [pricing page](/pricing/) — a look there may save you the wait."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://site.example/"
+        "@type": "WebPage",
+        "name": "Contact Vidshift",
+        "url": "https://cliptomp4.app/contact/"
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Contact",
-        "item": "https://site.example/contact/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vidshift",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://cliptomp4.app/contact/"
+          }
+        ]
       }
     ]
   }

@@ -1,9 +1,19 @@
 {
   "available": [
-    "/images/entities/batch-queue-size.svg",
-    "/images/entities/max-file-size.svg",
-    "/images/entities/sessions-per-month.svg",
-    "/images/entities/sign-in-required.svg"
+    "/images/mp4-scrub.png",
+    "/images/phone-wont-open.png",
+    "/images/playback-check.png",
+    "/images/vision-manifest.json",
+    "/images/entities/home-io-video.svg",
+    "/images/entities/home-io-audio.svg",
+    "/images/entities/spec-mov.svg",
+    "/images/entities/spec-mp4.svg",
+    "/images/entities/spec-m4v.svg",
+    "/images/entities/spec-webm.svg",
+    "/images/entities/cmp-files.svg",
+    "/images/entities/cmp-size.svg",
+    "/images/entities/cmp-sessions.svg",
+    "/images/entities/cmp-batch.svg"
   ],
   "missing": []
 }

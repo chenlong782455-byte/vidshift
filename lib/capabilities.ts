@@ -5,8 +5,8 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Contact message",
-    "summary": "Sends the visitor's message through the site contact form.",
+    "title": "Send a message to Vidshift",
+    "summary": "Composes and hands off the visitor's message to the site owner through the contact form.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
@@ -17,50 +17,51 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message is sent to the site owner. Video files are never attached.",
+    "privacyNote": "The message goes to the site's owner only to be answered; it is not added to any mailing list.",
     "inputs": [
       {
         "id": "name",
         "kind": "text",
-        "label": "Name",
+        "label": "Your name",
         "required": true
       },
       {
         "id": "email",
         "kind": "text",
-        "label": "Email",
+        "label": "Your email",
         "required": true
       },
       {
         "id": "message",
         "kind": "text",
-        "label": "Message",
-        "required": true
+        "label": "What you are writing about",
+        "required": true,
+        "multiline": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Status"
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "Form ready",
-      "working": "Sending",
-      "success": "Message sent",
-      "error": "Could not send",
-      "empty": "Write a message"
+      "idle": "The form waits with empty fields and a quiet Send button.",
+      "working": "The Send button shows the send is in progress.",
+      "success": "A status line confirms the message was sent.",
+      "error": "A status line names what is missing or what failed.",
+      "empty": "The empty form with field labels visible."
     },
     "validation": [
       {
-        "id": "need-message",
-        "rule": "message non-empty",
-        "message": "Write what you tried and what you expected."
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Add an email address so we can reply."
       }
     ],
     "limits": {
-      "maxInputBytes": 8000,
-      "notes": "Contact text only."
+      "maxInputBytes": 20000,
+      "notes": "Plain text messages only; no attachments in this version."
     },
     "telemetry": [
       "contact-submit"

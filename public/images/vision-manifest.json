@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T05:22:02.637Z",
+  "assets": {
+    "/images/mp4-scrub.png": {
+      "path": "/images/mp4-scrub.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#27221d",
+        "#1a1b1a",
+        "#352b24",
+        "#2a2723",
+        "#221e1b"
+      ],
+      "contentDescription": "Two hands resting on a laptop trackpad and keyboard, with a dark screen showing a colorful abstract video frame; warm indoor lighting.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "trackpad",
+        "video",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T05:22:02.637Z",
+      "sourceEtag": "155ff4fd824d0f60827606e470565954"
+    },
+    "/images/phone-wont-open.png": {
+      "path": "/images/phone-wont-open.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#171411",
+        "#15120f",
+        "#241d16",
+        "#0e0e0d",
+        "#252018"
+      ],
+      "contentDescription": "A person in a hoodie, seen from behind and side, holding a smartphone displaying a bright screen with small colorful glitch-like bars; dim interior setting.",
+      "subjectTags": [
+        "person",
+        "smartphone",
+        "phone",
+        "screen",
+        "commuter"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T05:22:02.637Z",
+      "sourceEtag": "f74ba939e8e5bbeaa9793c3602bcc574"
+    },
+    "/images/playback-check.png": {
+      "path": "/images/playback-check.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181614",
+        "#261e19",
+        "#342c27",
+        "#29231d",
+        "#2a2927"
+      ],
+      "contentDescription": "A family viewed from behind on a gray sofa watching a video of a forest stream on a TV, lit by a floor lamp in an evening living room.",
+      "subjectTags": [
+        "family",
+        "television",
+        "living-room",
+        "video",
+        "evening",
+        "sofa"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T05:20:31.158Z",
+      "sourceEtag": "eba538ba5b1c2a72482b0c41fab150da"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T05:22:02.637Z"
+  }
+}

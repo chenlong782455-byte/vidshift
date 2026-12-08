@@ -1,11 +1,39 @@
 {
-  "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-  "description": "Vidshift pricing: Free is $0. Regular is $1 for the first month, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year.",
-  "h1": "Vidshift pricing: Free, Regular and Studio",
-  "heroText": "Convert a single video free, or compare local batch limits for Regular and Studio.",
+  "title": "Pricing – Vidshift",
+  "description": "Vidshift pricing: a free browser converter, then Regular and Studio plans for batches and big files. Monthly or yearly, first month for $1 on Regular.",
+  "h1": "Simple pricing for bigger conversions",
+  "heroText": "Vidshift is free to try with no account, and the paid plans are for people who convert more than one file at a time: bigger batches, bigger files, more sessions. Every plan runs the same converter in your browser.",
   "ctas": [
     {
-      "label": "Try the free converter",
+      "label": "Start Regular for $1",
+      "href": "/sign-in/",
+      "primary": true,
+      "action": "checkout",
+      "product": "regular"
+    },
+    {
+      "label": "Subscribe Regular yearly",
+      "href": "/sign-in/",
+      "primary": false,
+      "action": "checkout",
+      "product": "regular_yearly"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/sign-in/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Subscribe Studio yearly",
+      "href": "/sign-in/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly"
+    },
+    {
+      "label": "Use the free tool",
       "href": "/",
       "primary": false
     }
@@ -13,17 +41,30 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Free is $0 and open now. Regular is $1 for the first month for new customers, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year."
+      "title": "Plans",
+      "body": "One converter, three sizes. Prices in USD; yearly billing works out cheaper per month. New here? The free [video to MP4 converter](/convert-video-to-mp4/) is the same tool without the limits.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 — the converter in your browser, one file per session, no sign-up. Enough for the odd clip."
+        },
+        {
+          "title": "Regular",
+          "body": "$1 for your first month, ~~$9~~, for new customers only, then $9/month. Up to 10 files per session, up to 1024 MB per file, 30 sessions a month, batch queue. Yearly: $7.50/month, save 17%, billed $90 yearly."
+        },
+        {
+          "title": "Studio",
+          "body": "$19/month. Up to 30 files per session, up to 2048 MB per file, 60 sessions a month, batch queue. Yearly: $15.83/month, save 17%, billed $190 yearly."
+        }
+      ]
     },
     {
       "id": "comparison",
-      "title": "What each plan adds",
-      "body": "Every plan returns the same MP4 output, H.264 video with AAC audio, so the choice is only about batch size and caps.",
+      "title": "What separates the plans",
+      "body": "",
       "table": {
-        "caption": "Vidshift plans compared",
+        "caption": "Plan limits side by side",
         "columns": [
-          "What you get",
           "Free",
           "Regular",
           "Studio"
@@ -31,24 +72,42 @@
         "rows": [
           {
             "cells": [
-              "Files in one batch queue",
+              "Files per session",
               "1",
-              "10",
-              "30"
+              "10"
             ],
             "status": "working",
-            "recordKey": "batch-queue-size",
+            "recordKey": "cmp-files",
             "observedAt": "2026-12-01"
           },
           {
             "cells": [
-              "Largest single file",
-              "200 MB",
-              "1 GB",
-              "2 GB"
+              "Max file size",
+              "—",
+              "1024 MB"
             ],
             "status": "working",
-            "recordKey": "max-file-size",
+            "recordKey": "cmp-size",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Sessions per month",
+              "—",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "cmp-sessions",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "Batch queue",
+              "—",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
             "observedAt": "2026-12-01"
           }
         ],
@@ -56,83 +115,60 @@
       }
     },
     {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout by Stripe. Cancel anytime."
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
-      "body": "For help with a specific charge or subscription, [write through the contact form](/contact/)."
+      "body": "The answers below cover billing, cancelling and refunds."
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel a paid plan?",
-      "answer": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
+      "question": "How does the $1 first month work?",
+      "answer": "Your first month of Regular costs $1 instead of $9. It applies to new customers only, and from the second month the plan renews at $9 a month until you cancel."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded, as the [terms of use](/terms/) spell out."
+      "question": "Can I switch between monthly and yearly?",
+      "answer": "Yes. Yearly Regular is $90 a year and yearly Studio is $190 a year, both cheaper per month than paying monthly. You can move between them whenever you like; the new price applies from your next billing date."
     },
     {
-      "question": "What happens if a file is larger than my plan allows?",
-      "answer": "A file over the single-file limit cannot be converted on that plan. A larger batch allowance lets you queue more files, not combine their size allowances. The limits apply per batch, not per month."
+      "question": "How do I cancel?",
+      "answer": "Cancel in your account settings at any time. Billing stops at the end of the period you have already paid for, and you keep plan access until then."
     },
     {
-      "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
+      "question": "Do I get a refund if I cancel early?",
+      "answer": "Cancelling stops future charges rather than refunding the current period, so your plan stays active to the end of what you paid for. If a charge went wrong — a double charge or a plan you could not use — write to us through the [contact page](/contact/) and we will sort it out."
+    },
+    {
+      "question": "What happens to my files on the paid plans?",
+      "answer": "Conversions still run in your browser, on your device, exactly as on the free tool. Your plan raises how many files you can queue and how big each one may be; it does not change where the work happens."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "name": "Pricing – Vidshift",
+        "url": "https://cliptomp4.app/pricing/"
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "name": "Vidshift",
+            "item": "https://cliptomp4.app/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I cancel a paid plan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel any time from the account you signed in with, or by writing through the contact form. Cancelling stops the next renewal, and the plan keeps working until the period you already paid for ends."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If a paid plan fails to deliver what it promises and we cannot fix the problem, ask through the contact form for a refund of the current billing period. Periods that worked as promised are not refunded."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if a file is larger than my plan allows?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A file over the single-file limit cannot be converted on that plan. A larger batch allowance lets you queue more files, not combine their size allowances. The limits apply per batch, not per month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I switch between monthly and yearly billing?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Write through the contact form and the switch takes effect at your next renewal, so you never pay for two periods at once."
-            }
+            "item": "https://cliptomp4.app/pricing/"
           }
         ]
       }

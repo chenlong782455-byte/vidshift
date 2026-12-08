@@ -1,322 +1,442 @@
 {
-  "title": "Vidshift: Convert MOV to MP4 in Your Browser",
-  "description": "Turn one phone MOV into an H.264 and AAC MP4 on your device. One file is free, with no upload and no sign-in. Download it and test playback where it failed.",
+  "title": "Vidshift – Free Online Video Converter",
+  "description": "Convert video to MP4 or extract MP3 audio in your browser. No upload, no sign-up, files never leave your device. Free for one file up to 200 MB.",
   "brandName": "Vidshift",
-  "domain": "vidshift.shipsite-preview.dev",
+  "domain": "cliptomp4.app",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Vidshift: Free MOV to MP4 Converter",
-      "description": "Convert a MOV file to MP4 with Vidshift. Free for one file, with H.264 video and AAC audio. Your source file stays on your device.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Convert",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "84025d054997beffbf33760070420d27fb8cdb197797c7adb3ace96dfb541b55",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:9cb26b981e5e9a7ccd39108504186af533c41013015d7b344d68d06e89b1c724",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-01"
-    },
-    {
-      "path": "/convert-video-to-mp4/",
-      "contentKey": "convert-video-to-mp4",
-      "title": "Convert Video to MP4: MOV, MP4, M4V and WebM",
-      "description": "See which source formats Vidshift can turn into an H.264 and AAC MP4, and convert an accepted file on your device. MOV, MP4, M4V and WebM are accepted. AVI, MKV and other containers are not.",
-      "index": true,
-      "canonical": "/convert-video-to-mp4/",
-      "navLabel": "Video to MP4",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/convert-video-to-mp4/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Vidshift Pricing: Free, Regular and Studio Plans",
-      "description": "Vidshift pricing: Free is $0. Regular is $1 for the first month, then $9 a month, or $90 a year. Studio is $19 a month or $190 a year.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "02f9e73829dc71979a30bdad3ad5803fe966d3308e44beda912e270f0a68c11b",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:5187e7ad9ad81e2c41f6f745424d26ee3ef1cf377306b9b56f764150488011d2",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-01"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Vidshift Privacy Policy: Your Files Stay on Your Device",
-      "description": "Vidshift privacy policy: files are converted in your browser and never uploaded. What the site collects, how long it is kept, and how to ask for deletion.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:d5ad9ad57eebb00b7116c71eb8f07bc3af4d4cb41c0f1022b1f38e535601a6cc",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-01"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Vidshift Terms of Use: Plans, Billing and Acceptable Use",
-      "description": "Vidshift terms of use: the browser converter service, acceptable use, plan renewal, cancellation and refunds, and the limits of what the site promises.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:9b3e50d3f7a7f478fb6da807f5af8888f17a6768560be6171bc307eee64636d1",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-01"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Vidshift: Questions, Billing and Bug Reports",
-      "description": "Contact Vidshift through the message form on this page: wrong conversion results, missing features, plan and billing questions, privacy or deletion requests.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "65df30d314ea1b53820379c47312595d71cee26a902a5c0552258f63f51d6f99",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:2f5397a9fe2e749837d691a49e6d436f56f99e6af6a02e2b4bf0dd2b77f2e8a3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "title": "About Vidshift: Who Runs It and How It Works",
-      "description": "About Vidshift: an independent site run by its owner, converting MOV, MP4, M4V and WebM to MP4 in your browser, with no upload and no account for the free tool.",
-      "index": false,
-      "canonical": "/about/",
-      "navLabel": "About",
-      "role": "about",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/about/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "31e04ea26dbc1da1d8014eb33888a861c21b08928c98238038a838acf8ad4f87",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:6778153513ebbce9c39544b0ef13b07061da1cc503ce1470205dfcab4fa2db2a",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-01"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vidshift – Free Online Video Converter",
+    "description": "Convert a MOV file to MP4 free in your browser. Vidshift writes H.264 video and AAC audio MP4s, extracts MP3 audio, uploads nothing, and needs no sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "ffa130d348ce3ebc38df9e65c029adae5c08c6d5f51d2130f9f03db1eb10fa55",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:b5e4215ad330d5b8d1f1f569648ce68246ada63ec26192707ab59a929c9b1ac2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/convert-video-to-mp4/",
+    "contentKey": "tool-video-to-mp4",
+    "title": "Convert Video to MP4 Online Free – Vidshift",
+    "description": "Convert video to MP4 free in your browser. Vidshift turns MOV, M4V and WebM files into H.264 MP4 output with AAC audio — no upload, no sign-up.",
+    "index": true,
+    "canonical": "/convert-video-to-mp4/",
+    "navLabel": "Video to MP4",
+    "role": "tool",
+    "routeArchetype": "tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/convert-video-to-mp4/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "7c1bd54fedae427387bda7d8031f0763dbd06deb367c8afcc34e1402e9d942b6",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "retry",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "convert",
+      "verify_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:8d14a07a90b7e092ca0f537d1119112c7e1f752b92015eb50eb6532bd8d6131a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Vidshift",
+    "description": "Vidshift pricing: a free browser converter, then Regular and Studio plans for batches and big files. Monthly or yearly, first month for $1 on Regular.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "afe982726d0795d679c87823dcb3a4398f4bebb81a0d1e8da5370081ba81922b",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:554e9749583f4d85beafd1d887b31edf64bacae87d5070ca1f32d8e09f840220",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Vidshift",
+    "description": "Vidshift is an independent video converter that runs in your browser: your files stay on your device. Who runs it, how it works, and how to reach us.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "138ee66bb7df96aa8cbb257f55e012ddf5c04fee878ddecda88457ccceb280a5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c7c150c684a5e0209f1e5714ebda959a49f70084b90c0f16f9b9b607f2e1f841",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Vidshift",
+    "description": "Vidshift privacy: your video files never leave your device — conversion runs in your browser. What we collect, what we never see, and your choices.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8fe610f079e948a0fe9127e5f5cb4c80a36c75ad2aa1f4afe24e2610addb379e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2970352af6979ad253827a7ee8297ead19d71d6cb12437634434327e8dcfc90f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Vidshift",
+    "description": "Terms of use for Vidshift: use the converter only with files you have the right to convert; the service is provided as is; no affiliation with other brands.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "419a3919812286bc4b72e36c1ce12dd398f27ff200a380b9924c22887387c7bc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bd644100c9b588a1ca4b3161f5bef952fc1d6e4bfd61f394eef8e3d5692db86d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Vidshift",
+    "description": "Contact Vidshift through the message form: report a wrong conversion result, ask about a paid plan or billing, or request deletion of your data.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a37fc22aa0be7e41832ea00059673663a61fad9c13c0376151bde464d06dea26",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5cbcd50013730db9026526aa7ebf1b7f70f6a3a79ac089a2bd8ae2cf6f67e77d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  }
+],
   "nav": [
-    {
-      "label": "Convert",
-      "href": "/"
-    },
-    {
-      "label": "Video to MP4",
-      "href": "/convert-video-to-mp4/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Video to MP4",
+    "href": "/convert-video-to-mp4/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
+  "background": "#0c3d2e",
+  "surface": "#12523c",
+  "text": "#f3f7f2",
+  "accent": "#e6c229",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A tool-stage layout: one container, the converter as the wid",
+  "navigationModel": "Header with the brand and wordmark left, three grouped links",
+  "heroComposition": "Narrow left column with the h1 and one short sentence; the f",
+  "radiusFamily": "8px on controls, 14px on the tool frame and cards; nested co",
+  "buttonGeometry": "Flat filled rectangles, 48px tall, 8px corners; one ticket-y",
+  "surfaceTreatment": "Surfaces are fills one tone step above the ground, no shadow",
+  "backgroundTexture": "None — the ground stays a flat committed field; the sprocket",
+  "dataDisplay": "Tables with a surface-toned header row and left-aligned cell",
+  "iconLanguage": "Almost none: an upload mark inside the drop zone and play/pa",
+  "sectionSequence": [
+    "tool-stage",
+    "what-it-reads-and-writes",
+    "verify-playback",
+    "worked-example-and-honest-limits",
+    "closing-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The progress fill eases wider and the finished step chips ti",
+    "A result stub settles into the frame with a short fade-and-r",
+    "Press feedback: the primary deepens on press, drop zone bord"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1160,
+  "colors": {
     "background": "#0c3d2e",
-    "surface": "#14543f",
+    "surface": "#12523c",
     "text": "#f3f7f2",
     "accent": "#e6c229",
-    "font": "system-ui, sans-serif"
+    "secondary": "#bcd8c6",
+    "gradient": {
+      "angle": 165,
+      "from": "#264d2d",
+      "to": "#4d652d"
+    },
+    "font": "'Public Sans', system-ui, sans-serif",
+    "headingFont": "'Zilla Slab', Georgia, serif"
   },
-  "visual": {
-    "layoutArchetype": "Green field, tool card first, reading sections centred in a",
-    "navigationModel": "Short header: logo left, Convert and Pricing grouped",
-    "heroComposition": "One headline and one sentence above the ticket card; the car",
-    "radiusFamily": "12px on the ticket card and buttons",
-    "buttonGeometry": "48px tall flat rectangles, 12px corners, one filled accent p",
-    "surfaceTreatment": "Surface is one step lighter than the green field; no shadow",
-    "backgroundTexture": "none",
-    "dataDisplay": "Plan comparison as a real table; on a phone, labelled row ca",
-    "iconLanguage": "No icon tiles; a simple upload mark only inside the drop zon",
-    "sectionSequence": [
-      "converter",
-      "supported-inputs",
-      "verify-playback",
-      "example-and-limits",
-      "faq",
-      "back-to-converter"
-    ],
-    "density": "compact",
-    "motion": "subtle",
-    "motionMotifs": [
-      "ticket stub fills left to right as the stage completes",
-      "result block fades in where the button was"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 500,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#0c3d2e",
-      "surface": "#14543f",
-      "text": "#f3f7f2",
-      "accent": "#e6c229",
-      "secondary": "#f3f7f2",
-      "gradient": {
-        "angle": 165,
-        "from": "#264d2d",
-        "to": "#4d652d"
-      },
-      "font": "'Source Sans 3', system-ui, sans-serif",
-      "headingFont": "'Instrument Serif', Georgia, serif"
-    },
-    "variantDefaults": {
-      "tool": "one ticket card",
-      "hero": "headline and one sentence only"
-    },
-    "aestheticDirection": "signal-green handoff ticket",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "displayFloorBoost": 1.15,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.6,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.2, 0.7, 0.2, 1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The other device still has to play it.",
-      "lede": "Vidshift converts one video for free without an account or an upload."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "One h1 and one sentence in a narrow column, never competing",
+    "tool": "One bounded film-frame card carrying the whole loop: drop zo",
+    "table": "Surface-toned header row, left-aligned cells, no vertical ru"
   },
+  "aestheticDirection": "sprocket & stub",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The file that won't open, fixed.",
+    "lede": "Convert video to MP4 or extract MP3 audio free in your browser — no upload, no sign-up."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one h1 and one sentence; the generated handoff photo sits sm",
+                "source": "converter",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "film-frame card: sprocket-notch edges top and bottom, drop z",
+                "source": "converter",
+                "capability": "mp4-converter"
+              },
+              {
+                "type": "tool",
+                "variant": "the same frame switched by the output select: while MP4 is c",
+                "source": "converter",
+                "capability": "mp3-extractor"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "two IO-pair cards, reads left / writes right, table-like ali",
+                "source": "supported-inputs",
+                "collapse": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "verify-playback",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "variant": "one section photograph with a one-line caption, framed like",
+            "source": "verify-playback",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "example-and-limits",
+            "span": 6
+          },
+          {
+            "type": "media",
+            "variant": "the phone-refuses photo beside the worked example",
+            "source": "example-and-limits",
+            "span": 6
+          },
+          {
+            "type": "table",
+            "variant": "the IO table, two columns, header row in surface tone",
+            "source": "supported-inputs",
+            "span": 12,
+            "mobilePresentation": "cards"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "actions",
+            "variant": "one closing band whose single action says the tool's own ver",
+            "source": "closing",
+            "span": 12
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/convert-video-to-mp4/": {
     "root": {
       "type": "shell",
       "children": [
@@ -324,42 +444,103 @@
           "type": "nav"
         },
         {
-          "type": "stack",
+          "type": "row",
           "children": [
             {
-              "type": "hero",
-              "variant": "one line and one sentence on the green field",
-              "source": "converter",
-              "emphasis": "lead"
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "h1 and one short sentence; the MP4 preset named as already s",
+                  "source": "what-this-preset-does",
+                  "emphasis": "lead"
+                }
+              ]
             },
             {
-              "type": "tool",
-              "variant": "one bounded ticket card",
-              "source": "converter",
-              "emphasis": "lead",
-              "capability": "local-mp4-handoff"
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the same film-frame card as home, preset to MP4: the output",
+                  "source": "what-this-preset-does",
+                  "capability": "mp4-converter"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "four numbered steps in the order a visitor acts, plain numer",
+              "source": "how-to-convert",
+              "span": 7
+            },
+            {
+              "type": "table",
+              "variant": "the input/output spec table",
+              "source": "output-specs",
+              "span": 5,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "batch-and-limits",
+              "span": 6
             },
             {
               "type": "cards",
-              "variant": "two notes under a heading",
-              "source": "supported-inputs"
-            },
-            {
-              "type": "steps",
-              "source": "verify-playback"
-            },
+              "variant": "the two limit notes as quiet cards",
+              "source": "batch-and-limits",
+              "span": 6,
+              "collapse": "stack"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
             {
               "type": "prose",
-              "source": "example-and-limits"
+              "source": "playback-test",
+              "span": 7
             },
             {
-              "type": "faq",
-              "source": "converter"
-            },
+              "type": "media",
+              "variant": "the scrubbing-on-laptop photo with a one-line caption",
+              "source": "playback-test",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "mp4-or-mp3",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
             {
               "type": "actions",
-              "variant": "one text link using the tool verb",
-              "source": "back-to-converter"
+              "variant": "one action saying the tool's own verb, scrolling to the tool",
+              "source": "closing",
+              "span": 12
             }
           ]
         },
@@ -369,455 +550,909 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "three plan cards side by side with a monthly yearly toggle",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/about/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "how-a-result-is-made"
-          },
-          {
-            "type": "steps",
-            "source": "how-a-result-is-made"
-          },
-          {
-            "type": "cards",
-            "source": "limits"
-          },
-          {
-            "type": "cards",
-            "source": "what-it-leaves-out"
-          },
-          {
-            "type": "prose",
-            "source": "who-runs-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-to-write"
-          },
-          {
-            "type": "form",
-            "source": "what-to-write",
-            "capability": "contact-message",
-            "children": [
-              {
-                "type": "input",
-                "label": "Name",
-                "name": "name",
-                "required": true
-              },
-              {
-                "type": "input",
-                "label": "Email",
-                "name": "email",
-                "required": true,
-                "inputType": "email"
-              },
-              {
-                "type": "textarea",
-                "label": "Message",
-                "name": "message",
-                "required": true
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "source": "what-we-cannot-help-with"
-          },
-          {
-            "type": "prose",
-            "source": "when-to-expect-an-answer"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "one line and one sentence on the green field",
-                "source": "converter",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "one bounded ticket card",
-                "source": "converter",
-                "emphasis": "lead",
-                "capability": "local-mp4-handoff"
-              },
-              {
-                "type": "cards",
-                "variant": "two notes under a heading",
-                "source": "supported-inputs"
-              },
-              {
-                "type": "steps",
-                "source": "verify-playback"
-              },
-              {
-                "type": "prose",
-                "source": "example-and-limits"
-              },
-              {
-                "type": "faq",
-                "source": "converter"
-              },
-              {
-                "type": "actions",
-                "variant": "one text link using the tool verb",
-                "source": "back-to-converter"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one short heading above the plan cards, prices visible on th",
+          "source": "plans"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "three plan cards side by side — Free, Regular (recommended),",
+              "source": "plans",
+              "span": 12,
+              "collapse": "stack"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "table",
+              "variant": "one comparison table under the cards",
+              "source": "comparison",
+              "span": 12,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "trust",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "billing questions, accordion-style",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/sign-in/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "h1, one sentence, and the Sign in with Google action as the",
+                  "source": "why-sign-in",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "the free-use reminder as one quiet card pointing back to the",
+                  "source": "free-use"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "h1 and the one-line what-it-is",
+          "source": "what-it-is"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "how-it-works",
+              "span": 7
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "who-runs-it",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "h1 and the short-version lede",
+          "source": "files"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "h1 and the one-line agreement lede",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "h1, the reply-time sentence, and what to include",
+                  "source": "what-to-write",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help"
+                },
+                {
+                  "type": "prose",
+                  "source": "form-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one h1 and one sentence; the generated handoff photo sits sm",
+                  "source": "converter",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "film-frame card: sprocket-notch edges top and bottom, drop z",
+                  "source": "converter",
+                  "capability": "mp4-converter"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the same frame switched by the output select: while MP4 is c",
+                  "source": "converter",
+                  "capability": "mp3-extractor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "two IO-pair cards, reads left / writes right, table-like ali",
+                  "source": "supported-inputs",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "verify-playback",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "one section photograph with a one-line caption, framed like",
+              "source": "verify-playback",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "example-and-limits",
+              "span": 6
+            },
+            {
+              "type": "media",
+              "variant": "the phone-refuses photo beside the worked example",
+              "source": "example-and-limits",
+              "span": 6
+            },
+            {
+              "type": "table",
+              "variant": "the IO table, two columns, header row in surface tone",
+              "source": "supported-inputs",
+              "span": 12,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "actions",
+              "variant": "one closing band whose single action says the tool's own ver",
+              "source": "closing",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Contact message",
-      "summary": "Sends the visitor's message through the site contact form.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
+  {
+    "id": "contact-message",
+    "title": "Send a message to Vidshift",
+    "summary": "Composes and hands off the visitor's message to the site owner through the contact form.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message goes to the site's owner only to be answered; it is not added to any mailing list.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
       },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message is sent to the site owner. Video files are never attached.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Status"
-        }
-      ],
-      "states": {
-        "idle": "Form ready",
-        "working": "Sending",
-        "success": "Message sent",
-        "error": "Could not send",
-        "empty": "Write a message"
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
       },
-      "validation": [
-        {
-          "id": "need-message",
-          "rule": "message non-empty",
-          "message": "Write what you tried and what you expected."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 8000,
-        "notes": "Contact text only."
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
-  "toolSpecs": [
-    {
-      "id": "local-mp4-handoff",
-      "title": "Convert to MP4",
-      "jtbd": "Reads one local MOV, MP4, M4V, or WebM file, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes an H.264 and AAC MP4 for each in the browser without uploading the source.",
-      "inputs": [
-        {
-          "id": "source",
-          "kind": "file",
-          "label": "Choose a video",
-          "required": true,
-          "multiple": true,
-          "typical": {
-            "kind": "video",
-            "profile": "a phone clip in MOV, MP4, M4V or WebM, under 200 MB on the free plan, picture and sound both present"
-          }
-        }
-      ],
-      "output": {
-        "label": "MP4 download",
-        "description": "A named MP4 with H.264 video and AAC audio, a playable preview when the browser can decode it, measured size change, and a line to check picture, sound and sync on the target device. Free plan writes"
-      },
-      "acceptance": [
-        {
-          "id": "one-clip",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "MP4"
-            },
-            {
-              "kind": "contains",
-              "value": "H.264"
-            },
-            {
-              "kind": "contains",
-              "value": "AAC"
-            }
-          ],
-          "files": {
-            "source": {
-              "name": "shipsite-test-video.mp4",
-              "mimeType": "video/mp4",
-              "base64": "AAAAGGZ0eXBpc29t"
-            }
-          }
-        },
-        {
-          "id": "unsupported",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "MOV, MP4, M4V or WebM"
-            }
-          ],
-          "files": {
-            "source": {
-              "name": "notes.txt",
-              "mimeType": "text/plain",
-              "base64": "aGVsbG8="
-            }
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The file is read and re-encoded in the visitor's browser with a worker. It is not uploaded."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Reads one local MOV, MP4, M4V, or WebM file, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes an H.264 and AAC MP4 for each in the browser without uploading the source."
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "What you are writing about",
+        "required": true,
+        "multiline": true
+      }
     ],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "4efc2e0ae0e7f9248fa6e67856b1945b090b642837805259ab3e7405f8cdad21",
-  "assetPlan": [
-    {
-      "path": "/images/entities/batch-queue-size.svg",
-      "subject": "Files in one batch queue",
-      "purpose": "",
-      "alt": "Files in one batch queue",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "batch-queue-size",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/max-file-size.svg",
-      "subject": "Largest single file",
-      "purpose": "",
-      "alt": "Largest single file",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "max-file-size",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/sessions-per-month.svg",
-      "subject": "Sessions per month",
-      "purpose": "",
-      "alt": "Sessions per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "sessions-per-month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#0c3d2e;--surface:#14543f;--text:#f3f7f2;--accent:#e6c229;--secondary:#f3f7f2;--ink:#1a1208;--heading-font:'Instrument Serif',Georgia,serif;--font:'Source Sans 3',system-ui,sans-serif}html,body{background:var(--background);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.55}h1,h2,h3{font-family:var(--heading-font);font-weight:500;text-wrap:balance}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "local-mp4-handoff"
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Sent confirmation"
+      }
     ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
-  ],
-  "ogImage": null,
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Convert",
-          "href": "/"
-        },
-        {
-          "label": "Video to MP4",
-          "href": "/convert-video-to-mp4/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
+    "states": {
+      "idle": "The form waits with empty fields and a quiet Send button.",
+      "working": "The Send button shows the send is in progress.",
+      "success": "A status line confirms the message was sent.",
+      "error": "A status line names what is missing or what failed.",
+      "empty": "The empty form with field labels visible."
     },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "About",
-          "href": "/about/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd. A download is not proof the other device can play the file.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Add an email address so we can reply."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "Plain text messages only; no attachments in this version."
+    },
+    "telemetry": [
+      "contact-submit"
     ]
   }
+],
+  "toolSpecs": [
+  {
+    "id": "mp4-converter",
+    "title": "Convert video to MP4",
+    "jtbd": "Reads one local MOV, MP4, M4V, or WebM file, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes an H.264 and AAC MP4 for each in the browser without uploading the source.",
+    "inputs": [
+      {
+        "id": "files",
+        "kind": "file",
+        "label": "Choose video file(s) — MOV, MP4, M4V, WebM",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "video",
+          "profile": "an iPhone-recorded MOV or a WebM, 20–200 MB, 30 seconds to a few minutes"
+        }
+      }
+    ],
+    "output": {
+      "label": "Finished MP4 files",
+      "description": "One ticket-stub result card per finished file inside the tool frame: the output file name, an H.264 video + AAC audio line, the measured input and output sizes, a playable preview, and one Download MP"
+    },
+    "acceptance": [
+      {
+        "id": "single-mp4",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Download"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 4000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "H.264"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "AAC"
+          }
+        ],
+        "files": {
+          "files": {
+            "name": "clip.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      },
+      {
+        "id": "reject-non-video",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not a video file"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "not a video file"
+          }
+        ],
+        "files": {
+          "files": {
+            "name": "notes.csv",
+            "mimeType": "text/csv",
+            "base64": "YSxiCjEsMgo="
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Conversion runs on the visitor's device via ffmpeg.wasm loaded from the site's own files; the source file is never uploaded anywhere."
+  },
+  {
+    "id": "mp3-extractor",
+    "title": "Extract MP3 audio",
+    "jtbd": "Reads one local video file with an audio track, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes a 128 kbps MP3 of its audio track in the browser without uploading the source.",
+    "inputs": [
+      {
+        "id": "files",
+        "kind": "file",
+        "label": "Choose video file(s) with sound — MOV, MP4, M4V, WebM",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "video",
+          "profile": "a phone video with an AAC audio track, 20–200 MB, whose sound the visitor wants alone"
+        }
+      }
+    ],
+    "output": {
+      "label": "Finished MP3 files",
+      "description": "One ticket-stub result card per finished file inside the tool frame: the output .mp3 name, a 128 kbps MP3 line with the preserved sample rate, the measured size, an audio preview, and one Download MP3"
+    },
+    "acceptance": [
+      {
+        "id": "extract-mp3",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "MP3"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 4000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "128 kbps"
+          },
+          {
+            "do": "download",
+            "target": "Download MP3",
+            "minBytes": 1000,
+            "type": "mp3"
+          }
+        ],
+        "files": {
+          "files": {
+            "name": "clip.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      },
+      {
+        "id": "reject-non-video",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not a video file"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "not a video file"
+          }
+        ],
+        "files": {
+          "files": {
+            "name": "notes.csv",
+            "mimeType": "text/csv",
+            "base64": "YSxiCjEsMgo="
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Audio extraction runs on the visitor's device via ffmpeg.wasm loaded from the site's own files; the source file is never uploaded anywhere."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Reads one local MOV, MP4, M4V, or WebM file, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes an H.264 and AAC MP4 for each in the browser without uploading the source.","Reads one local video file with an audio track, or up to ten on Regular and up to thirty on Studio after that plan is confirmed, and writes a 128 kbps MP3 of its audio track in the browser without uploading the source."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "4efc2e0ae0e7f9248fa6e67856b1945b090b642837805259ab3e7405f8cdad21",
+  "assetPlan": [
+  {
+    "path": "/images/playback-check.png",
+    "subject": "A family on a sofa watching a video play on a living-room TV, remote in hand, evening lamp light",
+    "purpose": "",
+    "alt": "A family watching a video play on their living-room television in the evening",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "verify-playback",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the verify-playback prose as a developed-frame figure with a one-line caption about testing on the real device",
+    "shape": "a wide horizontal frame, corners matching the card radius"
+  },
+  {
+    "path": "/images/phone-wont-open.png",
+    "subject": "A hand holding a phone, the person puzzled mid-tap, a video app moment on a commuter train",
+    "purpose": "",
+    "alt": "A person holding a phone and looking puzzled at it on a train",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "example-and-limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the worked example as a smaller figure; the caption describes the moment, not the tool",
+    "shape": "a vertical-leaning frame cropped tight on hands and phone"
+  },
+  {
+    "path": "/images/mp4-scrub.png",
+    "subject": "Two hands on a laptop trackpad scrubbing through a bright video frame, desk in daylight",
+    "purpose": "",
+    "alt": "Hands scrubbing through a video on a laptop trackpad",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/convert-video-to-mp4/",
+    "sectionId": "playback-test",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the playback-test prose as a developed-frame figure with a one-line caption about scrubbing to the middle and the end",
+    "shape": "a horizontal frame cropped on hands and keyboard"
+  },
+  {
+    "path": "/images/entities/home-io-video.svg",
+    "subject": "A MOV, MP4, M4V, or WebM file with an audio track",
+    "purpose": "",
+    "alt": "A MOV, MP4, M4V, or WebM file with an audio track",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-io-video",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-io-audio.svg",
+    "subject": "A video whose sound you want on its own",
+    "purpose": "",
+    "alt": "A video whose sound you want on its own",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-io-audio",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spec-mov.svg",
+    "subject": "MOV",
+    "purpose": "",
+    "alt": "MOV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spec-mov",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spec-mp4.svg",
+    "subject": "MP4 (incompatible)",
+    "purpose": "",
+    "alt": "MP4 (incompatible)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spec-mp4",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spec-m4v.svg",
+    "subject": "M4V",
+    "purpose": "",
+    "alt": "M4V",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spec-m4v",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spec-webm.svg",
+    "subject": "WebM",
+    "purpose": "",
+    "alt": "WebM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spec-webm",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-files.svg",
+    "subject": "Files per session",
+    "purpose": "",
+    "alt": "Files per session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-files",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-size.svg",
+    "subject": "Max file size",
+    "purpose": "",
+    "alt": "Max file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-sessions.svg",
+    "subject": "Sessions per month",
+    "purpose": "",
+    "alt": "Sessions per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-sessions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-batch.svg",
+    "subject": "Batch queue",
+    "purpose": "",
+    "alt": "Batch queue",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0c3d2e;--surface:#12523c;--surface-raised:#175f47;--text:#f3f7f2;--text-dim:#bcd8c6;--accent:#e6c229;--accent-hover:#f0d04a;--accent-pressed:#c9a716;--ink:#1a1208;--focus:#e6c229;--radius-control:8px;--radius-card:14px;--container:1160px;--measure:78ch}\nhtml{background:var(--background)}\nbody{color:var(--text);font:400 18px/1.6 'Public Sans',system-ui,sans-serif}\nh1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance}\np,li,figcaption{text-wrap:pretty}\na:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}\n.btn-primary{min-height:48px;padding:0 24px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--ink);font:600 17px/1 'Public Sans',sans-serif;cursor:pointer}\n.btn-primary:hover{background:var(--accent-hover)}\n.btn-primary:active{background:var(--accent-pressed)}\n.btn-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed;background:var(--accent)}\n.btn-quiet,.choose{min-height:48px;padding:0 16px;background:transparent;color:var(--text);border:2px solid var(--text);border-radius:var(--radius-control);cursor:pointer;font:600 16px/1 'Public Sans',sans-serif}\n.btn-quiet:hover,.choose:hover{border-color:var(--accent);color:var(--accent)}\n.btn-quiet:active,.choose:active{background:var(--surface-raised);border-color:var(--accent-hover);transform:translateY(2px)}\n.tool-frame{position:relative;background:var(--surface);border-radius:var(--radius-card);padding:28px}\n.tool-frame::before,.tool-frame::after{content:'';position:absolute;left:24px;right:24px;height:10px;background-image:repeating-linear-gradient(90deg,var(--background) 0 10px,transparent 10px 24px);background-size:auto 10px;opacity:.9}\n.tool-frame::before{top:9px}.tool-frame::after{bottom:9px}\n.drop-zone{border:2px dashed var(--text-dim);border-radius:var(--radius-control);padding:20px;min-height:96px}\n.drop-zone:hover,.drop-zone.is-over{border-color:var(--accent);background:var(--surface-raised)}\nselect,input[type='text'],input[type='email'],textarea{appearance:none;background:var(--surface-raised);color:var(--text);border:1px solid var(--text-dim);border-radius:var(--radius-control);min-height:48px;padding:12px 40px 12px 14px;font:inherit}\nselect:hover,input:hover,textarea:hover{border-color:var(--accent)}\nselect:disabled,input:disabled{opacity:.5;cursor:not-allowed}\n.progress-track{height:10px;background:var(--background);border-radius:8px;overflow:hidden}\n.progress-fill{height:100%;background:var(--accent);transition:width .4s cubic-bezier(.3,0,.2,1)}\n.stub-card{background:var(--surface-raised);border-radius:var(--radius-control);padding:16px;position:relative}\n.stub-card::after{content:'';position:absolute;right:0;top:0;bottom:0;width:12px;background-image:repeating-radial-gradient(circle at 6px 12px,var(--surface) 0 5px,transparent 5px 18px)}\n@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}\n@media (max-width:900px){.tool-frame::before,.tool-frame::after{left:14px;right:14px}.hero-photo{display:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "mp4-converter",
+    "mp3-extractor"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"],
+  "ogImage": "/images/phone-wont-open.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Convert video to MP4",
+        "href": "/convert-video-to-mp4/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of use",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Vidshift is an independent site run by its owner and is not affiliated with vidshift.io, any video platform, codec owner or other converter brand. Conversions run in your browser; your files never leave your device."
 }

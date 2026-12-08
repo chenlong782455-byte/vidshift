@@ -1,0 +1,206 @@
+{
+  "title": "Convert Video to MP4 Online Free – Vidshift",
+  "description": "Convert video to MP4 free in your browser. Vidshift turns MOV, M4V and WebM files into H.264 MP4 output with AAC audio — no upload, no sign-up.",
+  "h1": "Convert video to MP4 free in your browser",
+  "heroText": "Vidshift converts MOV, MP4, M4V and WebM files into clean MP4 output that plays everywhere: H.264 video and AAC audio, the pair every phone, laptop and TV understands. The file never leaves your device — the conversion runs in your browser — so nothing is uploaded and there is no sign-up. Drop in a file and download MP4 when it is done.",
+  "ctas": [
+    {
+      "label": "Convert my video now",
+      "href": "/convert-video-to-mp4/",
+      "primary": true
+    },
+    {
+      "label": "See plan limits",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-preset-does",
+      "title": "What this preset does",
+      "body": "This page runs the converter with the MP4 preset already set: you pick a file, and the result is a standard MP4 output, not a choice to make. If your source is already MP4 but will not play on your device, converting it again through this preset rewrites the H.264 video and AAC audio into a compatible file.",
+      "items": [
+        {
+          "title": "Standard output",
+          "body": "H.264 video with AAC audio in an MP4 container — the format every major browser, phone and TV plays without extra apps."
+        },
+        {
+          "title": "Keeps the audio track",
+          "body": "Your video's audio track is carried over as AAC, so speech and music stay in sync with the picture."
+        },
+        {
+          "title": "Local by design",
+          "body": "The conversion runs on your device. Large files work without an upload bar, because there is no upload."
+        }
+      ]
+    },
+    {
+      "id": "how-to-convert",
+      "title": "How to convert your video",
+      "body": "Four steps, no account:",
+      "steps": [
+        {
+          "title": "Pick your file",
+          "body": "Choose one MOV, MP4, M4V or WebM file from your device. It stays on your device the whole time."
+        },
+        {
+          "title": "Wait for the conversion",
+          "body": "The tool rewrites the video to H.264 and the audio track to AAC. A progress line shows where it is; you can keep the tab in the background."
+        },
+        {
+          "title": "Download MP4",
+          "body": "When conversion finishes, save the finished MP4 output to your device in one click."
+        },
+        {
+          "title": "Check it plays",
+          "body": "Open the file in your usual player. It should start fast and play sound and picture together."
+        }
+      ]
+    },
+    {
+      "id": "output-specs",
+      "title": "Output specs",
+      "body": "The preset produces the same result for every input, so you always know what a converted file will be:",
+      "table": {
+        "caption": "What goes in and what comes out",
+        "columns": [
+          "Input",
+          "Output video",
+          "Output audio",
+          "Container"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MOV",
+              "H.264",
+              "AAC audio",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "spec-mov",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "MP4 (incompatible)",
+              "H.264",
+              "AAC audio",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "spec-mp4",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "M4V",
+              "H.264",
+              "AAC audio",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "spec-m4v",
+            "observedAt": "2026-12-01"
+          },
+          {
+            "cells": [
+              "WebM",
+              "H.264",
+              "AAC audio",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "spec-webm",
+            "observedAt": "2026-12-01"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "batch-and-limits",
+      "title": "Converting several files",
+      "body": "The free tool converts one file per session, with no sign-up. Regular converts up to 10 files per session and Studio up to 30, queued in a batch queue that works through them one after another while you leave the tab open. Session and file-size limits for each plan live on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "One at a time, free",
+          "body": "Free covers a single file per session — enough for the odd clip you need on another device."
+        },
+        {
+          "title": "Batch queue on paid plans",
+          "body": "Paid plans line up a whole folder: the batch queue converts each file in turn and you collect the finished MP4 output at the end."
+        }
+      ]
+    },
+    {
+      "id": "playback-test",
+      "title": "Check the result before you rely on it",
+      "body": "A quick playback test takes a minute and prevents surprises: open the converted file, scrub to the middle and to near the end, and confirm the audio track and picture stay in sync. If a source file was damaged, the copy will be too — a converter cannot repair what the original lost, so run the playback test on your source first if it ever misbehaved."
+    },
+    {
+      "id": "mp4-or-mp3",
+      "title": "MP4 or MP3?",
+      "body": "MP4 output keeps picture and sound together — that is what this page makes. If you only want the sound from a video, the tool can also extract its audio track as a 128 kbps MP3; that preset sits on the [Vidshift home page](/). Choose by what the file is for: playback on a device takes MP4, a podcast or a voice memo takes MP3."
+    },
+    {
+      "id": "closing",
+      "title": "Convert your video now",
+      "body": "The tool is on this page and free: pick a file, download MP4 when it is done."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the converted MP4 really free?",
+      "answer": "Yes. The free tool converts one file per session with no sign-up, and the file never leaves your device. Paid plans add larger batches and bigger files; their limits are on the [pricing page](/pricing/), not hidden in the tool."
+    },
+    {
+      "question": "Which formats can I convert from?",
+      "answer": "MOV, MP4, M4V and WebM. The result is always an MP4 with H.264 video and AAC audio, so it plays on phones, laptops, TVs and in every major browser."
+    },
+    {
+      "question": "Does converting reduce quality?",
+      "answer": "The preset targets compatibility first: H.264 and AAC are chosen because almost every device plays them. Very large or high-bitrate sources are recompressed to a practical size, so expect the file to shrink; on normal footage the difference is hard to see. Run the playback test above to judge it on your own clip."
+    },
+    {
+      "question": "Is my video uploaded to a server?",
+      "answer": "No. The conversion runs in your browser on your device, so there is no upload, no waiting in a server queue and nothing stored on our side."
+    },
+    {
+      "question": "Can I convert a video that is larger than my plan's size limit?",
+      "answer": "Not in one pass. Each plan states its maximum file size on the [pricing page](/pricing/). Trim the clip first, or pick the plan whose limit covers your file."
+    },
+    {
+      "question": "Why does my MP4 still not play after converting?",
+      "answer": "Rare, but check two things. First, run the playback test on the converted file in a different player — some players miss codecs the file actually has. Second, confirm the source played before converting: a converter cannot fix a damaged source. If it still fails, send us the details through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Convert Video to MP4 Online Free – Vidshift",
+        "url": "https://cliptomp4.app/convert-video-to-mp4/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vidshift",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Convert video to MP4",
+            "item": "https://cliptomp4.app/convert-video-to-mp4/"
+          }
+        ]
+      }
+    ]
+  }
+}

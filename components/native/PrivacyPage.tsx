@@ -1,8 +1,0 @@
-import type { SiteConfig } from "../../lib/site-config";
-import type { PageContent } from "../../lib/content";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../../lib/render-copy";
-
-export function PrivacyPage({ config, content }: { config: SiteConfig; content: PageContent }) {
-  return <><SiteHeader config={config} /><main className="legal-main privacy-main"><div className="wrap legal-layout"><header className="legal-heading"><h1>{renderCopy(content.h1, "privacy-h1")}</h1><p className="lede">{renderCopy(content.heroText || "", "privacy-hero")}</p><a className="text-link" href="/#converter">Use the private, on-device converter</a></header><aside className="legal-summary" aria-labelledby="privacy-glance"><h2 id="privacy-glance">Your video stays here</h2><p className="aside-lead">Vidshift converts on this device. The file is never uploaded.</p><p>Vidshift’s converter reads and rewrites the file in your browser. It has no server upload route.</p></aside><div className="legal-copy">{content.sections.map((section) => <section id={section.id} key={section.id}><h2>{section.title}</h2>{section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}{section.items ? <div className="legal-points">{section.items.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body, item.title)}</p></article>)}</div> : null}{section.steps ? <ol className="step-list">{section.steps.map((step) => <li key={step.title}><strong>{step.title}</strong><p>{renderCopy(step.body, step.title)}</p></li>)}</ol> : null}</section>)}</div></div></main><SiteFooter config={config} /></>;
-}

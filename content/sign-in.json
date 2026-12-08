@@ -1,46 +1,48 @@
 {
-  "title": "Vidshift: convert a file without an account",
-  "description": "Free conversion of one file does not need an account. Convert a video on this device.",
-  "h1": "Convert a file, no account",
-  "heroText": "One file converts on this device with no account. Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd.",
+  "title": "Sign in – Vidshift",
+  "description": "Sign in to Vidshift to manage a paid batch plan. The free single-file converter needs no account.",
+  "h1": "Sign in to Vidshift",
+  "heroText": "Signing in is only for managing a paid batch plan. The free converter on the home page runs without an account: pick a file, convert it, download the result.",
   "ctas": [
     {
-      "label": "Convert a file",
-      "href": "/",
+      "label": "Sign in with Google",
+      "href": "/sign-in/",
       "primary": true,
-      "action": "link"
+      "action": "google_login"
+    },
+    {
+      "label": "Use the free converter",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-one-file-covers",
-      "title": "No account for one file",
-      "body": "If you only need to [convert one file for free](/), start on the converter. If you want to see what a batch plan will include later, [compare plans](/pricing/)."
+      "id": "why-sign-in",
+      "title": "What an account is for",
+      "body": "An account exists so a purchased plan — more files per session, larger files — follows you between visits. It stores your email and your subscription status and nothing about your media: conversions still run on your own device either way. Plans and prices live on the pricing page."
     },
     {
-      "id": "if-something-is-missing",
-      "title": "If something is missing",
-      "body": "Questions go through the [contact form](/contact/). Do not include a password or card details."
+      "id": "free-use",
+      "title": "No account? No problem",
+      "body": "If you came here to convert one file, skip this page entirely. The free converter needs no sign-up and never uploads your video. Questions about a plan or a charge go to the contact page; the privacy page explains what an account stores."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "WebPage",
-        "name": "Convert a file, no account",
-        "url": "https://site.example/"
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Vidshift",
+        "item": "https://cliptomp4.app/"
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Vidshift",
-            "item": "https://site.example/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sign in",
+        "item": "https://cliptomp4.app/sign-in/"
       }
     ]
   }
