@@ -13,8 +13,6 @@ import {
 
 type Phase = "empty" | "selected" | "working" | "done" | "error";
 
-type SessionGate = { configured: boolean; signedIn: boolean };
-
 const FREE_MAX_BYTES = 200_000_000;
 
 function mb(bytes: number) {
@@ -48,10 +46,13 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
     bytes: number;
     sourceBytes: number;
   } | null>(null);
-  const [gate, setGate] = useState<SessionGate>({ configured: false, signedIn: false });
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [gate, setGate] = useState<{ configured: boolean; signedIn: boolean }>({
+    configured: false,
+    signedIn: false,
+  });
   const inputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -59,20 +60,19 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
   // after picking a file is already warm.
   useEffect(() => {
     prewarm();
-  }, []);
-
-  useEffect(() => {
-    let live = true;
+    // The owner's request: visitors sign in to their own account before a
+    // download. The gate only arms once the Google keys are on the Worker;
+    // until then the free download stays open.
+    let alive = true;
     fetch("/api/auth/session")
       .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (live && json && json.configured) {
-          setGate({ configured: true, signedIn: Boolean(json.signedIn) });
-        }
+      .then((data) => {
+        if (alive && data && typeof data.configured === "boolean")
+          setGate({ configured: data.configured, signedIn: Boolean(data.signedIn) });
       })
-      .catch(() => undefined);
+      .catch(() => {});
     return () => {
-      live = false;
+      alive = false;
     };
   }, []);
 
@@ -146,6 +146,22 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
     },
     [result, strings, runConvert],
   );
+
+  const [exampleLoading, setExampleLoading] = useState(false);
+
+  const loadExample = useCallback(async () => {
+    try {
+      setExampleLoading(true);
+      const res = await fetch("/samples/sample-clip.mp4");
+      if (!res.ok) throw new Error("sample fetch failed");
+      const buf = await res.arrayBuffer();
+      accept(new File([buf], "sample-clip.mp4", { type: "video/mp4" }));
+    } catch {
+      setError(strings.toolNeedFile);
+    } finally {
+      setExampleLoading(false);
+    }
+  }, [accept, strings]);
 
   const start = useCallback(() => {
     if (!file) {
@@ -255,6 +271,39 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
           </button>
         </label>
       )}
+
+      {phase === "empty" ? (
+        <div className="tool-example">
+          <button
+            type="button"
+            className="btn-link"
+            data-shipsite-example
+            disabled={exampleLoading}
+            onClick={() => void loadExample()}
+          >
+            {exampleLoading ? strings.toolExampleLoading : strings.toolExample}
+          </button>
+          <p className="tool-example__credit" data-shipsite-example-credit>
+            {strings.toolExampleCreditPre}
+            <a href="https://peach.blender.org/" target="_blank" rel="noopener noreferrer">
+              {strings.toolExampleCreditLink}
+            </a>
+            {strings.toolExampleCreditPost}
+          </p>
+        </div>
+      ) : null}
+
+      {phase === "empty" ? (
+        <button
+          type="button"
+          className="btn-primary btn-primary--waiting"
+          data-tool-primary
+          aria-disabled="true"
+          onClick={() => inputRef.current?.click()}
+        >
+          {strings.toolStartWaiting}
+        </button>
+      ) : null}
 
       {error ? (
         <p className="tool-error" role="alert" data-tool-error>
@@ -399,16 +448,18 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
             </div>
           </div>
 
-          {gate.configured && !gate.signedIn ? (
-            <a className="btn-primary tool-download" href="/api/auth/google/start" data-shipsite-google-login>
-              {strings.signInContinue}
-            </a>
-          ) : (
-            <a className="btn-primary tool-download" href={result.url} download={result.name}>
-              {strings.toolDownload}
-            </a>
-          )}
+          <a
+            className="btn-primary tool-download"
+            {...(gate.configured && !gate.signedIn
+              ? { href: "/api/auth/google/start", "data-shipsite-google-login": true }
+              : { href: result.url, download: result.name })}
+          >
+            {gate.configured && !gate.signedIn ? strings.signInContinue : strings.toolDownload}
+          </a>
           <p className="tool-meta">{strings.toolReadyMeta}</p>
+          {gate.configured && !gate.signedIn ? (
+            <p className="tool-fineprint">{strings.signInFree}</p>
+          ) : null}
           <p className="tool-fineprint">{strings.toolReadyDetail}</p>
           <button type="button" className="btn-ghost" onClick={reset}>
             {strings.toolAgain}

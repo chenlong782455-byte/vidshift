@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 type NavItem = { label: string; href: string };
@@ -36,7 +35,6 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
           ))}
         </nav>
         <div className="site-header__actions">
-          <AccountArea />
           <button
             type="button"
             className="menu-button"
@@ -56,7 +54,6 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
               {item.label}
             </a>
           ))}
-          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>

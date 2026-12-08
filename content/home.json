@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "What you give it",
-          "body": "One video file at a time on the free tool — an iPhone recording, a screen capture, any .mov or .mp4 file up to 200 MB."
+          "body": "One video file at a time on the free tool — an iPhone recording, a screen capture, any .mov, .mp4, .m4v or .webm file up to 200 MB. Drop it on the panel or use the Choose file button."
+        },
+        {
+          "title": "What happens when you drop a file",
+          "body": "The conversion starts by itself. A progress bar names the stage it is on — loading the local encoder, reading your video, re-encoding to H.264 and AAC, packaging the MP4 — with a percentage and an elapsed timer, and a Cancel conversion button if you change your mind."
         },
         {
           "title": "What you get back",
-          "body": "An MP4 with H.264 video and AAC audio: the pair that most phones, laptops, apps and web players can decode without extra software. You preview it in the page, then download it."
-        },
-        {
-          "title": "Where the work happens",
-          "body": "On your device. The original file never leaves your computer or phone, and no copy is stored anywhere. That is why the page keeps working even on a slow connection."
+          "body": "An MP4 with H.264 video and AAC audio: the pair that most phones, laptops, apps and web players can decode without extra software. Your original chip appears beside the new MP4 chip with the size change, the result plays right in the page with play/pause and a scrub bar, and Download MP4 saves it."
         }
       ],
       "image": {
@@ -52,15 +52,15 @@
         },
         {
           "title": "MP4 files",
-          "body": "Already MP4 but with a codec a target device can't handle? The tool rewrites it as H.264 video and AAC audio in a clean MP4 container."
+          "body": "Already MP4 but with a codec a target device can't handle? The tool re-encodes it as H.264 video and AAC audio in a clean MP4 container — it does not merely rename the file."
         },
         {
           "title": "Other inputs",
-          "body": "Common phone and camera files such as .mov, .m4v and .mp4 are read directly. If a file fails to load, the page tells you instead of pretending to convert."
+          "body": ".mov, .mp4, .m4v and .webm files are read directly. If a file isn't a video or won't load, the page tells you and offers a retry instead of pretending to convert."
         },
         {
           "title": "Browser conversion, explained",
-          "body": "Your browser's built-in decoder reads the file, and hardware encoding — your device's dedicated video chip — writes the new H.264 track, so the battery and CPU bill stays small. Conversion happens in your browser on a recent Chrome, Edge or Firefox; very old browsers fall back to slower software encoding."
+          "body": "The converter is a WebAssembly build of FFmpeg that your browser downloads once (about 32 MB) and runs on your device, so the original file never leaves your computer or phone and no copy is stored anywhere. That also means the speed depends on your device and the file's length, and the page keeps working even on a slow connection."
         }
       ],
       "image": {
@@ -77,7 +77,7 @@
       "steps": [
         {
           "title": "Play the preview",
-          "body": "When conversion finishes, the MP4 plays right in the page. Watch it through once — you are checking picture and sound together, not just a thumbnail."
+          "body": "When conversion finishes, the MP4 plays right in the page. The player has a play and pause button, a scrub bar and a time readout, so you can jump to the middle and check picture and sound together, not just a thumbnail."
         },
         {
           "title": "Check on the target device",
@@ -85,7 +85,7 @@
         },
         {
           "title": "Download and send",
-          "body": "Once the preview plays, download the file and send it the way you planned. Nothing is kept after you close the page."
+          "body": "Once the preview plays, use Download MP4 to save the file. Your video never leaves your device; closing the page leaves nothing behind."
         }
       ],
       "image": {
@@ -102,7 +102,7 @@
       "items": [
         {
           "title": "Worked example",
-          "body": "An iPhone clip recorded as a MOV file with HEVC inside won't open on a colleague's Windows laptop. Drop the file into the converter, let the browser convert it, watch the preview, download a 54 MB MP4 with H.264 video and AAC audio that opens without extra software. The same job, with more presets and formats explained step by step, is on [MOV to MP4 Converter](/convert-video-to-mp4/)."
+          "body": "An iPhone clip recorded as a MOV file with HEVC inside won't open on a colleague's Windows laptop. Drop the file into the converter, let the browser convert it, watch the preview, download an MP4 with H.264 video and AAC audio that opens without extra software. The same job, with more presets and formats explained step by step, is on [MOV to MP4 Converter](/convert-video-to-mp4/)."
         },
         {
           "title": "File size",
@@ -114,7 +114,7 @@
         },
         {
           "title": "No speed promise on free",
-          "body": "Free conversions run at normal priority on your own hardware, so a long video simply takes as long as it takes. The paid plans sell output presets and queue priority, not a faster physical law."
+          "body": "Free conversions run on your own hardware at whatever speed it manages, so a long video simply takes as long as it takes. The paid plans sell batch queues and larger files, not a faster physical law."
         },
         {
           "title": "What it is not",
@@ -130,19 +130,23 @@
   "faq": [
     {
       "question": "Is Vidshift really free?",
-      "answer": "Yes. The free tool converts one file at a time, up to 200 MB, with no watermark and no account. The paid Regular and Studio plans exist for visitors who need batch queues, bigger files or output presets — pricing is on [the plans page](/pricing/)."
+      "answer": "Yes. The free tool converts one file at a time, up to 200 MB, with no watermark. The paid Regular and Studio plans exist for visitors who need batch queues or bigger files — pricing is on [the plans page](/pricing/)."
     },
     {
       "question": "Does my video get uploaded anywhere?",
       "answer": "No. The conversion runs entirely in your browser on your own device, so the original file and the finished MP4 never leave it. Closing the page leaves nothing behind."
     },
     {
+      "question": "Why do I sign in with Google to download?",
+      "answer": "A quick Google sign-in confirms you're a real visitor before the free download opens. Your video still never leaves your device — the sign-in is only about who is using the tool, not about storing your file."
+    },
+    {
       "question": "Why won't my iPhone MOV play on other devices?",
       "answer": "A MOV file is a container; what matters is the codec inside. iPhones set to High Efficiency record HEVC video, which many older PCs, Android phones and TVs cannot decode. Converting to H.264 video with AAC audio inside an MP4 gives the widest playback."
     },
     {
-      "question": "Which browser do I need for browser conversion?",
-      "answer": "A recent Chrome, Edge or Firefox gives the best result, because they can use your device's hardware encoder. On older browsers the same conversion still works but runs slower in software."
+      "question": "Which browser do I need?",
+      "answer": "Any recent Chrome, Edge or Firefox works. The first conversion downloads the converter itself (about 32 MB) and runs on your device, so how long a job takes depends on the file's length and your machine, not on your connection."
     },
     {
       "question": "The converted file still won't play for me — what now?",

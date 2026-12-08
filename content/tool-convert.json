@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "A phone that won't open the file",
-          "body": "Android phones and many Windows players reject the QuickTime container a MOV uses. The picture in the file is fine; the wrapper around it is what your device won't read. Converting repacks the same video into MP4 output it accepts."
+          "body": "Android phones and many Windows players reject the QuickTime container a MOV uses. The picture in the file is fine; the wrapper around it is what your device won't read. Converting re-encodes the same picture and sound into MP4 output it accepts."
         },
         {
           "title": "An editor that can't import it",
@@ -36,19 +36,19 @@
     {
       "id": "how-it-works",
       "title": "How to convert MOV to MP4",
-      "body": "Three steps, no account, nothing uploaded: the conversion runs entirely in your browser.",
+      "body": "Three steps, nothing uploaded: the conversion runs entirely in your browser.",
       "steps": [
         {
           "title": "Choose your MOV file",
-          "body": "Pick the file from your device. It never leaves it: Vidshift does the work on your machine, so private footage stays private."
+          "body": "Drop the file on the panel or use the Choose file button. It never leaves your device: Vidshift does the work on your machine, so private footage stays private. Files up to 200 MB convert free."
         },
         {
           "title": "Convert and preview",
-          "body": "The converter turns the video into MP4 output with H.264 video and AAC audio, then plays the result back to you right on the page so you can check it before you keep it."
+          "body": "The conversion starts on its own, and the progress bar names each stage — reading your video, re-encoding to H.264 and AAC, packaging the MP4 — with a percentage and an elapsed timer, so you always know where the job is. You can cancel mid-way. When it finishes, the result plays on the page with play/pause, a scrub bar and a time readout."
         },
         {
           "title": "Download MP4",
-          "body": "Save the finished file. If it plays in the preview, it will play on your phone, your editor and wherever you send it next."
+          "body": "Use Download MP4 to save the finished file. If it plays in the preview, it will play on your phone, your editor and wherever you send it next."
         }
       ]
     },
@@ -67,18 +67,18 @@
     {
       "id": "limits",
       "title": "Big batches and larger files",
-      "body": "The free converter handles one file at a time, and very large source files can take a while because the work runs on your device. If you move many clips a day, the paid [Vidshift pricing](/pricing/) plans add a batch queue: drop in up to 10 or 30 files and the converter works through them. Every plan uses the same converter and the same MP4 output."
+      "body": "The free converter handles one file at a time up to 200 MB, and very large source files can take a while because the work runs on your device. If you move many clips a day, the paid [Vidshift pricing](/pricing/) plans add a batch queue — up to 10 files at 1 GB on Regular, up to 30 files at 2 GB on Studio. Every plan uses the same converter and the same MP4 output."
     },
     {
       "id": "closing",
       "title": "Convert your first MOV now",
-      "body": "The tool is on the home page, free and ready."
+      "body": "The converter on [the home page](/) is free and ready: drop a MOV on the panel, watch the progress bar, play the preview, download the MP4."
     }
   ],
   "faq": [
     {
       "question": "Is the MOV to MP4 conversion really free?",
-      "answer": "Yes. Converting a video in your browser costs nothing and needs no account. The paid plans exist for batch queue work and larger files, not for the basic conversion."
+      "answer": "Yes. Converting a video in your browser costs nothing for files up to 200 MB. The paid plans exist for batch queue work and larger files, not for the basic conversion."
     },
     {
       "question": "Does converting change the video quality?",
@@ -86,7 +86,7 @@
     },
     {
       "question": "Is my video uploaded anywhere?",
-      "answer": "No. The conversion runs in your browser on your own device. The file is never sent to a server, which is also why the tool works without an account."
+      "answer": "No. The conversion runs in your browser on your own device. The file is never sent to a server, which is also why the tool works without uploading anything."
     },
     {
       "question": "Why won't my MOV file open on my phone?",
