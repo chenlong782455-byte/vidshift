@@ -5,22 +5,16 @@
   "heroText": "Signing in is only for managing a paid batch plan. The free converter on the home page runs without an account: pick a file, convert it, download the result.",
   "ctas": [
     {
-      "label": "Sign in with Google",
-      "href": "/sign-in/",
-      "primary": true,
-      "action": "google_login"
-    },
-    {
       "label": "Use the free converter",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "why-sign-in",
       "title": "What an account is for",
-      "body": "An account exists so a purchased plan — more files per session, larger files — follows you between visits. It stores your email and your subscription status and nothing about your media: conversions still run on your own device either way. Plans and prices live on the pricing page."
+      "body": "An account exists so a purchased plan — more files at a time, larger files — follows you between visits. It stores your email and your subscription status and nothing about your media: conversions still run on your own device either way. Plans and prices live on the pricing page."
     },
     {
       "id": "free-use",

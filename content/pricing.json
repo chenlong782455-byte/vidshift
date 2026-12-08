@@ -2,36 +2,8 @@
   "title": "Pricing – Vidshift",
   "description": "Vidshift pricing: a free browser converter, then Regular and Studio plans for batches and big files. Monthly or yearly, first month for $1 on Regular.",
   "h1": "Simple pricing for bigger conversions",
-  "heroText": "Vidshift is free to try with no account, and the paid plans are for people who convert more than one file at a time: bigger batches, bigger files, more sessions. Every plan runs the same converter in your browser.",
+  "heroText": "Vidshift is free to try with no account, and the paid plans are for people who convert more than one file at a time: bigger batches and bigger files. Every plan runs the same converter in your browser.",
   "ctas": [
-    {
-      "label": "Start Regular for $1",
-      "href": "/sign-in/",
-      "primary": true,
-      "action": "checkout",
-      "product": "regular"
-    },
-    {
-      "label": "Subscribe Regular yearly",
-      "href": "/sign-in/",
-      "primary": false,
-      "action": "checkout",
-      "product": "regular_yearly"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/sign-in/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Subscribe Studio yearly",
-      "href": "/sign-in/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly"
-    },
     {
       "label": "Use the free tool",
       "href": "/",
@@ -46,15 +18,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0 — the converter in your browser, one file per session, no sign-up. Enough for the odd clip."
+          "body": "$0 — the converter in your browser, one file at a time, no sign-up. Enough for the odd clip."
         },
         {
           "title": "Regular",
-          "body": "$1 for your first month, ~~$9~~, for new customers only, then $9/month. Up to 10 files per session, up to 1024 MB per file, 30 sessions a month, batch queue. Yearly: $7.50/month, save 17%, billed $90 yearly."
+          "body": "$1 for your first month, ~~$9~~, for new customers only, then $9/month. Up to 10 files at a time, up to 1 GB per file, batch queue. Yearly: $7.50/month, save 17%, billed $90 yearly."
         },
         {
           "title": "Studio",
-          "body": "$19/month. Up to 30 files per session, up to 2048 MB per file, 60 sessions a month, batch queue. Yearly: $15.83/month, save 17%, billed $190 yearly."
+          "body": "$19/month. Up to 30 files at a time, up to 2 GB per file, batch queue. Yearly: $15.83/month, save 17%, billed $190 yearly."
         }
       ]
     },
@@ -72,9 +44,10 @@
         "rows": [
           {
             "cells": [
-              "Files per session",
+              "Files at a time",
               "1",
-              "10"
+              "10",
+              "30"
             ],
             "status": "working",
             "recordKey": "cmp-files",
@@ -83,8 +56,9 @@
           {
             "cells": [
               "Max file size",
-              "—",
-              "1024 MB"
+              "200 MB",
+              "1 GB",
+              "2 GB"
             ],
             "status": "working",
             "recordKey": "cmp-size",
@@ -92,18 +66,9 @@
           },
           {
             "cells": [
-              "Sessions per month",
-              "—",
-              "30"
-            ],
-            "status": "working",
-            "recordKey": "cmp-sessions",
-            "observedAt": "2026-12-01"
-          },
-          {
-            "cells": [
               "Batch queue",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -117,7 +82,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout by Stripe. Cancel anytime."
+      "body": "Secure checkout. Cancel anytime."
     },
     {
       "id": "faq",

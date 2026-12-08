@@ -1,7 +1,7 @@
 {
   "title": "Vidshift – Free Online Video Converter",
   "description": "Convert a MOV file to MP4 free in your browser. Vidshift writes H.264 video and AAC audio MP4s, extracts MP3 audio, uploads nothing, and needs no sign-up.",
-  "h1": "Vidshift · Convert MOV to MP4",
+  "h1": "Convert MOV to MP4 online free with Vidshift",
   "heroText": "Vidshift is a free online video converter that runs the whole job in your browser. Pick a video your player refuses to open, and it writes a standard MP4 — H.264 video with AAC audio — or a 128 kbps MP3 of the audio track, then hands you the download. No sign-up, no upload, and the source file never leaves your device.",
   "ctas": [
     {
@@ -19,7 +19,7 @@
     {
       "id": "converter",
       "title": "The converter",
-      "body": "One file at a time on the free tier. You pick a video, the browser conversion runs on your own machine, and you download the MP4 or MP3 when it finishes. Paid plans only widen the same job: more files per session and larger files, priced from $9 a month. Compare plans if you convert in batches."
+      "body": "One file at a time on the free tier. You pick a video, the browser conversion runs on your own machine, and you download the MP4 or MP3 when it finishes. Paid plans only widen the same job: more files at a time and larger files, priced from $9 a month. Compare plans if you convert in batches."
     },
     {
       "id": "supported-inputs",
@@ -34,11 +34,11 @@
     {
       "id": "example-and-limits",
       "title": "A worked example and the honest limits",
-      "body": "A typical case: an iPhone records a MOV file, AirDrop or email delivers it, and an older Windows player opens it with no picture or refuses it outright. Converting it here produces H.264 video in an MP4 container, which that player handles. Encoding uses hardware encoding where your browser offers it, so the wait stays short without any server queue. The honest limits: the free tier is one file per session, and this first version does not trim, resize, or edit video. If you regularly deliver batches of clips, the paid plans raise the per-session count and file limits. Free single-file use stays free because a browser conversion costs nothing to run — unlike cloud services such as [FreeConvert](https://www.freeconvert.com/pricing), which sell conversion minutes.",
+      "body": "A typical case: an iPhone records a MOV file, AirDrop or email delivers it, and an older Windows player opens it with no picture or refuses it outright. Converting it here produces H.264 video in an MP4 container, which that player handles. Encoding uses hardware encoding where your browser offers it, so the wait stays short without any server queue. The honest limits: the free tier is one file at a time, and this first version does not trim, resize, or edit video. If you regularly deliver batches of clips, the paid plans raise the per-session count and file limits. Free single-file use stays free because a browser conversion costs nothing to run — unlike cloud services such as [FreeConvert](https://www.freeconvert.com/pricing), which sell conversion minutes.",
       "items": [
         {
           "title": "Free means free",
-          "body": "One file per session, no account, no upload. The paid plans exist for batch delivery work, not to unlock the basic conversion."
+          "body": "One file at a time, no account, no upload. The paid plans exist for batch delivery work, not to unlock the basic conversion."
         },
         {
           "title": "Not an editor",
@@ -99,7 +99,7 @@
     },
     {
       "question": "When do I need an account?",
-      "answer": "You do not need one to convert a single file. Sign-in exists only for paid batch plans, which raise the number of files per session and the file size limits."
+      "answer": "You do not need one to convert a single file. Sign-in exists only for paid batch plans, which raise the number of files at a time and the file size limits."
     }
   ],
   "schema": {

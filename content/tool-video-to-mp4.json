@@ -122,11 +122,11 @@
     {
       "id": "batch-and-limits",
       "title": "Converting several files",
-      "body": "The free tool converts one file per session, with no sign-up. Regular converts up to 10 files per session and Studio up to 30, queued in a batch queue that works through them one after another while you leave the tab open. Session and file-size limits for each plan live on the [pricing page](/pricing/).",
+      "body": "The free tool converts one file at a time, with no sign-up. Regular converts up to 10 files at a time and Studio up to 30, queued in a batch queue that works through them one after another while you leave the tab open. Session and file-size limits for each plan live on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "One at a time, free",
-          "body": "Free covers a single file per session — enough for the odd clip you need on another device."
+          "body": "Free covers a single file at a time — enough for the odd clip you need on another device."
         },
         {
           "title": "Batch queue on paid plans",
@@ -153,7 +153,7 @@
   "faq": [
     {
       "question": "Is the converted MP4 really free?",
-      "answer": "Yes. The free tool converts one file per session with no sign-up, and the file never leaves your device. Paid plans add larger batches and bigger files; their limits are on the [pricing page](/pricing/), not hidden in the tool."
+      "answer": "Yes. The free tool converts one file at a time with no sign-up, and the file never leaves your device. Paid plans add larger batches and bigger files; their limits are on the [pricing page](/pricing/), not hidden in the tool."
     },
     {
       "question": "Which formats can I convert from?",
