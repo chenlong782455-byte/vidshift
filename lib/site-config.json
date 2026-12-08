@@ -813,9 +813,8 @@
   "footerNote": "Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd. A download is not proof the other device can play the file.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]
