@@ -88,6 +88,29 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - The old *.workers.dev address of a site that now lives on its own domain
+//   moves to the domain once, permanently, so search ranking and old links
+//   follow (the owner asked for the site to go live on cliptomp4.app). The
+//   production Worker answers a workers.dev host with 301/308 to the same
+//   path and query on NEXT_PUBLIC_SITE_URL whenever that is another host.
+//   The preview environment and a dev Worker (both deployed with
+//   SHIPSITE_ENVIRONMENT=preview) keep their workers.dev address, and a
+//   target that would loop back to the requesting host is refused.
+export function workersDevRedirectFor(requestUrl, env) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  if (env?.SHIPSITE_ENVIRONMENT === "preview") return null;
+  let target;
+  try { target = new URL(String(env?.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  if (target.protocol !== "https:" || !target.hostname || target.hostname === host) return null;
+  url.protocol = "https:";
+  url.hostname = target.hostname;
+  url.port = "";
+  return url.toString();
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -165,6 +188,8 @@ async function assembledWasm(request, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const wasm = await assembledWasm(request, env, ctx);

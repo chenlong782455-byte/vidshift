@@ -64,7 +64,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-9024eed0-913-vidshift.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://cliptomp4.app"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]

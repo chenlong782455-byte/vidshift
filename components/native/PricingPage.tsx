@@ -38,7 +38,7 @@ export function PricingPage({ config, content }: { config: SiteConfig; content: 
           {!isFree && <span>/month</span>}
           {offer.intro && <s className="was-price">{money(offer.renewal)}</s>}
         </div>
-        <p className="billing-note">{isFree ? "Open now. No payment details." : offer.intro ? `Then ${money(offer.renewal)} a month. New customers only.` : annual ? `Billed ${money(tier.annual)} a year. Save two months.` : `Billed ${money(tier.monthly)} each month.`}</p>
+        <p className="billing-note">{isFree ? "Open now. No payment details." : offer.intro ? `First month ${money(offer.first)}, then ${money(offer.renewal)} a month. New customers only.` : annual ? `Billed ${money(tier.annual)} a year. Save two months.` : `Billed ${money(tier.monthly)} each month.`}</p>
         <ul className="tier-limits"><li>{isFree ? "1 video" : `${tier.files} videos in one batch`}</li><li>{isFree ? "Up to 200 MB" : `Up to ${tier.size / 1e9} GB each`}</li><li>MP4 with H.264 and AAC</li></ul>
         {isFree ? <Link className="button primary" href="/#converter">Convert for free</Link> : <p className="coming-soon">Not yet available</p>}
       </article>;

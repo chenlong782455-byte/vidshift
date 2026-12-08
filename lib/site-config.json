@@ -819,5 +819,14 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-SY6R4EFD9S",
+    "clarity": "zpmklvu4r4",
+    "gtm": "GTM-TSJKZK78",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "cliptomp4.app"
+    }
   }
 }
