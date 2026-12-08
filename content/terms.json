@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Renewal",
-          "body": "Paid plans renew automatically each month or year until cancelled."
+          "body": "Paid plans renew automatically each month until cancelled."
         },
         {
           "title": "Cancellation",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Planned rates",
-          "body": "Paid subscriptions are not yet available. See [plans and billing](/pricing/) for the monthly and yearly rates and who qualifies for the Regular first-month offer."
+          "body": "Paid subscriptions are not yet available. See [plans and billing](/pricing/) for the monthly rates and what each plan includes."
         }
       ]
     },
