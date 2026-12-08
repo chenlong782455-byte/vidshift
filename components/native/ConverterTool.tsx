@@ -49,10 +49,6 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [gate, setGate] = useState<{ configured: boolean; signedIn: boolean }>({
-    configured: false,
-    signedIn: false,
-  });
   const inputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -60,20 +56,6 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
   // after picking a file is already warm.
   useEffect(() => {
     prewarm();
-    // The owner's request: visitors sign in to their own account before a
-    // download. The gate only arms once the Google keys are on the Worker;
-    // until then the free download stays open.
-    let alive = true;
-    fetch("/api/auth/session")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (alive && data && typeof data.configured === "boolean")
-          setGate({ configured: data.configured, signedIn: Boolean(data.signedIn) });
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
   }, []);
 
   useEffect(
@@ -450,16 +432,12 @@ export function ConverterTool({ strings }: { strings: UiStrings }) {
 
           <a
             className="btn-primary tool-download"
-            {...(gate.configured && !gate.signedIn
-              ? { href: "/api/auth/google/start", "data-shipsite-google-login": true }
-              : { href: result.url, download: result.name })}
+            href={result.url}
+            download={result.name}
           >
-            {gate.configured && !gate.signedIn ? strings.signInContinue : strings.toolDownload}
+            {strings.toolDownload}
           </a>
           <p className="tool-meta">{strings.toolReadyMeta}</p>
-          {gate.configured && !gate.signedIn ? (
-            <p className="tool-fineprint">{strings.signInFree}</p>
-          ) : null}
           <p className="tool-fineprint">{strings.toolReadyDetail}</p>
           <button type="button" className="btn-ghost" onClick={reset}>
             {strings.toolAgain}

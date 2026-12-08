@@ -4,16 +4,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 
-type NavItem = { label: string; href: string };
-
-function navItems(config: SiteConfig): NavItem[] {
-  return (config.nav ?? []).map((item) => ({ label: item.label, href: item.href }));
-}
-
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const items = navItems(config);
+  const items: { label: string; href: string }[] = (config.nav ?? []).map(
+    (item) => ({ label: item.label, href: item.href }),
+  );
+  const activePath = currentPath ?? pathname;
   return (
     <header className="site-header" data-site-header>
       <div className="site-header__bar">
@@ -28,7 +31,7 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
             <a
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
+              aria-current={activePath === item.href ? "page" : undefined}
             >
               {item.label}
             </a>
