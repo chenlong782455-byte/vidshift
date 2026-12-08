@@ -1,0 +1,132 @@
+{
+  "title": "MOV to MP4 Converter – Free & Private, In Your Browser",
+  "description": "Turn a MOV file into MP4 with H.264 video and AAC audio, free and private in your browser. Preview the result, run a playback test, then download MP4.",
+  "h1": "MOV to MP4 converter, free in your browser",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Convert my MOV to MP4",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-convert",
+      "title": "Why convert a MOV at all",
+      "body": "MOV plays on Apple devices and often refuses to open anywhere else. MP4 with H.264 video and AAC audio is the format every phone, browser, editor and TV understands, so converting MOV to MP4 makes one file that plays everywhere.",
+      "items": [
+        {
+          "title": "A phone that won't open the file",
+          "body": "Android phones and many Windows players reject the QuickTime container a MOV uses. The picture in the file is fine; the wrapper around it is what your device won't read. Converting repacks the same video into MP4 output it accepts."
+        },
+        {
+          "title": "An editor that can't import it",
+          "body": "Some editing apps import MOV only through add-ons, or choke on it mid-project. H.264 video in an MP4 container is the safest thing you can hand an editor or upload to a platform."
+        }
+      ],
+      "image": {
+        "src": "/images/phone-wont-open.png",
+        "alt": "A video file that won't open on a phone screen",
+        "caption": "The file plays fine after converting to MP4.",
+        "credit": "Illustration made for Vidshift",
+        "sourceUrl": "https://cliptomp4.app/convert-video-to-mp4/"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to convert MOV to MP4",
+      "body": "Three steps, no account, nothing uploaded: the conversion runs entirely in your browser.",
+      "steps": [
+        {
+          "title": "Choose your MOV file",
+          "body": "Pick the file from your device. It never leaves it: Vidshift does the work on your machine, so private footage stays private."
+        },
+        {
+          "title": "Convert and preview",
+          "body": "The converter turns the video into MP4 output with H.264 video and AAC audio, then plays the result back to you right on the page so you can check it before you keep it."
+        },
+        {
+          "title": "Download MP4",
+          "body": "Save the finished file. If it plays in the preview, it will play on your phone, your editor and wherever you send it next."
+        }
+      ]
+    },
+    {
+      "id": "playback-test",
+      "title": "Check it plays before you share it",
+      "body": "The built-in preview is your playback test. Watch the start, scrub through the middle, and listen to the audio track; if all three are clean, the file is ready to send.",
+      "image": {
+        "src": "/images/playback-check.png",
+        "alt": "Previewing a converted MP4 file in the browser",
+        "caption": "A 30-second check saves a resend.",
+        "credit": "Illustration made for Vidshift",
+        "sourceUrl": "https://cliptomp4.app/convert-video-to-mp4/"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Big batches and larger files",
+      "body": "The free converter handles one file at a time, and very large source files can take a while because the work runs on your device. If you move many clips a day, the paid [Vidshift pricing](/pricing/) plans add a batch queue: drop in up to 20 or 100 files and the converter works through them. Every plan uses the same converter and the same MP4 output."
+    },
+    {
+      "id": "closing",
+      "title": "Convert your first MOV now",
+      "body": "The tool is on the home page, free and ready."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the MOV to MP4 conversion really free?",
+      "answer": "Yes. Converting a video in your browser costs nothing and needs no account. The paid plans exist for batch queue work and larger files, not for the basic conversion."
+    },
+    {
+      "question": "Does converting change the video quality?",
+      "answer": "Vidshift encodes the video as H.264 and the audio track as AAC, the same formats most cameras and phones record with. For everyday footage the result looks and sounds the same as the original."
+    },
+    {
+      "question": "Is my video uploaded anywhere?",
+      "answer": "No. The conversion runs in your browser on your own device. The file is never sent to a server, which is also why the tool works without an account."
+    },
+    {
+      "question": "Why won't my MOV file open on my phone?",
+      "answer": "Most Android phones and many Windows apps don't read Apple's QuickTime container. The video inside is fine; converting it to MP4 output gives your phone a wrapper it understands."
+    },
+    {
+      "question": "What if the converted file still won't play?",
+      "answer": "Tell us through the [contact page](/contact/): include the source file type and what happens when you play the result, and we will look into it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vidshift",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MOV to MP4",
+            "item": "https://cliptomp4.app/convert-video-to-mp4/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "MOV to MP4 Converter – Free & Private, In Your Browser",
+        "url": "https://cliptomp4.app/convert-video-to-mp4/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        }
+      }
+    ]
+  }
+}

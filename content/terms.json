@@ -1,52 +1,35 @@
 {
-  "title": "Vidshift Terms of Use: Plans, Billing and Acceptable Use",
-  "description": "Vidshift terms of use: the browser converter service, acceptable use, plan renewal, cancellation and refunds, and the limits of what the site promises.",
+  "title": "Terms of Use – Vidshift (cliptomp4.app)",
+  "description": "The terms for using Vidshift: the service is provided as is, you keep the rights to your files, paid plans renew until cancelled, and refunds follow the 14-day promise.",
   "h1": "Vidshift terms of use",
-  "heroText": "These terms cover the Vidshift converter and its paid plans: what the service does, what you may convert, how billing, cancellation and refunds work, and the limits of what the site promises.",
-  "ctas": [],
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Vidshift converts MOV, MP4, M4V and WebM files to MP4 in your browser. The free converter handles one file per conversion; paid plans, described on the [pricing page](/pricing/), add batch queues and higher limits."
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "Vidshift converts video files you choose into MP4 (H.264 video, AAC audio) in your own browser. Convert only files you have the right to use. Your files remain yours; Vidshift claims no rights over them and never stores them."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Convert only files you have the right to use. Do not use Vidshift for anything unlawful, and do not try to disrupt the service or reach other visitors' data."
+      "id": "service",
+      "title": "The service as is",
+      "body": "The converter is offered as is, without a warranty that every possible file converts perfectly. If a conversion fails or a result misbehaves, tell us through the [contact form](/contact/) and we will try to fix it."
     },
     {
-      "id": "billing",
-      "title": "Plans, renewal and refunds",
-      "body": "Paid plans are simple to leave; the points below are the whole policy.",
-      "items": [
-        {
-          "title": "Renewal",
-          "body": "Paid plans renew automatically each month until cancelled."
-        },
-        {
-          "title": "Cancellation",
-          "body": "Cancel any time from your account or through the [contact form](/contact/); the plan stays active until the paid period ends, and nothing further is charged."
-        },
-        {
-          "title": "Refunds",
-          "body": "If a paid plan fails to deliver what it promises and the problem cannot be fixed, the current billing period is refunded on request. Periods that worked as promised are not refunded."
-        },
-        {
-          "title": "Planned rates",
-          "body": "Paid subscriptions are not yet available. See [plans and billing](/pricing/) for the monthly rates and what each plan includes."
-        }
-      ]
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Regular and Studio are subscriptions billed through Stripe at the prices shown on the [pricing page](/pricing/) — $9.90 or $19.99 a month, or $99 or $199.90 a year — renewing until you cancel. Cancelling stops the next charge and keeps the plan active to the end of the paid period. If the plan did not work for you, write within 14 days of a charge for a refund."
     },
     {
-      "id": "liability",
-      "title": "Responsibility and liability",
-      "body": "The service is provided as it is. Because conversion runs on your device, keep your original files; Vidshift's liability is limited to what you paid for the current billing period."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "If these terms change, the new version is posted on this page, and continuing to use Vidshift after a change means you accept it."
+      "id": "independence",
+      "title": "Independence and liability",
+      "body": "Vidshift is an independent site, not affiliated with Apple, QuickTime, or any other company or format named on it. To the extent the law allows, Vidshift is not liable for indirect losses arising from use of the service."
     }
   ],
   "schema": {
@@ -56,14 +39,14 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://site.example/"
+        "name": "Vidshift",
+        "item": "https://cliptomp4.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Terms",
-        "item": "https://site.example/terms/"
+        "item": "https://cliptomp4.app/terms/"
       }
     ]
   }

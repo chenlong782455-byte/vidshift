@@ -1,9 +1,13 @@
 {
   "available": [
-    "/images/entities/batch-queue-size.svg",
-    "/images/entities/max-file-size.svg",
-    "/images/entities/sessions-per-month.svg",
-    "/images/entities/sign-in-required.svg"
+    "/images/mp4-scrub.png",
+    "/images/phone-wont-open.png",
+    "/images/playback-check.png",
+    "/images/vision-manifest.json",
+    "/images/entities/plan-prices.svg",
+    "/images/entities/plan-yearly.svg",
+    "/images/entities/plan-batch.svg",
+    "/images/entities/plan-filesize.svg"
   ],
   "missing": []
 }

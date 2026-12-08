@@ -1,38 +1,35 @@
 {
-  "title": "Vidshift Privacy Policy: Your Files Stay on Your Device",
-  "description": "Vidshift privacy policy: files are converted in your browser and never uploaded. What the site collects, how long it is kept, and how to ask for deletion.",
+  "title": "Privacy Policy – Vidshift (cliptomp4.app)",
+  "description": "How Vidshift handles your data: video conversion happens in your browser, files are never uploaded, and the site stores only what billing and the contact form need.",
   "h1": "Vidshift privacy policy",
-  "heroText": "Your video files never leave your device: Vidshift [converts them in your browser](/), so there is nothing to upload and nothing for us to store. This policy lists the little data the site does hold and how to have it deleted.",
-  "ctas": [],
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "files-stay-local",
-      "title": "Your files never reach us",
-      "body": "Conversion runs entirely in your browser: Vidshift never receives, stores or sees the videos you convert. There is no upload step, so there is nothing to leak."
+      "id": "conversions",
+      "title": "Your videos stay on your device",
+      "body": "Converting runs entirely in your browser. The file you choose is never uploaded to Vidshift or anyone else, no copy is kept after you close the page, and no account is needed for the free tool."
     },
     {
-      "id": "what-the-site-collects",
+      "id": "collected",
       "title": "What the site does collect",
-      "body": "Running a paid plan and answering messages takes a small amount of data.",
-      "items": [
-        {
-          "title": "Account email",
-          "body": "If you sign in for a paid plan, your email address identifies your account and your sign-ins."
-        },
-        {
-          "title": "Payment details",
-          "body": "Buying is not open until payment is connected. When checkout opens, the payment provider handles the card; the card number never touches Vidshift's pages or servers."
-        },
-        {
-          "title": "Contact messages",
-          "body": "Messages sent through the [contact form](/contact/) are kept so the owner can read and answer them."
-        }
-      ]
+      "body": "If you subscribe to a paid plan, Stripe processes the payment and Vidshift keeps the account details needed to recognise your subscription: your email address and plan status. If you write through the contact form, the message and your email address are kept so the question can be answered. The site uses privacy-respecting analytics to count page visits, without building a profile of you."
     },
     {
-      "id": "deletion",
-      "title": "How long it is kept, and deletion",
-      "body": "Account and payment records are kept while your account is active and as long as billing rules require; contact messages are kept until they are no longer needed. To have your data deleted, write through the contact form and say what you want removed."
+      "id": "rights",
+      "title": "Your choices",
+      "body": "Ask at any time through the [contact page](/contact/) for a copy of what is held about you or for it to be deleted, and it will be handled promptly. Questions about this policy get the same route."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes, the new version appears on this page with a fresh date. Continued use of the site after a change means you accept it."
     }
   ],
   "schema": {
@@ -42,14 +39,14 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://site.example/"
+        "name": "Vidshift",
+        "item": "https://cliptomp4.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Privacy",
-        "item": "https://site.example/privacy/"
+        "item": "https://cliptomp4.app/privacy/"
       }
     ]
   }

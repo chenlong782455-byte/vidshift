@@ -1,47 +1,61 @@
 {
-  "title": "Vidshift: convert a file without an account",
-  "description": "Free conversion of one file does not need an account. Convert a video on this device.",
-  "h1": "Convert a file, no account",
-  "heroText": "One file converts on this device with no account. Vidshift is an independent site run by its owner. It is not affiliated with vidshift.io or Convert Case Ltd.",
+  "title": "Sign in to Your Vidshift Account",
+  "description": "Sign in with Google to manage your Vidshift subscription and billing details.",
+  "h1": "Sign in to your Vidshift account",
+  "heroText": "Signing in is only for managing a paid subscription — billing details, plan changes and invoices. The converter itself needs no account: every free conversion runs in your browser without one.",
   "ctas": [
     {
-      "label": "Convert a file",
-      "href": "/",
+      "label": "Sign in with Google",
+      "href": "/sign-in/",
       "primary": true,
-      "action": "link"
+      "action": "google_login"
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-one-file-covers",
-      "title": "No account for one file",
-      "body": "If you only need to [convert one file for free](/), start on the converter. If you want to see what a batch plan will include later, [compare plans](/pricing/)."
+      "id": "what-sign-in-does",
+      "title": "What signing in is for",
+      "body": "One purpose, so you know before you tap.",
+      "items": [
+        {
+          "title": "Manage a subscription",
+          "body": "Switch between Regular and Studio, move between monthly and yearly billing, or cancel. Cancelling keeps your plan until the paid period ends."
+        },
+        {
+          "title": "Billing details",
+          "body": "Update the card on file and view your invoices, processed securely through Stripe."
+        },
+        {
+          "title": "Not a conversion requirement",
+          "body": "There is nothing to sign in for to convert a video. If you only need the tool, go straight back to [the converter](/) — it runs free in your browser."
+        }
+      ]
     },
     {
-      "id": "if-something-is-missing",
-      "title": "If something is missing",
-      "body": "Questions go through the [contact form](/contact/). Do not include a password or card details."
+      "id": "sign-in-help",
+      "title": "If sign-in fails",
+      "body": "Two things fix most of it.",
+      "items": [
+        {
+          "title": "Wrong Google account",
+          "body": "Plans live under the Google address used at checkout. Sign out of the other account in the browser first, then try again."
+        },
+        {
+          "title": "Still stuck",
+          "body": "Write to us through [the contact page](/contact/) with the email on the subscription and what you saw, and it gets sorted by hand."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Convert a file, no account",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Vidshift",
-            "item": "https://site.example/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Sign in to Your Vidshift Account",
+    "url": "https://cliptomp4.app/sign-in/"
   }
 }

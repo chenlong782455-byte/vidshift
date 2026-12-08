@@ -1,73 +1,35 @@
 {
-  "title": "About Vidshift: Who Runs It and How It Works",
-  "description": "About Vidshift: an independent site run by its owner, converting MOV, MP4, M4V and WebM to MP4 in your browser, with no upload and no account for the free tool.",
+  "title": "About Vidshift – Who Runs This Converter",
+  "description": "Vidshift is an independent converter site run by its owner. The conversion happens in your browser; nothing you choose is uploaded.",
   "h1": "About Vidshift",
-  "heroText": "Vidshift is an independent [MOV to MP4 converter](/) for anyone whose file will not play where they need it. This page says who runs it, how a conversion works, and what the tool deliberately leaves out.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Convert a file now",
+      "label": "Convert a video free",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-a-result-is-made",
+      "id": "what-it-is",
+      "title": "What Vidshift is",
+      "body": "Vidshift converts video files to MP4 — H.264 video and AAC audio — right in your browser, then gives you a playable preview and a download. It is for anyone with a clip that won't open where they need it: a MOV from an iPhone that an Android phone rejects, or a file an editor won't import."
+    },
+    {
+      "id": "how-it-works",
       "title": "How a result is made",
-      "body": "You pick a file, the conversion runs on your device, and an MP4 comes back. Nothing is uploaded at any point.",
-      "steps": [
-        {
-          "title": "Pick a file",
-          "body": "Choose a MOV, MP4, M4V or WebM file from your device; it is read locally, never sent anywhere."
-        },
-        {
-          "title": "The conversion runs in your browser",
-          "body": "The video is re-encoded to H.264 and the audio track to AAC audio, a pair almost every player and phone can play, then wrapped into one MP4."
-        },
-        {
-          "title": "Download it, then check it",
-          "body": "The preview doesn’t prove the MP4 will play where you need it. Download it and check the picture, sound and sync on the device that couldn’t play the original."
-        }
-      ]
+      "body": "When you choose a file, the tool reads it on your own device and encodes it to MP4 there. Nothing is uploaded to a server, so there is no queue of your footage on the internet, and the tool works without an account. The preview before the download is your playback test: if it plays there, the MP4 output plays on your devices."
     },
     {
-      "id": "limits",
-      "title": "Limits that come with running locally",
-      "body": "Because the work happens on your device, two things follow.",
-      "items": [
-        {
-          "title": "Speed is your hardware's",
-          "body": "Conversion time is set by your device, not by a queue on our side, so an old laptop takes longer over a long file."
-        },
-        {
-          "title": "Very large files need memory",
-          "body": "A big file must fit in your browser's memory; a recent desktop browser such as Chrome or Edge handles the largest files best."
-        }
-      ]
+      "id": "what-not",
+      "title": "What it doesn't do",
+      "body": "It doesn't download videos from other websites, edit or trim footage, or keep your files. A converted file exists on your device and nowhere else."
     },
     {
-      "id": "what-it-leaves-out",
-      "title": "What Vidshift does not do",
-      "body": "Some things are left out on purpose.",
-      "items": [
-        {
-          "title": "No editing",
-          "body": "It does not trim, crop or compress to a target size; it converts what you give it."
-        },
-        {
-          "title": "No other output formats",
-          "body": "MP4 is the one output. If you need MKV or GIF, this is not the tool."
-        },
-        {
-          "title": "No downloads from links",
-          "body": "It converts files already on your device; it does not pull videos from websites."
-        }
-      ]
-    },
-    {
-      "id": "who-runs-it",
-      "title": "Who runs Vidshift",
-      "body": "Vidshift is an independent site run by its owner: one person maintains the converter and answers every message through the [contact form](/contact/). What little data the site holds is listed in the [privacy policy](/privacy/)."
+      "id": "who",
+      "title": "Who runs it",
+      "body": "Vidshift is an independent site run by its owner — one person, no company behind it. You can reach them through the [contact page](/contact/)."
     }
   ],
   "schema": {
@@ -77,14 +39,14 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://site.example/"
+        "name": "Vidshift",
+        "item": "https://cliptomp4.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About",
-        "item": "https://site.example/about/"
+        "item": "https://cliptomp4.app/about/"
       }
     ]
   }
