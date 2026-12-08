@@ -66,11 +66,11 @@ export function SiteHeader({ config = siteConfig, currentPath }: HeaderProps) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        {(siteConfig.footerGroups ?? []).map((group) => (
+        {(config.footerGroups ?? []).map((group) => (
           <nav className="footer-group" key={group.title} aria-label={group.title}>
             <h2 className="footer-title">{group.title}</h2>
             <ul>
@@ -86,7 +86,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="footer-smallprint">
-        <p>{siteConfig.footerNote}</p>
+        <p>{config.footerNote}</p>
       </div>
     </footer>
   );
