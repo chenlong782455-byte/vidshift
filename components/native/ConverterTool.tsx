@@ -5,7 +5,6 @@ import {
   ACCEPT,
   cancelConversion,
   convertFiles,
-  extractAudio,
   type ConvertProgress,
 } from "./converter-engine";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -32,7 +31,6 @@ type Result = {
   bytes: number;
   sourceName: string;
   sourceBytes: number;
-  kind: "mp4" | "mp3";
 };
 
 type Phase = "empty" | "selected" | "working" | "done";
@@ -53,15 +51,14 @@ function fmtTime(s: number) {
 export function ConverterTool({ t }: { t: UiStrings }) {
   const [files, setFiles] = useState<File[]>([]);
   const [phase, setPhase] = useState<Phase>("empty");
-  const [mode, setMode] = useState<"mp4" | "mp3">("mp4");
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [limitHit, setLimitHit] = useState<{ name: string; size: number; over: "size" | "count" } | null>(null);
   const [errorKind, setErrorKind] = useState<"unsupported" | "conversion" | "cancelled" | null>(null);
-  // The approved plan's fact sheet prices Regular at $9 a month; normalize any
-  // stale figure the shared string carries so this page states the contract price.
-  const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton.replace("$9.90/month", "$9/month") };
+  // ENTRY_OFFER carries the pricing contract's entry tier (Regular $9.90/month,
+  // monthly billing); the page states no other price for the plan.
+  const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton };
   const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [playTime, setPlayTime] = useState(0);
@@ -105,9 +102,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setPhase("selected");
   };
 
-  const run = async (which: "mp4" | "mp3") => {
+  const run = async () => {
     if (!files.length || phase === "working") return;
-    setMode(which);
     setPhase("working");
     setError(null);
     setResults([]);
@@ -117,16 +113,13 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
     const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
-      const out = which === "mp4"
-        ? await convertFiles(files, onProgress)
-        : await extractAudio(files, onProgress);
+      const out = await convertFiles(files, onProgress);
       const next: Result[] = out.map((o, i) => ({
         name: o.name,
-        url: URL.createObjectURL(new Blob([o.bytes as BlobPart], { type: which === "mp4" ? "video/mp4" : "audio/mpeg" })),
+        url: URL.createObjectURL(new Blob([o.bytes as BlobPart], { type: "video/mp4" })),
         bytes: o.bytes.byteLength,
         sourceName: files[i]?.name ?? o.name,
         sourceBytes: o.sourceBytes,
-        kind: which,
       }));
       results.forEach((r) => URL.revokeObjectURL(r.url));
       setResults(next);
@@ -221,7 +214,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     >
       <div>
         <strong>{t.toolDrop}</strong>
-        <span className="drop-hint">Stays on your device — nothing is uploaded</span>
       </div>
       <button className="btn-quiet2" type="button" onClick={() => inputRef.current?.click()}>{t.toolChoose}</button>
       <input
@@ -231,16 +223,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         multiple
         className="visually-hidden-input"
         data-tool-input="files"
-        aria-label={t.toolChoose}
-        tabIndex={-1}
-        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
-      />
-      <input
-        type="file"
-        accept={ACCEPT}
-        multiple
-        className="visually-hidden-input"
-        data-tool-input="files-audio"
         aria-label={t.toolChoose}
         tabIndex={-1}
         onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
@@ -293,17 +275,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               data-tool-primary="true"
               data-jtbd-action="convert"
               aria-disabled={!ready}
-              onClick={() => { if (ready) void run("mp4"); else inputRef.current?.click(); }}
+              onClick={() => { if (ready) void run(); else inputRef.current?.click(); }}
             >
               {ready ? t.toolStart : t.toolNeedFile}
-            </button>
-            <button
-              className="btn-mp3"
-              type="button"
-              aria-disabled={!ready}
-              onClick={() => { if (ready) void run("mp3"); }}
-            >
-              {t.toolMp3Start}
             </button>
             {files.length > 0 && (
               <button className="link-clear" type="button" onClick={clear}>{t.toolClear}</button>
@@ -320,9 +294,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             <span>{oneFile ? fmtBytes(oneFile.size) : ""}</span>
           </div>
           <p className="stage-name">
-            {mode === "mp3"
-              ? t.toolMp3Working
-              : progress?.step === "read" ? t.toolStepRead
+            {progress?.step === "read" ? t.toolStepRead
               : progress?.step === "write" ? t.toolStepWrite
               : t.toolStepEncode}
             {" · "}{fmtTime(elapsed)}
@@ -332,8 +304,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
           </div>
           <div className="chips" aria-hidden="true">
             {STEPS.map((s, i) => (
-              <span key={s} className={`chip${mode === "mp3" ? (s === "encode" ? " on" : "") : i <= stepIndex ? " on" : ""}`}>
-                {s === "read" ? t.toolStepRead.replace("…", "") : s === "encode" ? (mode === "mp3" ? "Extract" : "Encode") : "Write"}
+              <span key={s} className={`chip${i <= stepIndex ? " on" : ""}`}>
+                {s === "read" ? t.toolStepRead.replace("…", "") : s === "encode" ? "Encode" : "Write"}
               </span>
             ))}
           </div>
@@ -350,14 +322,12 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                 <div className="meta">
                   <strong>{r.name}</strong>
                   <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
-                  <p className="check">{r.kind === "mp4" ? t.toolReady : t.toolMp3Ready}</p>
+                  <p className="check">{t.toolReady}</p>
                 </div>
-                <a className="btn-dl" href={r.url} download={r.name}>{r.kind === "mp4" ? t.toolDownload : t.toolMp3Download}</a>
+                <a className="btn-dl" href={r.url} download={r.name}>{t.toolDownload}</a>
               </div>
               <div className="preview">
-                {r.kind === "mp4"
-                  ? <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
-                  : <audio ref={mediaRef as React.RefObject<HTMLAudioElement>} src={r.url} className="preview-media" preload="metadata" {...mediaEvents()} />}
+                <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
                 <div className="preview-controls">
                   <button className="btn-mp3" type="button" aria-pressed={playing} onClick={togglePlay}>
                     {playing ? t.toolPause : t.toolPlay}

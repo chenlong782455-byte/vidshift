@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry";
 import { ConverterTool } from "./ConverterTool";
+import { AudioExtractorTool } from "./AudioExtractorTool";
 import { Prose } from "./prose";
 
 const STATUS_WORDS: Record<string, string> = {
@@ -45,6 +46,10 @@ export function HomePage({ content: page }: NativeRouteProps) {
           </div>
         </section>
       </div>
+
+      <section className="section" id="mp3-extract" aria-label={t.mp3Label}>
+        <AudioExtractorTool t={t} />
+      </section>
 
       <section className="section" id={inputsSection.id} aria-labelledby={`${inputsSection.id}-h`}>
         <h2 id={`${inputsSection.id}-h`}>{inputsSection.title}</h2>
