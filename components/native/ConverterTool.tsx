@@ -10,6 +10,7 @@ import {
 import type { UiStrings } from "../../lib/ui-strings";
 import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../components/Paywall";
 import { ENTRY_OFFER } from "../../lib/paywall-offer";
+import { track } from "../../lib/events";
 
 // Free tier: one video per conversion, up to 200 MB (per lib/plans.ts and the pricing
 // contract: Regular = 10 files at 1 GB, Studio = 30 at 2 GB, sold on /pricing/).
@@ -150,6 +151,20 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setDuration(0);
   };
 
+  const loadSample = async () => {
+    setError(null);
+    setErrorKind(null);
+    try {
+      const res = await fetch(SAMPLE.href);
+      if (!res.ok) throw new Error(String(res.status));
+      const buf = await res.arrayBuffer();
+      accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })]);
+    } catch (cause) {
+      setErrorKind("conversion");
+      setError(`${t.toolTrySample}: ${cause instanceof Error ? cause.message : String(cause)}`);
+    }
+  };
+
   const clear = () => {
     if (phase === "working") cancelConversion();
     setFiles([]);
@@ -213,6 +228,16 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       }}
     >
       <div>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
+          <path
+            d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         <strong>{t.toolDrop}</strong>
       </div>
       <button className="btn-quiet2" type="button" onClick={() => inputRef.current?.click()}>{t.toolChoose}</button>
@@ -234,7 +259,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     <PaywallMoments>
     <section
       className="card"
-      id="converter"
       data-tool="mov-to-mp4"
       data-capability="mov-to-mp4"
       data-operation="tool-spec"
@@ -242,8 +266,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       data-task-reason={error ? taskReason : undefined}
       aria-label={t.toolLabel}
     >
-      <h2>{t.toolCardTitle}</h2>
-
       {phase !== "working" && phase !== "done" && (
         <div className="only-empty">
           {dropzone}
@@ -282,6 +304,10 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             {files.length > 0 && (
               <button className="link-clear" type="button" onClick={clear}>{t.toolClear}</button>
             )}
+          </div>
+          <div className="sample-row">
+            <button className="btn-quiet2" type="button" data-shipsite-example="true" onClick={() => void loadSample()}>{t.toolTrySample}</button>
+            <p className="hint" data-shipsite-example-credit>{SAMPLE.title} — {SAMPLE.credit}</p>
           </div>
           <p className="hint">{t.toolHint}</p>
         </div>
