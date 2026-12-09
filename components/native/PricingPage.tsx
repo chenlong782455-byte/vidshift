@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, PLAN_ORDER, money, monthlyEquivalent, formatBytes } from "@/lib/plans";
+import { track } from "@/lib/events";
 
 type Billing = "monthly" | "yearly";
 
@@ -18,6 +19,8 @@ const BLURBS: Record<string, string> = {
 export default function PricingPage({ content }: NativeRouteProps) {
   const free = PLANS.free;
   const [billing, setBilling] = useState<Billing>("monthly");
+  // The funnel's price_view: the pricing page has rendered its tier prices.
+  useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -65,7 +68,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                           ? billing === "yearly"
                             ? `/month, billed yearly (${money(p.yearly)}/year)`
                             : "/month, billed monthly"
-                          : "forever"}
+                          : "/mo — free forever"}
                       </span>
                     </p>
                     {paid ? (

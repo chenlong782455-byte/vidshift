@@ -45,7 +45,31 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/_site/events" && request.method === "POST") {
-    return json({ ok: true });
+    // Aggregate analytics events land in D1 (owner-accounts.md, "events").
+    // The Worker alone may write billing events: a page POSTing one of the
+    // four reserved names is refused, so a visitor cannot forge a purchase.
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "invalid" }, 400); }
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+    if (!name || name.length > 80 || RESERVED.has(name)) return json({ error: "invalid" }, 400);
+    const p = path.length > 200 ? "/" : path;
+    let props = "{}";
+    try { props = JSON.stringify(body?.props ?? {}); } catch { props = "{}"; }
+    if (props.length > 4000) props = "{}";
+    const id = "evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
+    try {
+      const receipt = await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+      ).bind(id, name, p, props, new Date().toISOString()).run();
+      if (!receipt.success) throw new Error("store_failed");
+      // Keep the table bounded: rows older than 90 days go on every write.
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString()).run();
+      return json({ ok: true, stored: true, id });
+    } catch {
+      return json({ error: "not_stored" }, 503);
+    }
   }
 
   return json({ error: "not_found" }, 404);

@@ -23,7 +23,8 @@ const MAX_BYTES = 200 * 1000 * 1000;
 const SAMPLE = {
   href: "/samples/vidshift-sample.mp4",
   title: "Big Buck Bunny trailer",
-  credit: "© Blender Foundation | peach.blender.org, CC-BY 3.0",
+  credit: "© Blender Foundation, peach.blender.org, CC-BY 3.0",
+  source: "https://peach.blender.org/",
 };
 
 type Result = {
@@ -111,6 +112,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setElapsed(0);
     setPlaying(false);
     const started = Date.now();
+    track("task_start", { tool: "mov-to-mp4", count: files.length });
     tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
     const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
@@ -125,8 +127,21 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       results.forEach((r) => URL.revokeObjectURL(r.url));
       setResults(next);
       setPhase("done");
+      track("task_complete", { tool: "mov-to-mp4", ms: Date.now() - started });
+      track("tool_job", {
+        tool: "mov-to-mp4",
+        outcome: "ok",
+        lane: "device",
+        ms: Date.now() - started,
+        fmt: "mp4",
+        next: "download",
+      });
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
+      if (message !== "cancelled") {
+        track("task_error", { tool: "mov-to-mp4", ms: Date.now() - started });
+        track("tool_job", { tool: "mov-to-mp4", outcome: "error", lane: "device", ms: Date.now() - started, fmt: "mp4", next: "retry" });
+      }
       setErrorKind(message === "cancelled" ? "cancelled" : "conversion");
       setError(message === "cancelled" ? t.toolCancelled : `${t.toolErrorConvert} ${message}`);
       setPhase(files.length ? "selected" : "empty");
@@ -307,7 +322,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
           </div>
           <div className="sample-row">
             <button className="btn-quiet2" type="button" data-shipsite-example="true" onClick={() => void loadSample()}>{t.toolTrySample}</button>
-            <p className="hint" data-shipsite-example-credit>{SAMPLE.title} — {SAMPLE.credit}</p>
+            <p className="hint" data-shipsite-example-credit>
+              “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
+            </p>
           </div>
           <p className="hint">{t.toolHint}</p>
         </div>
@@ -383,7 +400,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
           <div className="row2">
             <button className="btn-quiet2" type="button" onClick={reset}>{t.toolAgain}</button>
           </div>
-          <p className="hint">{SAMPLE.title} — {SAMPLE.credit}</p>
+          <p className="hint">
+            Sample: “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
+          </p>
           </>
         ) : error ? (
           <p className="error-line" role="alert">

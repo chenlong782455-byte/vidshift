@@ -30,6 +30,9 @@ async function trackPage(page, tag) {
   });
   page.on("requestfailed", (r) => {
     const u = r.url();
+    // Teardown cancels in-flight loads (ffmpeg-core.wasm, blob fetches) when a
+    // page or context closes: not a visitor-visible failure.
+    if (r.failure()?.errorText === "net::ERR_ABORTED") return;
     if (u.startsWith(URL_)) failedRequests.push(`${tag}: ${u} ${r.failure()?.errorText ?? ""}`);
   });
   page.on("response", (r) => {
@@ -83,10 +86,16 @@ async function driveConverter(page, tag, { file, expectSeconds }) {
   await playBtn.click();
   st = await media.evaluate((v) => ({ paused: v.paused, t: v.currentTime }));
   rec(`${tag}: pause`, st.paused, `paused=${st.paused}`);
-  await media.evaluate((v) => { v.currentTime = Math.min(v.duration - 1, 3); });
+  await media.evaluate(async (v) => {
+    if (!v.duration || Number.isNaN(v.duration)) {
+      await new Promise((res) => v.addEventListener("loadedmetadata", res, { once: true }));
+    }
+  });
+  const target = await media.evaluate((v) => Math.min(v.duration - 1, 3));
+  await media.evaluate((v, tgt) => { v.currentTime = tgt; }, target);
   await page.waitForTimeout(400);
   st = await media.evaluate((v) => v.currentTime);
-  rec(`${tag}: seek`, st >= 2.5 && st <= 4.5, `currentTime=${st}`);
+  rec(`${tag}: seek`, Math.abs(st - target) <= 0.6, `target=${target.toFixed(2)} currentTime=${st}`);
   // duration check
   const dur = await media.evaluate((v) => v.duration);
   if (expectSeconds) {

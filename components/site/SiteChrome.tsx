@@ -7,6 +7,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import FunnelTag from "@/components/site/FunnelTag";
 // Free-first launch: no sign-in configured yet — AccountArea (which calls
 // /api/auth/config) is not rendered until the Google client is bound.
 
@@ -26,6 +27,8 @@ export function SiteHeader({
   const pathname = usePathname();
   const path = currentPath ?? pathname;
   return (
+    <>
+    <FunnelTag />
     <header className="site-header">
       <div className="wrap">
         <nav className="nav" aria-label="Main">
@@ -89,6 +92,7 @@ export function SiteHeader({
         </Link>
       </div>
     </header>
+    </>
   );
 }
 
