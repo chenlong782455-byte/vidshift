@@ -1,151 +1,158 @@
 {
-  "title": "Vidshift – Free Online Video to MP4 Converter",
-  "description": "Vidshift converts a MOV file or other video to an H.264 MP4 right in your browser. Nothing is uploaded, and the download plays on the target device you send it to.",
-  "h1": "Vidshift – Free Online Video to MP4 Converter",
-  "heroText": "Pick a video, get an MP4 that plays where you send it — converted in your browser, so the original never leaves your device.",
+  "title": "Vidshift — Convert MOV to MP4 in Your Browser, Free",
+  "description": "Vidshift turns an iPhone MOV file into an MP4 with H.264 video and AAC audio right in your browser. No upload, no sign-up, free.",
+  "h1": "Convert MOV to MP4 in Your Browser",
+  "heroText": "Your iPhone video won't open where you sent it. Vidshift converts a MOV file to an MP4 with H.264 video and AAC audio in a browser conversion that never uploads your file. Pick the video, wait a moment, download MP4. It's free, with no sign-up and no watermark.",
   "ctas": [
     {
-      "label": "Convert video to MP4",
-      "href": "/convert-video-to-mp4/",
+      "label": "Convert my MOV file",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See plans",
-      "href": "/pricing/",
+      "label": "iPhone to MP4 guide",
+      "href": "/convert-video-to-mp4/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "converter",
-      "title": "Convert in the browser",
-      "body": "Vidshift writes a new MP4 rather than renaming your file. Your H.264 video and AAC audio track are re-encoded with your device's hardware encoding, so the work happens on your machine and the file size you end up with fits ordinary players.",
+      "title": "The converter",
+      "body": "The tool sits at the top of this page. Drop in one video, and it returns a finished MP4 you can play and download.",
       "items": [
         {
-          "title": "What it reads",
-          "body": "One local video at a time: MOV, MP4, M4V or WebM, with an audio track to keep."
+          "title": "What you give it",
+          "body": "One video file from your device. Nothing is uploaded; the work happens in your browser."
         },
         {
           "title": "What you get",
-          "body": "A download MP4 with an H.264 video stream and 128 kbps AAC audio, ready to forward."
+          "body": "An MP4 with H.264 video and AAC audio, a preview to check it, and a download button."
+        },
+        {
+          "title": "How long it takes",
+          "body": "A short clip finishes in under a minute on most laptops. Longer files take longer, and you can keep the tab open while it works."
         }
       ]
     },
     {
       "id": "supported-inputs",
-      "title": "Files it accepts",
-      "body": "Vidshift takes the formats phones and editors actually produce and refuses the ones it cannot help with, so you know before you start. If your file is not on the accepted list, the page tells you instead of failing halfway. The by-format page covers the common cases in detail: [convert video to MP4](/convert-video-to-mp4/).",
-      "table": {
-        "caption": "Accepted and refused inputs",
-        "columns": [
-          "Input",
-          "Status"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "MOV file from an iPhone or iPad",
-              ""
-            ],
-            "status": "working",
-            "recordKey": "input-mov",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "MP4 that a player refuses to open",
-              ""
-            ],
-            "status": "working",
-            "recordKey": "input-mp4",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "M4V",
-              ""
-            ],
-            "status": "working",
-            "recordKey": "input-m4v",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "WebM",
-              ""
-            ],
-            "status": "working",
-            "recordKey": "input-webm",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "AVI, MKV, FLV, WMV",
-              ""
-            ],
-            "status": "expired",
-            "recordKey": "input-refused",
-            "observedAt": "2026-12-08"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
+      "title": "Files it reads",
+      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V, MKV and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion uses hardware encoding where your browser offers it, so it draws less power and finishes sooner. File size is bounded by your device's memory rather than a server limit, so very large recordings convert best in Chrome or Edge on a desktop.",
+      "image": {
+        "src": "/images/mp4-scrub.png",
+        "alt": "A converted MP4 being scrubbed through in a video player",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
       }
     },
     {
       "id": "verify-playback",
-      "title": "Check it on the target device",
-      "body": "A conversion only counts when the person you send it to can open it. After you download the MP4, play it on the device or app that failed before: the target device, not just this page. H.264 video with AAC audio is what receivers expect, which is why Vidshift always writes that pair. If the new file still will not play there, tell us what happened through the [contact form](/contact/) with the original format and the player you used, and we will look at that case.",
-      "steps": [
-        {
-          "title": "Convert",
-          "body": "Pick the file that would not open for whoever you sent it to."
-        },
-        {
-          "title": "Download",
-          "body": "When the conversion finishes, save the MP4 straight from the page."
-        },
-        {
-          "title": "Test",
-          "body": "Open it on the target device and check picture and sound together."
-        }
-      ]
+      "title": "Check it before you send it",
+      "body": "A converted file that plays on your machine but not on the recipient's hasn't solved anything. Vidshift shows a playable preview of the MP4 before you download it, so you can confirm the picture and audio track are intact. The browser conversion runs locally through [an open-source video conversion project](https://github.com/ffmpegwasm/ffmpeg.wasm), and H.264-in-MP4 is the format Windows, Android and web players are built around, which is why the result opens where the original MOV was refused. For a full playback test, send the downloaded file to the target device before you delete the original.",
+      "image": {
+        "src": "/images/playback-check.png",
+        "alt": "The same video playing on a laptop and a phone after conversion",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
+      }
     },
     {
       "id": "example-and-limits",
-      "title": "An example and the limits",
-      "body": "A clip filmed on an iPhone arrives as a MOV file, and the laptop or app it was sent to only shows a grey box or no sound. Converting it here writes an H.264 MP4 that opens with both. The limits are simple: free use handles one file at a time, and the conversion speed depends on your device's hardware encoding, not a server queue. If you deliver videos often, the paid plans raise that to ten files at a time on Regular and thirty on Studio, with a bigger file size allowance: [see pricing](/pricing/). Vidshift is an independent site run by its owner; what it is and is not is on the [about page](/about/)."
+      "title": "A worked example",
+      "body": "An iPhone records a two-minute clip as an HEVC MOV. It plays on the phone, but a Windows colleague sees a black rectangle. Drop the file into Vidshift, wait while it converts, play the preview, download MP4, and the colleague's player opens it with sound. Limits to know: the free tool converts one file at a time, with no watermark. If you regularly convert whole folders, the paid plans add a batch queue and larger files. Phone browsers can run out of memory on long recordings; a desktop browser handles them best.",
+      "image": {
+        "src": "/images/phone-wont-open.png",
+        "alt": "An iPhone clip that a Windows laptop refuses to open",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Ready when your file is",
+      "body": "Scroll up, drop in the video, and download MP4."
+    },
+    {
+      "id": "who-runs",
+      "title": "Who runs Vidshift",
+      "body": "An independent site run by its owner. Read [about Vidshift](/about/) or [write to us](/contact/)."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to download?",
-      "answer": "No. When the conversion finishes, the download button starts right away. There is no profile to set up and nothing to cancel: everything, from picking the file to the conversion itself, runs in your browser."
+      "question": "Does my video leave my device?",
+      "answer": "No. The conversion runs in your browser and the file is never uploaded to a server. You can convert with the network disconnected once the page has loaded, and the only copy of your video is the one on your own storage."
     },
     {
-      "question": "Is my video uploaded anywhere?",
-      "answer": "No. The conversion happens in your browser on your own device, so the source file stays on your machine. Nothing about your video is stored by Vidshift, and there is no server copy of your footage to delete later."
+      "question": "Will the quality change?",
+      "answer": "The video is re-encoded to H.264 and the audio track to AAC, the same formats iPhones use by default. At these settings most clips look and sound the same as the original, and the preview on the result lets you check before you download."
     },
     {
-      "question": "Why not just rename my file to .mp4?",
-      "answer": "Renaming changes the label, not the encoding inside. If a player could not decode the original, the renamed file fails the same way. Vidshift re-encodes to H.264 video with AAC audio, the pair most players are built to open, so the download actually plays."
-    },
-    {
-      "question": "Which devices does the converted MP4 work on?",
-      "answer": "H.264 with AAC is the combination Android phones, iPhones, Windows and macOS players, and messaging apps decode by default. Always confirm once on the device you are sending to; if it still fails there, the contact form takes the details."
+      "question": "Why not just rename MOV to MP4?",
+      "answer": "Renaming changes the file's label, not its contents, so players that refused the file refuse it again. A real conversion writes new H.264 video and AAC audio into an MP4 container, which is what makes the result open on Windows, Android and web apps."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Vidshift",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Any (browser-based)",
-    "url": "https://cliptomp4.app/",
-    "description": "Free browser-based video converter that writes an H.264 and AAC MP4 from MOV, MP4, M4V or WebM files without uploading them.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vidshift",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://cliptomp4.app/",
+        "description": "Converts MOV and other video files to MP4 with H.264 video and AAC audio entirely in the visitor's browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Regular",
+            "price": "9.90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my video leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The conversion runs in your browser and the file is never uploaded to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the quality change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The video is re-encoded to H.264 and the audio to AAC, the same formats iPhones use by default; most clips look and sound the same as the original."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not just rename MOV to MP4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Renaming changes the label, not the contents. A real conversion writes H.264 video and AAC audio into an MP4 container, which players on Windows, Android and web apps open."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

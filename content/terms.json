@@ -1,57 +1,35 @@
 {
-  "title": "Terms of Service – Vidshift",
-  "description": "The terms of using Vidshift: the service as offered, your account, paid plans and billing, and the rights you need to the files you convert.",
-  "h1": "Terms of service",
-  "heroText": "Vidshift is offered as it is. These terms cover what you may use it for, what signing in means, and how paid plans bill.",
-  "ctas": [
-    {
-      "label": "Back to the converter",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Use — Vidshift",
+  "description": "The terms for using Vidshift: convert videos you have the rights to, no guarantees for third-party files, plans billed as stated on the pricing page.",
+  "h1": "Terms of use",
+  "heroText": "By using Vidshift you agree to the terms below.",
+  "ctas": [],
   "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "What you may convert",
+      "body": "Convert only videos you own or have the rights to use. Do not use the site to process material that is illegal or that infringes someone else's rights."
+    },
     {
       "id": "service",
       "title": "The service",
-      "body": "Vidshift converts local video files to MP4 (H.264 video, AAC audio) or their audio track to MP3, in your browser. The service is provided as it is, without a warranty that every file and device combination converts successfully."
+      "body": "The free converter is offered as is, without warranty. Paid plans are billed at the prices shown on the pricing page, renew as described there, and can be cancelled anytime."
     },
     {
-      "id": "account",
-      "title": "Your account",
-      "body": "You use the tool at your own pace; there is no account to share, and no download gate."
+      "id": "liability",
+      "title": "Liability",
+      "body": "Vidshift is not liable for losses arising from converted files or from the site being unavailable. Nothing in these terms limits liability that cannot be limited by law."
     },
     {
-      "id": "rights",
-      "title": "Files and rights",
-      "body": "You may only convert files you own or have the right to convert. You keep all rights to your own files; the site claims none."
-    },
-    {
-      "id": "billing",
-      "title": "Paid plans and billing",
-      "body": "Paid plans are billed monthly through the payment provider at the prices shown on the pricing page, and renew until cancelled. Cancelling stops future charges and keeps access until the paid month ends."
+      "id": "contact-term",
+      "title": "Questions",
+      "body": "Questions about these terms go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Vidshift",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Terms",
-            "item": "https://cliptomp4.app/terms/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://cliptomp4.app/terms/"
   }
 }

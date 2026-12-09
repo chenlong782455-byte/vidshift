@@ -1,0 +1,60 @@
+{
+  "title": "Sign in — Vidshift",
+  "description": "Sign in to Vidshift to manage your plan. The free MOV to MP4 converter needs no account.",
+  "h1": "Sign in to Vidshift",
+  "heroText": "An account is only for managing a paid plan. The converter on the home page is free and needs no sign-up.",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-sign-in",
+      "title": "Why sign in",
+      "body": "If you subscribe to a paid plan, signing in keeps your subscription and billing details in one place.",
+      "items": [
+        {
+          "title": "No account needed to convert",
+          "body": "Every conversion, free or paid, happens in your own browser. Your files are never part of an account."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions about billing",
+      "body": "For a payment question, a cancellation or anything that looks wrong on an invoice, use the form on the contact page and include the email address you paid with.",
+      "items": [
+        {
+          "title": "Plan details first",
+          "body": "What each plan includes, and what it costs, is on the pricing page."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Vidshift",
+        "item": "https://cliptomp4.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sign in",
+        "item": "https://cliptomp4.app/sign-in/"
+      }
+    ]
+  }
+}

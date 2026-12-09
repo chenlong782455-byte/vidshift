@@ -1,0 +1,192 @@
+{
+  "title": "Convert iPhone MOV Videos to MP4 — Free Online Converter",
+  "description": "Vidshift turns iPhone MOV videos into MP4 files with H.264 video and AAC audio, right in your browser. Free, no upload, no sign-up, playable preview before you download.",
+  "h1": "Convert iPhone MOV videos to MP4",
+  "heroText": "Your iPhone records in MOV, and plenty of apps, editors and Android phones still want MP4. Vidshift converts your MOV files to MP4 with H.264 video and AAC audio entirely in your browser. The file never leaves your device, there is no sign-up, and the free tool gives you a playable preview and the finished MP4 to download. For whole camera rolls, the paid plans add a batch queue that handles up to 100 files at once.",
+  "ctas": [
+    {
+      "label": "Convert a MOV now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans for batches",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-iphone-uses-mov",
+      "title": "Why iPhone videos are MOV files",
+      "body": "Apple saves every iPhone recording as a QuickTime MOV container. Inside it sits H.264 or HEVC video and an AAC audio track, so the footage itself is standard — the wrapper is what trips up other apps.",
+      "items": [
+        {
+          "title": "Windows and older editors",
+          "body": "Some Windows players and older editing tools open MP4 happily but choke on MOV, or drop the audio track when they do open it."
+        },
+        {
+          "title": "Sharing to other devices",
+          "body": "Android phones, smart TVs and many web apps list MP4 in their supported formats and stay quiet about MOV."
+        },
+        {
+          "title": "Uploading somewhere specific",
+          "body": "Most social platforms accept both, but some tools, forms and content libraries still ask for MP4 output only."
+        }
+      ]
+    },
+    {
+      "id": "what-the-converter-does",
+      "title": "What the converter does with your file",
+      "body": "Vidshift re-wraps your MOV into an MP4 container and transcodes the video to H.264 with AAC audio, the pair virtually every player and editor accepts. The whole job runs in your browser, so a long video converts without waiting on an upload first.",
+      "items": [
+        {
+          "title": "MP4 output",
+          "body": "You get one .mp4 file per video, H.264 video and AAC audio inside."
+        },
+        {
+          "title": "Playback test built in",
+          "body": "The result screen plays the converted file before you save it, so you confirm it works before you download MP4 files to your disk."
+        },
+        {
+          "title": "Nothing uploaded",
+          "body": "The conversion happens on your device. No file transfer, no waiting room, no copy of your video on anyone else's server."
+        }
+      ]
+    },
+    {
+      "id": "how-to-convert",
+      "title": "How to convert in three steps",
+      "body": "The whole process takes about a minute for a typical phone clip.",
+      "steps": [
+        {
+          "title": "Pick your MOV file",
+          "body": "Tap the converter and choose the video from your camera roll or desktop folder. Nothing is uploaded; the file stays where it is."
+        },
+        {
+          "title": "Let the browser convert it",
+          "body": "The tool transcodes the video to H.264 and the audio track to AAC. You watch progress; a short clip finishes in seconds."
+        },
+        {
+          "title": "Preview and save",
+          "body": "Play the result to run your own playback test, then download the MP4. Repeat for the next file, or move whole batches to a paid plan."
+        }
+      ]
+    },
+    {
+      "id": "hevc-note",
+      "title": "A note on iPhone recording settings",
+      "body": "Older iPhones can record in HEVC instead of H.264. Vidshift converts HEVC video to H.264 inside the MP4 output, so the download MP4 plays on apps and devices that reject HEVC.",
+      "image": {
+        "src": "/images/phone-wont-open.png",
+        "alt": "A phone video that will not open in a desktop player",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
+      }
+    },
+    {
+      "id": "when-you-need-more",
+      "title": "When a batch queue earns its keep",
+      "body": "One video at a time is fine for a clip or two. Emptying a camera roll of forty swim lessons is not. The paid plans raise the file size ceiling to 4 GB or 8 GB per file and run a batch queue of 20 or 100 files, so you queue the folder once and collect the MP4s at the end.",
+      "items": [
+        {
+          "title": "Regular",
+          "body": "Up to 20 files in the queue, files up to 4 GB."
+        },
+        {
+          "title": "Studio",
+          "body": "Up to 100 files in the queue, files up to 8 GB."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I convert an iPhone MOV video to MP4 for free?",
+      "answer": "Open the Vidshift converter, choose your MOV file, and the browser converts it to MP4 with H.264 video and AAC audio. You preview the result, then download the MP4. The free tool handles this one file at a time with no sign-up."
+    },
+    {
+      "question": "Will converting to MP4 reduce my video quality?",
+      "answer": "The video is re-encoded to H.264, the same codec most iPhones already record. At default settings the difference is not visible in normal playback; you can judge it yourself on the preview screen before you save anything."
+    },
+    {
+      "question": "Does my video get uploaded to a server?",
+      "answer": "No. The conversion runs in your browser on your own device. That is why there is no upload bar and no wait for a transfer to finish."
+    },
+    {
+      "question": "Why does my iPhone video not play on Windows or Android?",
+      "answer": "iPhone videos use the MOV container, and some players and apps only accept MP4. The footage inside is standard; converting the file to MP4 output makes it play where it did not."
+    },
+    {
+      "question": "What is the largest MOV file the free tool converts?",
+      "answer": "The free browser tool handles typical phone clips well. For files up to 4 GB per file and folders of many videos, the Regular and Studio plans raise both limits and add the batch queue."
+    },
+    {
+      "question": "Does the audio survive the conversion?",
+      "answer": "Yes. The audio track is converted to AAC, the standard MP4 audio codec, and the preview screen lets you confirm sound plays correctly before you download."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Convert iPhone MOV Videos to MP4 — Free Online Converter",
+        "url": "https://cliptomp4.app/convert-video-to-mp4/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I convert an iPhone MOV video to MP4 for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Vidshift converter, choose your MOV file, and the browser converts it to MP4 with H.264 video and AAC audio. You preview the result, then download the MP4. The free tool handles this one file at a time with no sign-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will converting to MP4 reduce my video quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The video is re-encoded to H.264, the same codec most iPhones already record. At default settings the difference is not visible in normal playback; you can judge it yourself on the preview screen before you save anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my video get uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The conversion runs in your browser on your own device. That is why there is no upload bar and no wait for a transfer to finish."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my iPhone video not play on Windows or Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iPhone videos use the MOV container, and some players and apps only accept MP4. The footage inside is standard; converting the file to MP4 output makes it play where it did not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the largest MOV file the free tool converts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free browser tool handles typical phone clips well. For files up to 4 GB per file and folders of many videos, the Regular and Studio plans raise both limits and add the batch queue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the audio survive the conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The audio track is converted to AAC, the standard MP4 audio codec, and the preview screen lets you confirm sound plays correctly before you download."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

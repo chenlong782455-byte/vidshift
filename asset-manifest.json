@@ -1,21 +1,13 @@
 {
   "available": [
+    "/images/desk-transfer-night.png",
+    "/images/hero-late-desk.png",
     "/images/mp4-scrub.png",
     "/images/phone-wont-open.png",
     "/images/playback-check.png",
     "/images/vision-manifest.json",
-    "/images/entities/input-mov.svg",
-    "/images/entities/input-mp4.svg",
-    "/images/entities/input-m4v.svg",
-    "/images/entities/input-webm.svg",
-    "/images/entities/input-refused.svg",
-    "/images/entities/fmt-mov.svg",
-    "/images/entities/fmt-mp4.svg",
-    "/images/entities/fmt-m4v.svg",
-    "/images/entities/fmt-webm.svg",
-    "/images/entities/cmp-files.svg",
+    "/images/entities/cmp-batch.svg",
     "/images/entities/cmp-size.svg",
-    "/images/entities/cmp-sessions.svg",
     "/images/entities/cmp-price.svg"
   ],
   "missing": []

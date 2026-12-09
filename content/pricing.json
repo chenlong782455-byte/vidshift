@@ -1,125 +1,105 @@
 {
-  "title": "Pricing – Vidshift",
-  "description": "Vidshift pricing: free browser conversion one file at a time, Regular and Studio for batches and bigger files. Monthly billing, cancel anytime.",
+  "title": "Pricing — Vidshift Plans for Batch MOV to MP4 Conversion",
+  "description": "Vidshift plans from $9.90 a month: batch queues of 20 or 100 MOV files, files up to 8 GB, the same in-browser H.264 and AAC conversion. Cancel anytime.",
   "h1": "Vidshift pricing",
-  "heroText": "Plans for people who convert more than the free tier covers: bigger files and batches at once. Every plan runs the same browser converter — you pay for volume, not for a different tool.",
+  "heroText": "The free converter handles one video at a time in your browser. These plans exist for folders of videos: a batch queue that works through your whole list and a bigger file size ceiling. Pick a plan, queue your files, come back for the MP4s.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Convert one free first",
       "href": "/",
-      "primary": true
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices in USD, billed monthly through the payment provider. Cancel anytime.",
+      "body": "",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. The browser converter, one file at a time, with the free file size limit. No account needed to convert."
+          "title": "Regular — for a full camera roll",
+          "body": "$9.90 per month, or $8.25 per month billed $99 yearly (save 17%). Batch queue of 20 files, files up to 4 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download."
         },
         {
-          "title": "Regular – $9.90/month",
-          "body": "Batches of up to 10 files at a time, files up to 1 GB each. For people who deliver videos every week."
-        },
-        {
-          "title": "Studio – $19.99/month",
-          "body": "Batches of up to 30 files at a time, files up to 2 GB each. For heavy schedules: whole shoots and client deliverables in one pass."
+          "title": "Studio — for daily volume",
+          "body": "$19.99 per month, or $16.66 per month billed $199.90 yearly (save 17%). Batch queue of 100 files, files up to 8 GB. Everything Regular includes, with the larger queue and ceiling."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference.",
+      "body": "Free covers one file at a time; the plans differ in queue size and file ceiling.",
       "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Free",
+          "Regular",
+          "Studio"
+        ],
         "rows": [
           {
             "cells": [
-              "Files at a time",
-              "1",
-              "10",
-              "30"
-            ]
+              "Batch queue",
+              "1 file",
+              "20 files"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "observedAt": "2026-12-01"
           },
           {
             "cells": [
-              "File size limit",
-              "200 MB",
-              "1 GB",
-              "2 GB"
-            ]
+              "Max file size",
+              "typical phone clips",
+              "4096 MB"
+            ],
+            "status": "working",
+            "recordKey": "cmp-size",
+            "observedAt": "2026-12-01"
           },
           {
             "cells": [
               "Price",
               "$0",
-              "$9.90/month",
-              "$19.99/month"
-            ]
-          },
-          {
-            "cells": [
-              "Billing",
-              "—",
-              "monthly",
-              "monthly"
-            ]
+              "$9.90/mo or $99/yr"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-01"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-01"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions below cover billing, cancelling and refunds."
+      "body": "The billing questions buyers ask before paying are answered below."
     }
   ],
   "faq": [
     {
-      "question": "How does billing work?",
-      "answer": "Plans bill monthly through the payment provider, in USD. You can cancel anytime; the plan stays active until the end of the month you paid for."
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from your account and the plan stops at the end of the period you have paid for. No cancellation fee."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, anytime. Cancelling stops the next charge; you keep access to the paid limits until the end of the period you have already paid for."
+      "question": "Do you offer refunds?",
+      "answer": "If a plan does not do what this page says it does, write to us through the contact form within 14 days of payment and we refund it."
     },
     {
-      "question": "Is there a yearly plan?",
-      "answer": "Not right now. Both paid plans bill monthly, and you can cancel before the next month renews."
+      "question": "Is there a free trial for the paid plans?",
+      "answer": "There is no trial, because there is nothing hidden to try: the converter itself is free, and the plans only raise the batch queue and file size limits."
     },
     {
-      "question": "What happens to my files after a conversion?",
-      "answer": "Nothing is kept. The conversion runs in your browser, the download is your copy, and closing the tab releases the file. The site never uploads your video."
-    },
-    {
-      "question": "A payment question I can't find here",
-      "answer": "Write to us through the form on the contact page with the date and amount of the charge, and we will answer as fast as we can."
+      "question": "Does the yearly plan renew automatically?",
+      "answer": "Yes, yearly plans renew once a year at the price shown on the card. You can cancel before the renewal date and nothing is charged."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Vidshift",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://cliptomp4.app/pricing/"
-          }
-        ]
-      }
-    ],
-    "description": "Vidshift pricing: free browser conversion one file at a time, Regular and Studio for batches and bigger files. Monthly billing, cancel anytime."
+    "@type": "WebPage",
+    "name": "Pricing — Vidshift Plans for Batch MOV to MP4 Conversion",
+    "url": "https://cliptomp4.app/pricing/"
   }
 }

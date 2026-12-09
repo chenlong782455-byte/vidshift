@@ -1,50 +1,35 @@
 {
   "title": "Privacy Policy — Vidshift",
-  "description": "Privacy Policy for Vidshift: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Vidshift. Practices change only after this page is updated.",
+  "description": "Vidshift converts videos in your browser. Your files are never uploaded. This page covers what the site does and does not collect.",
+  "h1": "Privacy policy",
+  "heroText": "The short version: your videos never leave your device, because the conversion runs in your browser.",
   "ctas": [],
   "sections": [
     {
-      "id": "stripe-payment-reference",
-      "title": "Stripe Payment Reference",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "files",
+      "title": "Your files",
+      "body": "Video conversion happens entirely in your browser. Your files are not uploaded to us or anyone else, and we could not see them if we tried."
     },
     {
-      "id": "cookieless-aggregate-counts",
-      "title": "Cookieless Aggregate Counts",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "data-we-collect",
+      "title": "What the site collects",
+      "body": "The site uses standard, privacy-respecting traffic measurement to know how many people visit. If you sign in for a paid plan, we store your email address and payment is handled by Stripe; we never see your card details. Messages you send through the contact form are kept only to answer them."
     },
     {
-      "id": "retention-and-deletion-contact",
-      "title": "Retention And Deletion Contact",
-      "body": "How long each kind of data is kept: none: Not retained by the site. Discarded when the tab releases the file; the download is the visitor's copy.; account/email: Until the visitor deletes the account or the service ends.; payment-reference: Subscription reference kept while the subscription can still be verified, then deleted with the account.; log: Host retention, not a site-side profile. Policy states the site does not sell or reuse these logs.; usage: Rolling aggregate window actually implemented; no per-person record.; usage: Until the visitor clears site data or signs out.. When that period ends, the data is deleted."
+      "id": "deletion",
+      "title": "Deleting your data",
+      "body": "Ask through the contact form and we delete your account and message history."
     },
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: none (source: browser file picker; purpose: Local single-file or paid local batch conversion of the visitor's own media. Bytes stay in browser memory and a worker; nothing is uploaded.; retention: Not retained by the site. Discarded when the tab releases the file; the download is the visitor's copy.; processor: first party, on device only; legal basis: not_applicable); account/email (source: form, auth; purpose: Identify a paid batch-queue account and restore its entitlement after sign-in. Not required for the free single-file conversion.; retention: Until the visitor deletes the account or the service ends.; processor: first party; legal basis: contract); payment-reference (source: processor; purpose: Confirm that a subscription is active so the local batch queue can unlock. Card numbers stay on the hosted checkout page.; retention: Subscription reference kept while the subscription can still be verified, then deleted with the account.; processor: Stripe; legal basis: contract); log (source: server; purpose: Static page delivery connection logs held by the host, not used by this site to profile visitors or to receive media.; retention: Host retention, not a site-side profile. Policy states the site does not sell or reuse these logs.; processor: Cloudflare; legal basis: not_applicable); usage (source: browser; purpose: Cookieless, identifier-free aggregate page and interaction counts. No device storage.; retention: Rolling aggregate window actually implemented; no per-person record.; processor: first party; legal basis: not_applicable); usage (source: browser; purpose: Paid batch queue progress stored locally so a refresh can resume. File names and media are not uploaded.; retention: Until the visitor clears site data or signs out.; processor: first party, on device only; legal basis: not_applicable). No personal data beyond what is listed here is collected."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes materially, we update this page and note the date."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-08"
+    "url": "https://cliptomp4.app/privacy/"
   }
 }

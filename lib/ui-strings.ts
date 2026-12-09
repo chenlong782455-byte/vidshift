@@ -1,118 +1,54 @@
-// Interface words written by the site's own code. Approved page copy remains in
-// content/*.json; tools receive these strings as props from their page.
-const en = {
-  skip: "Skip to content",
-  menuOpen: "Open navigation",
-  menuClose: "Close navigation",
-  toolRegion: "Video to MP4",
-  toolChoose: "Choose file",
-  toolChooseMore: "Choose videos",
-  toolAdd: "Add a video",
-  toolAddBatch: "Add videos",
-  toolStart: "Convert to MP4",
-  toolStartBatch: "Convert {count} videos to MP4",
-  toolNeedFile: "Choose a video first",
-  toolWorking: "Converting…",
-  toolCancel: "Cancel conversion",
-  toolAgain: "Convert another video",
-  toolAgainBatch: "Convert other videos",
-  toolDrop: "Drop MOV, MP4, M4V or WebM here",
-  toolOr: "or",
-  toolHint: "Converted privately on this device. Nothing is uploaded.",
-  toolOutputPromise: "You will get one MP4 with H.264 video and AAC audio. Nothing is uploaded.",
-  toolReencode: "Vidshift re-encodes the picture and sound; it does not merely rename the file.",
-  toolSelected: "Selected on this device",
-  toolFreeLimit: "Free: 1 video up to 200 MB.",
-  toolBatchLimit: "Paid plans allow larger batches on this device: Regular 10 videos at 1 GB, Studio 30 at 2 GB.",
-  toolLabel: "Video to MP4 converter",
-  toolCardTitle: "Convert video to MP4",
-  toolWorkingBatch: "%n videos converting…",
-  toolCancelled: "Conversion cancelled. Your original is unchanged; you can retry.",
-  toolPlanLine: "Need batches or bigger files?",
-  toolPlanLink: "See plans",
-  toolStepLoad: "Loading the local encoder",
-  toolStepRead: "Reading your video",
-  toolStepEncode: "Re-encoding to H.264 and AAC",
-  toolStepWrite: "Packaging the MP4",
-  toolElapsed: "Elapsed",
-  toolWorkingDetail: "Your tab is doing the work. You can keep using this page.",
-  toolReady: "MP4 ready to download",
-  toolReadyDetail: "The new file is MP4 with H.264 video and AAC audio. Check picture, sound and sync on the device that could not play the original.",
-  toolCheck: "Check picture, sound and sync on the other device before you send the file.",
-  toolDownload: "Download MP4",
-  toolMp3Start: "Convert all to MP3 (128 kbps)",
-  toolMp3Working: "Extracting audio…",
-  toolMp3Ready: "MP3 ready to download",
-  toolMp3Download: "Download MP3",
-  toolMp3StepEncode: "Extracting the audio track to MP3…",
-  mp3Label: "Video to MP3 extractor",
-  mp3CardTitle: "Convert video audio to MP3",
-  mp3Drop: "Drop a video with sound here",
-  mp3Hint: "The audio track is extracted to MP3 on this device. Nothing is uploaded.",
-  mp3NeedFile: "Choose a video first",
-  mp3StepWrite: "Writing the MP3",
-  mp3OutputPromise: "You will get one MP3 per video at 128 kbps. Nothing is uploaded.",
-  toolClear: "Clear",
-  toolPlay: "Play converted video",
-  toolPause: "Pause converted video",
-  toolSeek: "Playback position",
-  toolResultLabel: "Converted MP4 preview",
-  toolErrorType: "This file type is not supported. Choose MOV, MP4, M4V or WebM.",
-  toolErrorSize: "This file is larger than the 2 GB limit. Trim it or split it, then convert the parts.",
-  toolErrorCount: "The free plan converts one video at a time. Regular handles 10 per batch.",
-  toolErrorRead: "Vidshift could not read this file. It may be damaged or use an unsupported codec. You can retry with another file.",
-  toolErrorConvert: "The conversion did not finish. Your original is unchanged. You can retry.",
-  toolErrorCancelled: "Conversion cancelled. Your original is unchanged; you can retry.",
-  toolErrorQueue: "Your paid batch allowance could not be confirmed. Nothing was uploaded. Retry or contact support.",
-  toolRetry: "Retry conversion",
-  toolProgress: "Conversion progress",
-  toolFileProgress: "File {current} of {total}",
-  toolPlayingState: "Playing",
-  toolPausedState: "Paused",
-  toolSeconds: "{seconds}s",
-  toolMegabytes: "MB",
-  contactName: "Your name (optional)",
-  contactEmail: "Email for a reply",
-  contactMessage: "What do you need help with?",
-  contactSend: "Send message",
-  contactSending: "Sending…",
-  contactSent: "Your message was stored. We will reply to the email you provided.",
-  contactError: "The message could not be stored. Please try again.",
-  contactEmailInvalid: "Enter a valid email address.",
-  contactMessageShort: "Enter a message before sending.",
-  signInContinue: "",
-  signInChecking: "",
-  signInSignedIn: "",
-  signInCurrentPlan: "",
-  signInPortal: "",
-  signInOut: "",
-  signInFree: "",
-  priceMonthly: "Monthly",
-  priceAnnual: "Yearly",
-  pricePerMonth: "/ month",
-  priceFree: "Free, no sign-in",
-  priceBilledYearly: "billed ${amount} yearly",
-  priceSave: "save {percent}%",
-  priceMostPopular: "Most popular",
-  priceBuy: "Choose {plan}",
-  priceCurrent: "{plan} plan",
-  priceCompare: "Plan",
-  pricePerFile: "Per file, up to",
-  priceFiles: "Up to {count} file at a time",
-  priceFilesPlural: "Up to {count} files at a time",
-  priceBenefits: "Everything in Free, plus:",
-  paywallOfferButton: "Get Regular — $9.90/month",
-  paywallLimitTitle: "“{name}” is {size} — over the free plan's 200 MB limit",
-  paywallFreeLabel: "Free",
-  paywallPaidLabel: "Regular",
-  paywallLimitWorkaround: "Or trim the video under 200 MB and convert it for free.",
-  paywallResultTitle: "Your MP4 is converted — Regular lifts the limits",
-  paywallBulletBatch: "Batches of 10 videos instead of 1",
-  paywallBulletSize: "Files up to 1 GB instead of 200 MB",
-  paywallResultWorkaround: "Keep converting one video at a time for free.",
-} as const;
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, placeholders, progress and result
+// states, error messages and their fixes, aria-labels, the header's and the
+// footer's own words. A component never writes a sentence inline.
+//
+// How a page uses it: the page (a server component) knows its language
+// (the resolved locale's code, or siteConfig.language) and passes
+// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
+// renders `t.someKey`. This module imports nothing, so a client component
+// that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
-export type UiStrings = Record<keyof typeof en, string>;
-export function uiStringsFor(_language?: string): UiStrings {
-  return { ...en };
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
+};
+
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

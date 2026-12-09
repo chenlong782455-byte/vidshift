@@ -1,52 +1,36 @@
 {
-  "title": "About Vidshift – Free Browser-Based Video Converter",
-  "description": "Vidshift converts video to MP4 and audio to MP3 in your browser. Who runs it, how it works, and what it deliberately does not do.",
+  "title": "About Vidshift — Who Runs This Converter",
+  "description": "Vidshift is an independent converter site run by its owner. Files convert in your browser and never leave your device.",
   "h1": "About Vidshift",
-  "heroText": "Vidshift is an independent site run by its owner. It exists for one job: turning a video file on your device into an MP4 that plays everywhere, without uploading it.",
-  "ctas": [
-    {
-      "label": "Convert a video now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Vidshift is an independent site run by its owner, one person. It does one job: converting MOV videos, especially iPhone recordings, into MP4 files that play everywhere.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How a conversion works",
-      "body": "The tool reads one local MOV, MP4, M4V or WebM file and writes an H.264 and AAC MP4 for it, or a 128 kbps MP3 of its audio track. Everything happens in your browser: the source file is never uploaded to a server, so the speed you get is your device's speed and nothing of yours sits on ours."
+      "id": "what-it-does",
+      "title": "What it does",
+      "body": "The converter reads the video you choose, transcodes it to H.264 video and AAC audio inside an MP4 container, and hands back a preview and a download. Everything runs in your browser, so your files are never uploaded and never stored anywhere.",
+      "image": {
+        "src": "/images/mp4-scrub.png",
+        "alt": "A converted MP4 being scrubbed in a player",
+        "credit": "Vidshift illustration",
+        "sourceUrl": "https://cliptomp4.app/"
+      }
     },
     {
-      "id": "limits",
+      "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "Vidshift does not download videos from other websites, does not edit or trim footage, and does not run on a server farm to make conversions faster. It also does not accept AVI, MKV, FLV or WMV input."
+      "body": "It does not edit, trim or compress videos beyond the conversion, it does not host or share your files, and it does not see what you convert. There is no account for the free tool; paid plans exist only to lift the batch limits."
     },
     {
-      "id": "who",
+      "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "One person. Vidshift is an independent site run by its owner, with no company behind it, no outside investors and no data business. If something looks wrong, the contact form reaches the same person who built the converter."
+      "body": "One person, independently, with no company behind it and no name to put here. Questions go through the contact form and are read by the same person who built the tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Vidshift",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://cliptomp4.app/about/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "About Vidshift",
+    "url": "https://cliptomp4.app/about/"
   }
 }

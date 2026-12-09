@@ -1,39 +1,108 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T16:57:39.162Z",
+  "updatedAt": "2026-12-09T03:40:02.549Z",
   "assets": {
+    "/images/desk-transfer-night.png": {
+      "path": "/images/desk-transfer-night.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0a1618",
+        "#171918",
+        "#37261d",
+        "#231e1a",
+        "#482b1d"
+      ],
+      "contentDescription": "A desk at night lit by a lamp: hands hold a small USB adapter over a smartphone beside an open laptop showing a file interface; a mug and papers are on the desk.",
+      "subjectTags": [
+        "desk",
+        "night",
+        "phone",
+        "laptop",
+        "transfer",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T03:37:15.540Z",
+      "sourceEtag": "b72fa7feaa295266aaba1c2fac068ee2"
+    },
+    "/images/hero-late-desk.png": {
+      "path": "/images/hero-late-desk.png",
+      "width": 1248,
+      "height": 832,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0b1212",
+        "#141513",
+        "#040e11",
+        "#241a14",
+        "#1e201d"
+      ],
+      "contentDescription": "A man sits at a wooden desk in a dark room at night, typing on a laptop whose screen shows a circular progress indicator, illuminated by warm screen glow.",
+      "subjectTags": [
+        "laptop",
+        "night",
+        "desk",
+        "person",
+        "screen glow",
+        "working"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T03:40:02.549Z",
+      "sourceEtag": "aab1107f982d0ae47589ce64da0e65a3"
+    },
     "/images/mp4-scrub.png": {
       "path": "/images/mp4-scrub.png",
       "width": 1184,
       "height": 864,
       "orientation": "landscape",
       "dominantColors": [
-        "#0b1314",
-        "#161a19",
-        "#38281a",
-        "#593c23",
-        "#674322"
+        "#181716",
+        "#251d18",
+        "#091013",
+        "#28211c",
+        "#272625"
       ],
-      "contentDescription": "Close view of two hands using a laptop keyboard and trackpad in a dimly lit room; the dark screen shows a video clip with two silhouetted figures.",
+      "contentDescription": "A person's hands on a laptop keyboard in a dim, lamp-lit room; the laptop screen shows a video player with a play button and a seek bar over a dim video frame.",
       "subjectTags": [
         "laptop",
+        "video-player",
         "hands",
-        "video",
-        "dark",
-        "workspace"
+        "night",
+        "scrubbing",
+        "dim-room"
       ],
       "composition": "full-scene",
       "textDensity": "none",
-      "qualityScore": 72,
+      "qualityScore": 82,
       "suitableRoles": [
-        "atmospheric-background",
+        "hero-subject",
         "section-media",
-        "gallery-media"
+        "atmospheric-background"
       ],
       "usage": "page",
       "annotator": "vlm",
-      "annotatedAt": "2026-12-08T16:57:39.162Z",
-      "sourceEtag": "bd75b6970b928e8835c7c0fc6d3382ef"
+      "annotatedAt": "2026-12-09T03:37:15.540Z",
+      "sourceEtag": "f79d61edbe64f4f87c8d3aeb1149b05b"
     },
     "/images/phone-wont-open.png": {
       "path": "/images/phone-wont-open.png",
@@ -41,57 +110,24 @@
       "height": 864,
       "orientation": "landscape",
       "dominantColors": [
-        "#171411",
-        "#15120f",
-        "#241d16",
-        "#0e0e0d",
-        "#252018"
+        "#0a1515",
+        "#141b19",
+        "#1b211c",
+        "#1e2420",
+        "#373023"
       ],
-      "contentDescription": "A person in a hoodie, seen from behind and side, holding a smartphone displaying a bright screen with small colorful glitch-like bars; dim interior setting.",
+      "contentDescription": "A person in a dark hooded jacket stands on a wet cobblestone street at night, holding a phone with both hands; the glowing screen shows a blurred colorful image.",
       "subjectTags": [
-        "person",
-        "smartphone",
         "phone",
-        "screen",
-        "commuter"
+        "night",
+        "street",
+        "hooded-figure",
+        "cobblestone",
+        "glowing-screen"
       ],
       "composition": "full-scene",
       "textDensity": "none",
-      "qualityScore": 70,
-      "suitableRoles": [
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-08T05:22:02.637Z",
-      "sourceEtag": "f74ba939e8e5bbeaa9793c3602bcc574"
-    },
-    "/images/playback-check.png": {
-      "path": "/images/playback-check.png",
-      "width": 1184,
-      "height": 864,
-      "orientation": "landscape",
-      "dominantColors": [
-        "#181612",
-        "#070e0f",
-        "#16130e",
-        "#090f10",
-        "#0e1111"
-      ],
-      "contentDescription": "A family of four sits on a sofa viewed from behind, watching a wall-mounted TV showing a sunset over a river in a dim living room; one person holds a remote.",
-      "subjectTags": [
-        "family",
-        "sofa",
-        "tv",
-        "living-room",
-        "video",
-        "sunset"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 78,
+      "qualityScore": 84,
       "suitableRoles": [
         "hero-subject",
         "section-media",
@@ -99,11 +135,45 @@
       ],
       "usage": "page",
       "annotator": "vlm",
-      "annotatedAt": "2026-12-08T16:57:39.162Z",
-      "sourceEtag": "68ab991d428794f0d198a3080549fba6"
+      "annotatedAt": "2026-12-09T03:37:15.540Z",
+      "sourceEtag": "f691c1fac3623a00067297fec9e81884"
+    },
+    "/images/playback-check.png": {
+      "path": "/images/playback-check.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#14120c",
+        "#080c0c",
+        "#382615",
+        "#0d1413",
+        "#191813"
+      ],
+      "contentDescription": "A family sits on a sofa viewed from behind, watching a bright video playing on a wall-mounted TV in a dim living room; a mug and remote sit on the armrest.",
+      "subjectTags": [
+        "family",
+        "sofa",
+        "tv",
+        "living-room",
+        "video-playback",
+        "night"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T03:37:15.540Z",
+      "sourceEtag": "83e3ddfa8b6400cead9d512c8fd48e2d"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-08T16:57:39.162Z"
+    "lastVlmSuccessAt": "2026-12-09T03:40:02.549Z"
   }
 }
