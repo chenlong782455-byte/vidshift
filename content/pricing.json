@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Vidshift Plans for Batch MOV to MP4 Conversion",
-  "description": "Vidshift plans from $9.90 a month: batch queues of 20 or 100 MOV files, files up to 8 GB, the same in-browser H.264 and AAC conversion. Cancel anytime.",
+  "description": "Vidshift plans from $9.90 a month: batch queues of 10 or 30 MOV files, files up to 2 GB, the same in-browser H.264 and AAC conversion. Cancel anytime.",
   "h1": "Vidshift pricing",
   "heroText": "The free converter handles one video at a time in your browser. These plans exist for folders of videos: a batch queue that works through your whole list and a bigger file size ceiling. Pick a plan, queue your files, come back for the MP4s.",
   "ctas": [
@@ -18,11 +18,11 @@
       "items": [
         {
           "title": "Regular — for a full camera roll",
-          "body": "$9.90 per month, or $8.25 per month billed $99 yearly (save 17%). Batch queue of 20 files, files up to 4 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download."
+          "body": "$9.90 per month, or $99 billed yearly — $8.25 a month on the yearly plan. Batch queue of 10 files, files up to 1 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download."
         },
         {
           "title": "Studio — for daily volume",
-          "body": "$19.99 per month, or $16.66 per month billed $199.90 yearly (save 17%). Batch queue of 100 files, files up to 8 GB. Everything Regular includes, with the larger queue and ceiling."
+          "body": "$19.99 per month, or $199.90 billed yearly — $16.66 a month on the yearly plan. Batch queue of 30 files, files up to 2 GB. Everything Regular includes, with the larger queue and ceiling."
         }
       ]
     },
@@ -42,7 +42,8 @@
             "cells": [
               "Batch queue",
               "1 file",
-              "20 files"
+              "10 files",
+              "30 files"
             ],
             "status": "working",
             "recordKey": "cmp-batch",
@@ -51,8 +52,9 @@
           {
             "cells": [
               "Max file size",
-              "typical phone clips",
-              "4096 MB"
+              "200 MB",
+              "1 GB",
+              "2 GB"
             ],
             "status": "working",
             "recordKey": "cmp-size",
@@ -62,7 +64,8 @@
             "cells": [
               "Price",
               "$0",
-              "$9.90/mo or $99/yr"
+              "$9.90/mo · $99/yr",
+              "$19.99/mo · $199.90/yr"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -92,8 +95,8 @@
       "answer": "There is no trial, because there is nothing hidden to try: the converter itself is free, and the plans only raise the batch queue and file size limits."
     },
     {
-      "question": "Does the yearly plan renew automatically?",
-      "answer": "Yes, yearly plans renew once a year at the price shown on the card. You can cancel before the renewal date and nothing is charged."
+      "question": "Does the plan renew automatically?",
+      "answer": "Yes, monthly plans renew each month and yearly plans renew once a year, at the price shown on the card. You can cancel before a renewal date and nothing is charged."
     }
   ],
   "schema": {

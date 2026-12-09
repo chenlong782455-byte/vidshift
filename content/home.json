@@ -1,7 +1,7 @@
 {
   "title": "Vidshift — Convert MOV to MP4 in Your Browser, Free",
   "description": "Vidshift turns an iPhone MOV file into an MP4 with H.264 video and AAC audio right in your browser. No upload, no sign-up, free.",
-  "h1": "Convert MOV to MP4 in Your Browser",
+  "h1": "Convert MOV to MP4 in Your Browser with Vidshift",
   "heroText": "Your iPhone video won't open where you sent it. Vidshift converts a MOV file to an MP4 with H.264 video and AAC audio in a browser conversion that never uploads your file. Pick the video, wait a moment, download MP4. It's free, with no sign-up and no watermark.",
   "ctas": [
     {
@@ -38,7 +38,7 @@
     {
       "id": "supported-inputs",
       "title": "Files it reads",
-      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V, MKV and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion uses hardware encoding where your browser offers it, so it draws less power and finishes sooner. File size is bounded by your device's memory rather than a server limit, so very large recordings convert best in Chrome or Edge on a desktop.",
+      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V, MKV and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion runs on an in-browser WebAssembly encoder, so it works the same on any operating system. The free tool converts one file at a time up to 200 MB — the tool shows the limit next to the drop zone. If your file is over the limit, the tool tells you right away instead of failing mid-way.",
       "image": {
         "src": "/images/mp4-scrub.png",
         "alt": "A converted MP4 being scrubbed through in a video player",

@@ -14,6 +14,12 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
 
+  if (path === "/api/auth/config" && request.method === "GET") {
+    // Free-first launch: sign-in is not configured yet. The page's AccountArea
+    // reads sign_in_ready and shows the signed-out state.
+    return json({ sign_in_ready: false });
+  }
+
   if (path.startsWith("/api/a") || path.startsWith("/api/p")) {
     return json({ error: "not_open", reason: "free_first" }, 404);
   }

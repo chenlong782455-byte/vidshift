@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-late-desk.png": {
+    "src": "/images/derived/share/hero-late-desk.2106210c.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "2106210c489a4d455544b535ba1dc256c9cc41181078c762379f429819b92e54"
+  }
+}
