@@ -87,6 +87,7 @@ body { min-height: 100vh; margin: 0; }
 * { box-sizing: border-box; }
 h1, h2, h3 { font-family: "Gabarito", "Hanken Grotesk", sans-serif; font-weight: 700; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 a { color: var(--secondary); }
 :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 
@@ -115,7 +116,13 @@ a { color: var(--secondary); }
 }
 .brand svg { display: block; }
 .nav .links { display: flex; gap: 28px; margin-left: auto; align-items: center; }
+.brand-logo { width: 24px; height: 24px; display: block; }
 .nav .links a { color: var(--text-dim); text-decoration: none; font-size: 16px; padding: 8px 2px; }
+.nav .links a.header-cta {
+  background: var(--accent); color: var(--accent-ink); font-weight: 600;
+  border-radius: 999px; padding: 8px 18px; text-decoration: none;
+}
+.nav .links a.header-cta:hover { color: var(--accent-ink); filter: brightness(1.06); }
 .nav .links a:hover { color: var(--text); }
 .nav .links a[aria-current="page"] { color: var(--text); }
 .nav .signin { color: var(--text); border: 2px solid var(--line); border-radius: var(--radius); padding: 6px 16px; }
@@ -125,8 +132,9 @@ a { color: var(--secondary); }
 
 /* Phone: one short row + menu drawer */
 .phone-menu { display: none; }
+.phone-menu[hidden] { display: none; }
 @media (max-width: 900px) {
-  .wrap { padding: 0 18px; }
+  .wrap, .container { padding: 0 18px; }
   .nav .links a:not(.nav-keep) { display: none; }
   .nav .menu-toggle {
     display: inline-flex; align-items: center; justify-content: center;
@@ -147,11 +155,13 @@ a { color: var(--secondary); }
 }
 
 /* Hero */
-.hero-band { position: relative; }
-.hero-band .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
-.hero-band .wrap { position: relative; }
-.page h1 {
-  font-size: 52px; line-height: 1.1; letter-spacing: -0.01em;
+.hero-figure { margin: 48px 0 0; }
+.hero-figure img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  max-height: 420px; object-fit: cover;
+}
+.hero-figure figcaption { color: var(--text-dim); font-size: 14px; margin-top: 8px; }
+.page h1 {  font-size: 52px; line-height: 1.1; letter-spacing: -0.01em;
   max-width: 20ch; padding-top: 44px; margin: 0; text-wrap: balance;
 }
 .lede { color: var(--text-dim); max-width: 62ch; margin-top: 14px; font-size: 19px; text-wrap: pretty; }
@@ -160,7 +170,7 @@ a { color: var(--secondary); }
 .bench {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   margin-top: 34px; padding: 28px;
-  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch;
 }
 .drop {
   border: 2px dashed var(--line); border-radius: var(--radius); background: var(--background);
@@ -175,9 +185,11 @@ a { color: var(--secondary); }
 .drop strong { font-family: "Gabarito", sans-serif; font-size: 20px; }
 .drop span { color: var(--text-dim); font-size: 15px; }
 .choose {
-  margin-top: 6px; background: none; border: none; color: var(--secondary);
-  text-decoration: underline; cursor: pointer; font: inherit; font-size: 15px; padding: 8px;
+  margin-top: 6px; background: var(--surface-2); border: 1px solid var(--line);
+  color: var(--text); cursor: pointer; font: inherit; font-size: 15px;
+  padding: 10px 18px; min-height: 40px; border-radius: var(--radius);
 }
+.choose:hover { border-color: var(--secondary); }
 .file-chip {
   display: flex; align-items: center; gap: 10px; background: var(--surface-2);
   border-radius: var(--radius); padding: 10px 16px; font-size: 15px; text-align: left;
@@ -192,7 +204,8 @@ a { color: var(--secondary); }
 }
 .file-list li span:first-child { word-break: break-all; }
 .file-list li span:last-child { color: var(--text-dim); white-space: nowrap; }
-.action-col { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.action-col { display: flex; flex-direction: column; gap: 14px; }
+.bench .btn-primary { width: 100%; }
 
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
@@ -336,6 +349,7 @@ section.below td { color: var(--text-dim); }
 }
 @media (max-width: 900px) {
   .page h1 { font-size: 36px; padding-top: 28px; }
+  .nav .links a.header-cta { display: none; }
   .bench { grid-template-columns: 1fr; padding: 18px; }
   .slate { grid-template-columns: 1fr; }
   .action-col { flex-direction: column; }

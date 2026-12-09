@@ -19,26 +19,26 @@
     {
       "id": "converter",
       "title": "The converter",
-      "body": "The tool sits at the top of this page. Drop in one video, and it returns a finished MP4 you can play and download.",
+      "body": "The tool sits at the top of this page. Drop in a video or pick one from your folder, press Convert, and it returns a finished MP4 you can play and download — you can also queue several files in one go.",
       "items": [
         {
           "title": "What you give it",
-          "body": "One video file from your device. Nothing is uploaded; the work happens in your browser."
+          "body": "Video files from your device — MOV, MP4, M4V or WebM. Nothing is uploaded; the work happens in your browser."
         },
         {
           "title": "What you get",
-          "body": "An MP4 with H.264 video and AAC audio, a preview to check it, and a download button."
+          "body": "An MP4 with H.264 video and AAC audio, a playable preview with its own seek bar, and a download button per file."
         },
         {
           "title": "How long it takes",
-          "body": "A short clip finishes in under a minute on most laptops. Longer files take longer, and you can keep the tab open while it works."
+          "body": "A short clip finishes in under a minute on most laptops. The tool shows which stage it is on — read, encode, write — with a progress bar, an elapsed timer and a Cancel button."
         }
       ]
     },
     {
       "id": "supported-inputs",
       "title": "Files it reads",
-      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V, MKV and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion runs on an in-browser WebAssembly encoder, so it works the same on any operating system. The free tool converts one file at a time up to 200 MB — the tool shows the limit next to the drop zone. If your file is over the limit, the tool tells you right away instead of failing mid-way.",
+      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion runs on an in-browser WebAssembly encoder, so it works the same on any operating system. The free tool is sized for one video up to 200 MB — the limit is shown next to the drop zone, and if a file is over it the tool tells you right away instead of failing mid-way.",
       "image": {
         "src": "/images/mp4-scrub.png",
         "alt": "A converted MP4 being scrubbed through in a video player",
@@ -49,7 +49,7 @@
     {
       "id": "verify-playback",
       "title": "Check it before you send it",
-      "body": "A converted file that plays on your machine but not on the recipient's hasn't solved anything. Vidshift shows a playable preview of the MP4 before you download it, so you can confirm the picture and audio track are intact. The browser conversion runs locally through [an open-source video conversion project](https://github.com/ffmpegwasm/ffmpeg.wasm), and H.264-in-MP4 is the format Windows, Android and web players are built around, which is why the result opens where the original MOV was refused. For a full playback test, send the downloaded file to the target device before you delete the original.",
+      "body": "A converted file that plays on your machine but not on the recipient's hasn't solved anything. The result screen shows a playable preview of each finished MP4, with play/pause and a seek bar, so you can confirm the picture and audio track are intact before you download. The browser conversion runs locally through [an open-source video conversion project](https://github.com/ffmpegwasm/ffmpeg.wasm), and H.264-in-MP4 is the format Windows, Android and web players are built around, which is why the result opens where the original MOV was refused. For a full playback test, send the downloaded file to the target device before you delete the original.",
       "image": {
         "src": "/images/playback-check.png",
         "alt": "The same video playing on a laptop and a phone after conversion",
@@ -60,7 +60,7 @@
     {
       "id": "example-and-limits",
       "title": "A worked example",
-      "body": "An iPhone records a two-minute clip as an HEVC MOV. It plays on the phone, but a Windows colleague sees a black rectangle. Drop the file into Vidshift, wait while it converts, play the preview, download MP4, and the colleague's player opens it with sound. Limits to know: the free tool converts one file at a time, with no watermark. If you regularly convert whole folders, the paid plans add a batch queue and larger files. Phone browsers can run out of memory on long recordings; a desktop browser handles them best.",
+      "body": "An iPhone records a two-minute clip as an HEVC MOV. It plays on the phone, but a Windows colleague sees a black rectangle. Drop the file into Vidshift, wait while the progress bar moves through read, encode and write, play the preview, download MP4, and the colleague's player opens it with sound. Want to see the loop without your own file first? The tool carries a sample clip — the Big Buck Bunny trailer (© Blender Foundation, CC-BY 3.0) — one press converts it end to end. The free tier is sized for a single video up to 200 MB; the tool tells you when a second file or a bigger one goes past it. If you regularly convert whole folders, the paid plans raise the queue to 10 files at 1 GB (Regular) and 30 files at 2 GB (Studio). Phone browsers can run out of memory on long recordings; a desktop browser handles them best.",
       "image": {
         "src": "/images/phone-wont-open.png",
         "alt": "An iPhone clip that a Windows laptop refuses to open",
@@ -87,6 +87,10 @@
     {
       "question": "Will the quality change?",
       "answer": "The video is re-encoded to H.264 and the audio track to AAC, the same formats iPhones use by default. At these settings most clips look and sound the same as the original, and the preview on the result lets you check before you download."
+    },
+    {
+      "question": "Can I convert more than one video at once?",
+      "answer": "You can queue several files in one run, and the free tier is sized for one video up to 200 MB at a time — the tool tells you when a file goes past that. For a standing batch queue of 10 files at 1 GB each (Regular) or 30 files at 2 GB (Studio), see the pricing page."
     },
     {
       "question": "Why not just rename MOV to MP4?",
