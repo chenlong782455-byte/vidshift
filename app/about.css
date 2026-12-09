@@ -1,0 +1,223 @@
+/* About page only. Other pages do not import this file. */
+
+.about-page {
+  --about-ink: var(--text, #eae4d6);
+  --about-dim: var(--text-dim, #aab6b0);
+  --about-line: var(--line, #3d5a5e);
+  --about-card: var(--surface, #132124);
+  --about-card-2: var(--surface-2, #1a2e31);
+}
+
+.about-hero {
+  padding: 48px 0 28px;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.about-kicker {
+  margin: 0 0 10px;
+  color: var(--accent, #e6c229);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-page h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading, Gabarito, sans-serif);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.about-page .lede {
+  max-width: 42ch;
+  color: var(--about-dim);
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: center;
+  margin: 22px 0 0;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--accent, #e6c229);
+  color: var(--accent-ink, #1a1208);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-btn:hover {
+  filter: brightness(1.06);
+}
+
+.about-link {
+  color: var(--accent, #e6c229);
+  font-weight: 650;
+}
+
+.about-figure {
+  margin: 0;
+}
+
+.about-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--about-line);
+  object-fit: cover;
+}
+
+.about-figure figcaption {
+  margin-top: 8px;
+  color: var(--about-dim);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.about-body {
+  padding-bottom: 64px;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.about-card,
+.about-block {
+  background: var(--about-card);
+  border: 1px solid var(--about-line);
+  border-radius: 12px;
+  padding: 22px 22px 8px;
+}
+
+.about-card-not {
+  background: var(--about-card-2);
+}
+
+.about-inline {
+  margin: 0 0 14px;
+}
+
+.about-inline img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--about-line);
+}
+
+.about-inline figcaption,
+.about-inline a {
+  margin-top: 6px;
+  color: var(--about-dim);
+  font-size: 13px;
+}
+
+.about-page h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-heading, Gabarito, sans-serif);
+  font-size: 26px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.about-card p,
+.about-block p {
+  max-width: 68ch;
+  color: var(--about-ink);
+  font-size: 16.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.about-points {
+  list-style: none;
+  margin: 8px 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.about-points li {
+  padding-top: 12px;
+  border-top: 1px solid var(--about-line);
+}
+
+.about-points strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent, #e6c229);
+  font-size: 15px;
+}
+
+.about-points p {
+  margin: 0;
+  color: var(--about-dim);
+  font-size: 15px;
+}
+
+.about-block {
+  margin-top: 18px;
+  padding-bottom: 14px;
+}
+
+.about-close {
+  margin-top: 28px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--about-line);
+}
+
+.about-close p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.about-close a {
+  color: var(--accent, #e6c229);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .about-hero {
+    padding-top: 28px;
+  }
+
+  .about-hero-grid,
+  .about-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-figure {
+    order: -1;
+  }
+
+  .about-card,
+  .about-block {
+    padding: 18px 16px 6px;
+  }
+}

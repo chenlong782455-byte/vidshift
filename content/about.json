@@ -2,35 +2,86 @@
   "title": "About Vidshift — Who Runs This Converter",
   "description": "Vidshift is an independent converter site run by its owner. Files convert in your browser and never leave your device.",
   "h1": "About Vidshift",
-  "heroText": "Vidshift is an independent site run by its owner, one person. It does one job: converting MOV videos, especially iPhone recordings, into MP4 files that play everywhere.",
+  "heroText": "Vidshift is an independent site run by its owner, one person. It does one job: converting MOV videos, especially iPhone recordings, into MP4 files that play everywhere.\n\nQuestions go to that same person through the [contact form](/contact/).",
   "ctas": [],
   "sections": [
     {
       "id": "what-it-does",
       "title": "What it does",
-      "body": "The converter reads the video you choose, transcodes it to H.264 video and AAC audio inside an MP4 container, and hands back a preview and a download. Everything runs in your browser, so your files are never uploaded and never stored anywhere.",
+      "body": "The converter reads the video you choose, transcodes it to H.264 video and AAC audio inside an MP4 container, and hands back a preview and a download. Everything runs in your browser, so your files are never uploaded and never stored anywhere.\n\nThe encoder is an open-source WebAssembly build. Disconnect the network after the page loads and the conversion still finishes. The preview and its seek bar let you check picture and sound before you download.",
       "image": {
         "src": "/images/mp4-scrub.png",
         "alt": "A converted MP4 being scrubbed in a player",
         "credit": "Vidshift illustration",
-        "sourceUrl": "https://cliptomp4.app/"
-      }
+        "sourceUrl": "/"
+      },
+      "items": [
+        {
+          "title": "In the browser",
+          "body": "The conversion runs on your machine. Nothing is uploaded, and the file is never stored on a server."
+        },
+        {
+          "title": "A file you can send",
+          "body": "The result is an MP4 that Windows, Android and web players expect, with a preview and a seek bar so you can check it first."
+        },
+        {
+          "title": "Free to start",
+          "body": "One video up to 200 MB needs no account and no watermark. Larger queues, when they are offered, only raise how many files you can line up."
+        }
+      ]
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "It does not edit, trim or compress videos beyond the conversion, it does not host or share your files, and it does not see what you convert. There is no account for the free tool; paid plans exist only to lift the batch limits."
+      "body": "It does not edit, trim or compress videos beyond the conversion, it does not host or share your files, and it does not see what you convert. There is no account for the free tool; paid plans exist only to lift the batch limits.\n\nThere is no timeline, no trim, and no effect stack. If the clip needs cutting, that happens in another app before you drop it here. There is no library of your videos, and no link you can send someone else to fetch the result.",
+      "items": [
+        {
+          "title": "Not an editor",
+          "body": "Convert only. Cutting, grading and effects belong in another app."
+        },
+        {
+          "title": "Not a cloud locker",
+          "body": "No upload, no stored library, and no share link. The download stays on your device."
+        },
+        {
+          "title": "Not another product's desk",
+          "body": "Account, login and billing questions for other converter sites do not belong here."
+        }
+      ]
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "One person, independently, with no company behind it and no name to put here. Questions go through the contact form and are read by the same person who built the tool."
+      "body": "One person, independently, with no company behind it and no name to put here. Questions go through the contact form and are read by the same person who built the tool.\n\nWrite there about a file that will not convert, a playback problem, or a question about the site."
+    },
+    {
+      "id": "not-vidshift-io",
+      "title": "Not VidShift.io",
+      "body": "This site is an independent, unofficial converter. It is not affiliated with, endorsed by, or a substitute for VidShift.io, and it does not offer that product's login, account recovery or support. If you searched for VidShift.io, this is a different site with a similar name. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "device-test",
+      "title": "Tested on the device that will play it",
+      "body": "A file that plays on the machine that converted it can still fail on the phone or computer it was meant for. The preview on the result screen is a check, not a promise. Send the downloaded MP4 to the target device and play it there before you delete the original. That device test is the only playback proof the site stands behind."
+    },
+    {
+      "id": "how-it-was-built",
+      "title": "How this site was written",
+      "body": "Parts of this site's copy and code were drafted with AI assistance and then reviewed and edited by the owner before they were published. The converter itself is a published WebAssembly build of an open-source encoder, not a model that invents a video. If a sentence on the site is wrong, the contact form is the way to say so."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "AboutPage",
     "name": "About Vidshift",
-    "url": "https://cliptomp4.app/about/"
-  }
+    "description": "Vidshift is an independent converter site run by its owner. Files convert in your browser and never leave your device."
+  },
+  "assetCredits": [
+    {
+      "src": "/images/mp4-scrub.png",
+      "credit": "Vidshift illustration",
+      "sourceUrl": "/",
+      "license": "ai-image-generated"
+    }
+  ]
 }
