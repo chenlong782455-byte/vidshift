@@ -1,0 +1,49 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{ "request": { "method": "GET" } }],
+      "responseKeys": ["ok"]
+    },
+    {
+      "path": "/api/auth/config",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{ "request": { "method": "GET" } }],
+      "responseKeys": ["sign_in_ready"]
+    },
+    {
+      "path": "/api/_site/contact",
+      "method": "POST",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "body": { "name": "QA Probe", "email": "qa@example.com", "message": "Checking the contact form stores a message." }
+          }
+        }
+      ],
+      "responseKeys": ["ok", "stored", "id"]
+    },
+    {
+      "path": "/api/_site/events",
+      "method": "POST",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "body": { "name": "qa_probe", "props": { "source": "backend-smoke" } }
+          }
+        }
+      ],
+      "responseKeys": ["ok", "stored", "id"]
+    }
+  ]
+}
