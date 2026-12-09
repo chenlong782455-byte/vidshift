@@ -931,12 +931,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1162,5 +1156,21 @@
       ]
     }
   ],
-  "footerNote": "Vidshift is an independent site run by its owner and is not affiliated with VidShift.io or any other converter service. Your videos never leave your device."
+  "footerNote": "Vidshift is an independent site run by its owner and is not affiliated with VidShift.io or any other converter service. Your videos never leave your device.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-SY6R4EFD9S",
+    "clarity": "zpmklvu4r4",
+    "cloudflare": "8fa90289e0344bf293933835c5084262",
+    "gtm": "GTM-TSJKZK78",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "cliptomp4.app"
+    }
+  }
 }
