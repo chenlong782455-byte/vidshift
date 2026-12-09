@@ -201,6 +201,16 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics measurement tags (public identifiers). Each vendor's
+   *  tag is loaded only when its key is here; Shipsite keeps the values current
+   *  from the owner's settings, so an id change never needs a code change. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
