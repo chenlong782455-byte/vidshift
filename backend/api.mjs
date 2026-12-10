@@ -65,10 +65,13 @@ export async function handleApi(request, env) {
     try { props = JSON.stringify(body?.props ?? {}); } catch { props = "{}"; }
     if (props.length > 4000) props = "{}";
     const id = "evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
+    // The visit id the page sent (owner-accounts.md: sid is the page's, never minted here).
+    const sidRaw = typeof body?.sid === "string" ? body.sid.trim() : "";
+    const sid = /^[A-Za-z0-9_-]{1,64}$/.test(sidRaw) ? sidRaw : "";
     try {
       const receipt = await env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
-      ).bind(id, name, p, props, new Date().toISOString()).run();
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+      ).bind(id, name, p, props, new Date().toISOString(), sid).run();
       if (!receipt.success) throw new Error("store_failed");
       // Keep the table bounded: rows older than 90 days go on every write.
       await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")

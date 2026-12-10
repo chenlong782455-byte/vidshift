@@ -8,12 +8,6 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
 import { track } from "@/lib/events";
 
-// Refund and cancel terms, stated beside the price. These are the terms already
-// published on /terms/ — not a stronger promise, and not "cancel anytime" without
-// a billing portal. Paid plans are not on sale yet (free-first launch).
-const REFUND_LINE =
-  "Not on sale yet. When billing opens: cancel from your account before the next renewal and no further charge is made; what you already paid for stays until that period ends. A full refund of a charge is available within 14 days if that charge's allowance was unused. Ask through the contact page. A period already used is not refunded, except where the law requires it.";
-
 type Proof = { results: number | null };
 
 function useWeekResults(): Proof {
@@ -85,7 +79,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <span className="price-term">{paid ? "/month, billed monthly" : "/mo — free forever"}</span>
                     </p>
                     <p className="refund-line" data-refund-terms={id}>
-                      {paid ? REFUND_LINE : "Free stays free. No card, no account, nothing to cancel or refund."}
+                      {paid
+                        ? "Not on sale yet. Cancel and refund terms are in the note under these cards and on the terms page."
+                        : "Free stays free. No card, no account, nothing to cancel or refund."}
                     </p>
                     <p className="tier-blurb">{BLURBS[id]}</p>
                     <ul className="tier-list">
@@ -95,7 +91,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <li>
                         Up to <strong>{formatBytes(p.size)}</strong> per file
                       </li>
-                      <li>H.264 + AAC MP4, playable preview</li>
                       {paid ? <li>Batch queue runs without sign-in prompts</li> : <li>No account needed</li>}
                     </ul>
                     {paid ? (
@@ -115,7 +110,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               })}
             </div>
             <p className="price-smallprint">
-              Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. When billing opens, cancel from your account before the next renewal and no further charge is made. Refund terms sit beside each price and on the terms page.
+              Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. Cancel and refund terms sit beside each price and on the terms page.
             </p>
           </section>
 
