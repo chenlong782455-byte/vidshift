@@ -130,6 +130,13 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       setResults(next);
       setPhase("done");
       track("task_complete", { tool: "mov-to-mp4", ms: Date.now() - started });
+      // The file is ready to take: record the export here, not only on the
+      // link's click. A download the browser starts from the href (or a
+      // middle-click that never fires onClick) still has to land in
+      // shipsite_events, which is how QA reads the funnel.
+      for (const r of next) {
+        track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+      }
       setReviewConsent(false);
       setReviewSent(false);
     track("tool_job", {
@@ -371,7 +378,19 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
                   <p className="check">{t.toolReady}</p>
                 </div>
-                <a className="btn-dl" href={r.url} download={r.name}>{t.toolDownload}</a>
+                <a
+                  className="btn-dl"
+                  href={r.url}
+                  download={r.name}
+                  onClick={() => {
+                    // A second export row when the visitor actually takes the file.
+                    // The first was written when the file became ready, so a
+                    // download that never fires this click is still recorded.
+                    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+                  }}
+                >
+                  {t.toolDownload}
+                </a>
               </div>
               <div className="preview">
                 <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />

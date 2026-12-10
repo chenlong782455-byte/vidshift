@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Regular — for a full camera roll",
-          "body": "$9.90 per month, billed monthly. Batch queue of 10 files, files up to 1 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download. Cancel from your account before the next renewal and no further charge is made. A full refund of a charge is available within 14 days if that charge's allowance was unused."
+          "body": "$9.90 per month, billed monthly. Batch queue of 10 files, files up to 1 GB. Same in-browser conversion, with a playback test before download. Cancel terms are under the cards and on the terms page."
         },
         {
           "title": "Studio — for daily volume",
@@ -84,7 +84,7 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "When billing is open, cancel from your account before the next renewal and no further charge is made. What you already paid for stays until that period ends. There is no cancellation fee. Paid plans are not on sale yet."
+      "answer": "Cancel from your account while billing is open. What you already paid for stays until that period ends. There is no cancellation fee. Paid plans are not on sale yet."
     },
     {
       "question": "Do you offer refunds?",
@@ -96,7 +96,7 @@
     },
     {
       "question": "Does the plan renew automatically?",
-      "answer": "When billing is open, a monthly plan renews each month at the price shown on the card. Cancel from your account before a renewal date and nothing further is charged."
+      "answer": "A monthly plan renews each month at the price shown on the card while billing is open. Cancel before a renewal date and nothing further is charged."
     }
   ],
   "schema": {

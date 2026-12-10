@@ -2,8 +2,9 @@
 // goes three ways: (1) pushed onto window.__shipsiteEvents, (2) to the analytics
 // platforms the page loads, in production only, and (3) POSTed to the site's own
 // Worker route /api/_site/events, which keeps it in D1 (table shipsite_events).
-// This site measures in the "aggregate" mode: every event is an anonymous
-// count — no sid, nothing kept in the browser to measure with.
+// Aggregate mode: nothing is kept in the browser to measure with. The visit id
+// lives only in this page's memory and is sent with each event so the Worker
+// can store it as sid (owner-accounts.md).
 
 export type EventProps = Record<string, string | number | boolean | undefined>;
 
@@ -26,6 +27,17 @@ function analytics(name: string, props: EventProps): void {
   }
 }
 
+function visitId(): string {
+  // Minted once per page load, never written to storage: the page's own id.
+  const w = window as unknown as { __vidshiftSid?: string };
+  if (!w.__vidshiftSid) {
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    w.__vidshiftSid = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  return w.__vidshiftSid;
+}
+
 export function track(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
   const path = location.pathname;
@@ -36,7 +48,7 @@ export function track(name: string, props: EventProps = {}): void {
     // never disturb the visitor
   }
   analytics(name, props);
-  const body = JSON.stringify({ name, path, props });
+  const body = JSON.stringify({ name, path, props, sid: visitId() });
   try {
     const url = "/api/_site/events";
     if (navigator.sendBeacon) {

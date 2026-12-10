@@ -564,31 +564,6 @@
         ]
       }
     },
-    "/sign-in/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "why-sign-in"
-          },
-          {
-            "type": "prose",
-            "source": "questions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/about/": {
       "root": {
         "type": "shell",
