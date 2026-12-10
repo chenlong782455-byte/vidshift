@@ -122,9 +122,14 @@ a { color: var(--secondary); }
   background: var(--accent); color: var(--accent-ink); font-weight: 600;
   border-radius: 999px; padding: 8px 18px; text-decoration: none;
 }
-.nav .links a.header-cta:hover { color: var(--accent-ink); filter: brightness(1.06); }
-.nav .links a:hover { color: var(--text); }
-.nav .links a[aria-current="page"] { color: var(--text); }
+.nav .links a.header-cta:hover,
+.nav .links a.header-cta:focus,
+.nav .links a.header-cta[aria-current="page"] {
+  color: var(--accent-ink); background: var(--accent);
+}
+.nav .links a.header-cta:hover { filter: brightness(1.06); }
+.nav .links a:not(.header-cta):hover { color: var(--text); }
+.nav .links a:not(.header-cta)[aria-current="page"] { color: var(--text); }
 .nav .signin { color: var(--text); border: 2px solid var(--line); border-radius: var(--radius); padding: 6px 16px; }
 .nav .signin:hover { border-color: var(--secondary); color: var(--text); }
 .nav .account-slot { margin-left: 8px; display: flex; align-items: center; }
