@@ -5,10 +5,35 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
-import { PLANS, PLAN_ORDER, money, monthlyEquivalent, formatBytes } from "@/lib/plans";
+import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
 import { track } from "@/lib/events";
 
-type Billing = "monthly" | "yearly";
+// Refund and cancel terms, stated beside the price. These are the terms already
+// published on /terms/ — not a stronger promise, and not "cancel anytime" without
+// a billing portal. Paid plans are not on sale yet (free-first launch).
+const REFUND_LINE =
+  "Not on sale yet. When billing opens: cancel from your account before the next renewal and no further charge is made; what you already paid for stays until that period ends. A full refund of a charge is available within 14 days if that charge's allowance was unused. Ask through the contact page. A period already used is not refunded, except where the law requires it.";
+
+type Proof = { results: number | null };
+
+function useWeekResults(): Proof {
+  const [results, setResults] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/conversion-proof", { headers: { accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (!live || !body) return;
+        const block = body.blocks?.results;
+        const count = Number.isInteger(block?.count) ? block.count : body.results;
+        // Only a count the endpoint itself computed. Never invent a zero when the route fails.
+        if (Number.isInteger(count) && count >= 0) setResults(count);
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return { results };
+}
 
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
@@ -18,7 +43,7 @@ const BLURBS: Record<string, string> = {
 
 export default function PricingPage({ content }: NativeRouteProps) {
   const free = PLANS.free;
-  const [billing, setBilling] = useState<Billing>("monthly");
+  const proof = useWeekResults();
   // The funnel's price_view: the pricing page has rendered its tier prices.
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
   return (
@@ -33,51 +58,35 @@ export default function PricingPage({ content }: NativeRouteProps) {
         </section>
 
         <div className="container prose-stack">
+          <section className="proof-wrap" aria-labelledby="week-results-heading" data-week-results={proof.results === null ? "pending" : String(proof.results)}>
+            <h2 id="week-results-heading">This week on Vidshift</h2>
+            {proof.results === null ? (
+              <p className="proof-pending">Checking the last 7 days…</p>
+            ) : (
+              <p className="proof-count">
+                <strong>{proof.results}</strong>
+                <span> {proof.results === 1 ? "file" : "files"} converted in the last 7 days. This is the count stored by the converter, not an estimate.</span>
+              </p>
+            )}
+            <p className="proof-note">No reviews are shown until someone who converted opts in to share one. Nothing here is invented.</p>
+          </section>
+
           <section className="tier-grid-wrap">
-            <div className="billing-toggle" role="group" aria-label="Billing period">
-              <button
-                type="button"
-                className={billing === "monthly" ? "billing-btn is-on" : "billing-btn"}
-                aria-pressed={billing === "monthly"}
-                onClick={() => setBilling("monthly")}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                className={billing === "yearly" ? "billing-btn is-on" : "billing-btn"}
-                aria-pressed={billing === "yearly"}
-                onClick={() => setBilling("yearly")}
-              >
-                Yearly — two months free
-              </button>
-            </div>
             <div className="tier-grid">
               {PLAN_ORDER.map((id) => {
                 const p = PLANS[id];
                 const paid = p.monthly > 0;
-                const perMonth = billing === "yearly" ? monthlyEquivalent(p.yearly) : money(p.monthly);
                 return (
                   <article key={id} className={`tier-card${id === "regular" ? " is-recommended" : ""}`} data-plan={id}>
                     <h2>{p.name}</h2>
                     {id === "regular" ? <span className="tier-flag">Most picked</span> : null}
                     <p className="price-line">
-                      <strong>{paid ? perMonth : "$0"}</strong>
-                      <span className="price-term">
-                        {paid
-                          ? billing === "yearly"
-                            ? `/month, billed yearly (${money(p.yearly)}/year)`
-                            : "/month, billed monthly"
-                          : "/mo — free forever"}
-                      </span>
+                      <strong>{paid ? money(p.monthly) : "$0"}</strong>
+                      <span className="price-term">{paid ? "/month, billed monthly" : "/mo — free forever"}</span>
                     </p>
-                    {paid ? (
-                      <p className="price-alt">
-                        {billing === "yearly"
-                          ? `Or ${money(p.monthly)}/month, billed monthly`
-                          : `Or ${money(p.yearly)}/year — ${monthlyEquivalent(p.yearly)}/mo billed yearly`}
-                      </p>
-                    ) : null}
+                    <p className="refund-line" data-refund-terms={id}>
+                      {paid ? REFUND_LINE : "Free stays free. No card, no account, nothing to cancel or refund."}
+                    </p>
                     <p className="tier-blurb">{BLURBS[id]}</p>
                     <ul className="tier-list">
                       <li>
@@ -106,7 +115,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               })}
             </div>
             <p className="price-smallprint">
-              Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. Cancel anytime from the billing portal.
+              Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. When billing opens, cancel from your account before the next renewal and no further charge is made. Refund terms sit beside each price and on the terms page.
             </p>
           </section>
 
@@ -140,28 +149,16 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <td>2 GB</td>
                     </tr>
                     <tr>
-                      <th scope="row">Monthly price</th>
+                      <th scope="row">Price</th>
                       <td>$0</td>
-                      <td>$9.90</td>
-                      <td>$19.99</td>
+                      <td>$9.90/month</td>
+                      <td>$19.99/month</td>
                     </tr>
                     <tr>
-                      <th scope="row">Yearly price</th>
-                      <td>$0</td>
-                      <td>
-                        $99/year
-                        <span className="table-sub">($8.25/mo billed yearly)</span>
-                      </td>
-                      <td>
-                        $199.90/year
-                        <span className="table-sub">($16.66/mo billed yearly)</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Billing</th>
-                      <td>—</td>
-                      <td>Monthly or yearly, cancel anytime</td>
-                      <td>Monthly or yearly, cancel anytime</td>
+                      <th scope="row">Cancel and refund</th>
+                      <td>Nothing to cancel</td>
+                      <td>Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused.</td>
+                      <td>Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused.</td>
                     </tr>
                   </tbody>
                 </table>

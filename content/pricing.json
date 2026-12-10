@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Vidshift Plans for Batch MOV to MP4 Conversion",
-  "description": "Vidshift plans from $9.90 a month: batch queues of 10 or 30 MOV files, files up to 2 GB, the same in-browser H.264 and AAC conversion. Cancel anytime.",
+  "description": "Vidshift plans: free, $9.90 a month, or $19.99 a month. Batch queues of 10 or 30 MOV files, files up to 2 GB, the same in-browser H.264 and AAC conversion.",
   "h1": "Vidshift pricing",
   "heroText": "The free converter handles one video at a time in your browser. These plans exist for folders of videos: a batch queue that works through your whole list and a bigger file size ceiling. Pick a plan, queue your files, come back for the MP4s.",
   "ctas": [
@@ -18,11 +18,11 @@
       "items": [
         {
           "title": "Regular — for a full camera roll",
-          "body": "$9.90 per month, or $99 billed yearly — $8.25 a month on the yearly plan. Batch queue of 10 files, files up to 1 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download."
+          "body": "$9.90 per month, billed monthly. Batch queue of 10 files, files up to 1 GB. Same in-browser conversion, H.264 video and AAC audio, playback test before download. Cancel from your account before the next renewal and no further charge is made. A full refund of a charge is available within 14 days if that charge's allowance was unused."
         },
         {
           "title": "Studio — for daily volume",
-          "body": "$19.99 per month, or $199.90 billed yearly — $16.66 a month on the yearly plan. Batch queue of 30 files, files up to 2 GB. Everything Regular includes, with the larger queue and ceiling."
+          "body": "$19.99 per month, billed monthly. Batch queue of 30 files, files up to 2 GB. Everything Regular includes, with the larger queue and ceiling. The same cancel and refund terms as Regular."
         }
       ]
     },
@@ -64,8 +64,8 @@
             "cells": [
               "Price",
               "$0",
-              "$9.90/mo · $99/yr",
-              "$19.99/mo · $199.90/yr"
+              "$9.90/mo",
+              "$19.99/mo"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -83,12 +83,12 @@
   ],
   "faq": [
     {
-      "question": "Can I cancel anytime?",
-      "answer": "Yes. Cancel from your account and the plan stops at the end of the period you have paid for. No cancellation fee."
+      "question": "How do I cancel?",
+      "answer": "When billing is open, cancel from your account before the next renewal and no further charge is made. What you already paid for stays until that period ends. There is no cancellation fee. Paid plans are not on sale yet."
     },
     {
       "question": "Do you offer refunds?",
-      "answer": "If a plan does not do what this page says it does, write to us through the contact form within 14 days of payment and we refund it."
+      "answer": "A full refund of a charge is available within 14 days if that charge's allowance was unused. Ask through the contact form. A period already used is not refunded, except where the law requires it. The same terms sit beside each price."
     },
     {
       "question": "Is there a free trial for the paid plans?",
@@ -96,7 +96,7 @@
     },
     {
       "question": "Does the plan renew automatically?",
-      "answer": "Yes, monthly plans renew each month and yearly plans renew once a year, at the price shown on the card. You can cancel before a renewal date and nothing is charged."
+      "answer": "When billing is open, a monthly plan renews each month at the price shown on the card. Cancel from your account before a renewal date and nothing further is charged."
     }
   ],
   "schema": {

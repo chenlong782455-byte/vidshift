@@ -6,6 +6,6 @@
 export const ENTRY_OFFER = {
   id: "regular-monthly",
   tierId: "regular",
-  href: "/api/pay/checkout?plan=regular",
+  href: "/pricing/",
   terms: "Regular · billed monthly",
 } as const;
