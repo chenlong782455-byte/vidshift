@@ -57,7 +57,10 @@ export async function handleApi(request, env) {
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
     if (!name || name.length > 80 || RESERVED.has(name)) return json({ error: "invalid" }, 400);
-    const p = path.length > 200 ? "/" : path;
+    // Store the page that fired the event (body.path), never this route's own path.
+    // A count of results is only honest if the row says which page produced it.
+    const page = typeof body?.path === "string" ? body.path.trim() : "";
+    const p = page.startsWith("/") && page.length <= 200 ? page : "/";
     let props = "{}";
     try { props = JSON.stringify(body?.props ?? {}); } catch { props = "{}"; }
     if (props.length > 4000) props = "{}";
@@ -76,5 +79,52 @@ export async function handleApi(request, env) {
     }
   }
 
+  if (path === "/api/conversion-proof" && request.method === "GET") {
+    return conversionProof(env);
+  }
+
   return json({ error: "not_found" }, 404);
+}
+
+// Trust proof for the pricing page (owner-accounts.md, "The page").
+// Counts come only from rows the site itself stored. A zero stays zero.
+// Reviews are counted only when the visitor opted in (props.consent "yes")
+// after a successful convert. Nothing here invents a name, a quote or a user count.
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+
+async function conversionProof(env) {
+  const now = Date.now();
+  const since = new Date(now - WEEK_MS).toISOString();
+  const generatedAt = new Date(now).toISOString();
+  let results = 0;
+  let reviews = 0;
+  if (env.DB) {
+    try {
+      const done = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?",
+      ).bind(since).first();
+      results = Number(done?.n) || 0;
+      const shown = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'output_showcase' AND occurred_at >= ? AND json_extract(props, '$.consent') = 'yes'",
+      ).bind(since).first();
+      reviews = Number(shown?.n) || 0;
+    } catch {
+      results = 0;
+      reviews = 0;
+    }
+  }
+  // No offer deadline is set, so no countdown is served. A deadline that has
+  // already passed is omitted rather than reset.
+  return json({
+    generatedAt,
+    windowDays: 7,
+    since,
+    // Flat fields the conversion check reads, plus the blocks the pricing page renders.
+    results,
+    reviews,
+    blocks: {
+      results: { switch: "live", count: results, windowDays: 7 },
+      reviews: { switch: reviews > 0 ? "live" : "hidden", count: reviews },
+    },
+  });
 }

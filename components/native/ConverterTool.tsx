@@ -66,6 +66,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const [playTime, setPlayTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [elapsed, setElapsed] = useState(0);
+  const [reviewConsent, setReviewConsent] = useState(false);
+  const [reviewSent, setReviewSent] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -128,7 +130,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       setResults(next);
       setPhase("done");
       track("task_complete", { tool: "mov-to-mp4", ms: Date.now() - started });
-      track("tool_job", {
+      setReviewConsent(false);
+      setReviewSent(false);
+    track("tool_job", {
         tool: "mov-to-mp4",
         outcome: "ok",
         lane: "device",
@@ -397,6 +401,31 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
             workaround={t.paywallResultWorkaround}
           />
+          {reviewSent ? (
+            <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
+          ) : (
+            <form
+              className="review-ask"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (!reviewConsent) return;
+                track("output_showcase", { tool: "mov-to-mp4", consent: "yes" });
+                setReviewSent(true);
+              }}
+            >
+              <label className="review-check">
+                <input
+                  type="checkbox"
+                  checked={reviewConsent}
+                  onChange={(event) => setReviewConsent(event.target.checked)}
+                />
+                <span>{t.reviewAsk}</span>
+              </label>
+              <button type="submit" className="btn-quiet2" disabled={!reviewConsent}>
+                {t.reviewYes}
+              </button>
+            </form>
+          )}
           <div className="row2">
             <button className="btn-quiet2" type="button" onClick={reset}>{t.toolAgain}</button>
           </div>
