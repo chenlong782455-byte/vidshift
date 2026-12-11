@@ -61,6 +61,10 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
             <p>
               Ready to try it? <a href="#converter">Convert your MOV file now</a>
             </p>
+            <p>
+              Need the order for a phone clip that only plays on the phone?{" "}
+              <a href="/how-to-convert-mov-to-mp4/">How to convert a phone MOV to an MP4 others can open</a>
+            </p>
           </section>
         </div>
       </main>

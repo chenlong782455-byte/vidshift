@@ -84,6 +84,29 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/how-to-convert-mov-to-mp4/",
+      "contentKey": "how-to-convert-mov-to-mp4",
+      "title": "How to Convert MOV to MP4 Without Uploading",
+      "description": "Turn a phone MOV into an MP4 others can open, in your browser, with no upload. See why files fail, what HEVC becomes, and why you preview before sending.",
+      "index": true,
+      "canonical": "/how-to-convert-mov-to-mp4/",
+      "navLabel": "How to convert",
+      "role": "article_guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-to-convert-mov-to-mp4/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": ["ready"],
+      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "copyContractRef": "",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Vidshift Plans for Batch MOV to MP4 Conversion",
@@ -233,6 +256,10 @@
     {
       "label": "iPhone to MP4",
       "href": "/convert-video-to-mp4/"
+    },
+    {
+      "label": "How to convert",
+      "href": "/how-to-convert-mov-to-mp4/"
     },
     {
       "label": "Pricing",
@@ -1097,6 +1124,10 @@
         {
           "label": "iPhone to MP4",
           "href": "/convert-video-to-mp4/"
+        },
+        {
+          "label": "How to convert",
+          "href": "/how-to-convert-mov-to-mp4/"
         },
         {
           "label": "Pricing",

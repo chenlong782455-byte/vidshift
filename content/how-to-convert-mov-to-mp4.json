@@ -1,0 +1,100 @@
+{
+  "title": "How to Convert MOV to MP4 Without Uploading",
+  "description": "Turn a phone MOV into an MP4 others can open, in your browser, with no upload. See why files fail, what HEVC becomes, and why you preview before sending.",
+  "h1": "How to convert a phone MOV to an MP4 others can open",
+  "heroText": "A clip that plays on the phone that recorded it is not yet a file the other person can open. This page is the order for turning that phone MOV into an MP4 they can play, on the device you already have.",
+  "ctas": [
+    {
+      "label": "Convert a MOV",
+      "href": "/convert-video-to-mp4/",
+      "primary": true
+    },
+    {
+      "label": "Plans for several files",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-it-fails",
+      "title": "Why it plays for you and fails for them",
+      "body": "You already watched it on the phone that saved it. The failure shows up on the device that receives it.",
+      "items": [
+        {
+          "title": "Rejected",
+          "body": "A MOV is often refused by the app, form, or player on their side, so the file never opens."
+        },
+        {
+          "title": "No picture",
+          "body": "The file can open and still show no picture."
+        },
+        {
+          "title": "No sound",
+          "body": "The picture can move while the target device has no sound."
+        }
+      ]
+    },
+    {
+      "id": "what-you-are-making",
+      "title": "What you are making, besides a new name",
+      "body": "MOV is the container the phone saved. A widely openable result here is an MP4 with H.264 video and an AAC audio track, not a renamed file. Before you send, check the file size so you know what you are handing over. That glance is not a playback test."
+    },
+    {
+      "id": "three-steps",
+      "title": "Do it on this device",
+      "body": "Take the clip that already plays on your phone and run that same file through the converter at /convert-video-to-mp4/.",
+      "items": [
+        {
+          "title": "Choose the MOV in the browser",
+          "body": "Pick the phone file from this browser. You are not re-recording it."
+        },
+        {
+          "title": "Convert it here",
+          "body": "Convert it on this device, with no upload and no account."
+        },
+        {
+          "title": "Preview, then download",
+          "body": "Preview the result, then download the MP4."
+        }
+      ]
+    },
+    {
+      "id": "iphone-hevc",
+      "title": "What happens to iPhone HEVC",
+      "body": "If the iPhone saved HEVC, the picture is re-encoded to H.264 and the audio to AAC-LC inside the MP4. That still happens in your browser, and the file never leaves the device."
+    },
+    {
+      "id": "check-the-preview",
+      "title": "Play the local preview before you send",
+      "body": "Play the local preview before you download and send the MP4. Confirm the picture, the sound, and that picture and sound stay in sync. If that preview is wrong, do not send it."
+    },
+    {
+      "id": "free-then-batch",
+      "title": "One file, then the batch stop",
+      "body": "Free converts one file at a time, as often as needed, with no watermark. Several files at once is the batch limit, and that is the moment to open /pricing/."
+    },
+    {
+      "id": "still-wont-open",
+      "title": "If it still will not open",
+      "body": "The tool reads the MOV and writes the MP4. Only a file it cannot read stops the job. It does not repair a file it cannot read, and it does not change the player on the other end.",
+      "items": [
+        {
+          "title": "A corrupt file",
+          "body": "Damaged bytes are a file the tool cannot read, so the job stops."
+        },
+        {
+          "title": "A wrong extension",
+          "body": "A mismatched name is not a special case. The job runs only if the tool can read the contents."
+        },
+        {
+          "title": "A missing audio track",
+          "body": "If the source has no audio track, the MP4 cannot carry sound that was never there. A readable video still converts."
+        },
+        {
+          "title": "A player that still cannot play it",
+          "body": "Their player can still refuse the MP4 after the tool has read your file and written the result."
+        }
+      ]
+    }
+  ]
+}

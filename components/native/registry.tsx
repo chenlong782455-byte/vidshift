@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import ConvertVideoToMp4Page from "./ConvertVideoToMp4Page";
+import HowToConvertMovToMp4Page from "./HowToConvertMovToMp4Page";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/convert-video-to-mp4/": ConvertVideoToMp4Page,
+  "/how-to-convert-mov-to-mp4/": HowToConvertMovToMp4Page,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
