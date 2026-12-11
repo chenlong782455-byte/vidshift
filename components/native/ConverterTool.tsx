@@ -187,6 +187,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setPlaying(false);
     setPlayTime(0);
     setDuration(0);
+    phaseRef.current = "empty";
   };
 
   const run = async () => runFrom(files);
