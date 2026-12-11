@@ -53,6 +53,7 @@ function fmtTime(s: number) {
 export function ConverterTool({ t }: { t: UiStrings }) {
   const [files, setFiles] = useState<File[]>([]);
   const [phase, setPhase] = useState<Phase>("empty");
+  const phaseRef = useRef<Phase>("empty");
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -68,6 +69,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const [elapsed, setElapsed] = useState(0);
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
+  const [downloadStarted, setDownloadStarted] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -78,7 +81,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const accept = (picked: File[]) => {
+  const accept = (picked: File[], start = false) => {
     if (!picked.length) return;
     setError(null);
     setErrorKind(null);
@@ -103,31 +106,38 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     }
     if (!accepted.length) return;
     setFiles(accepted);
+    phaseRef.current = "selected";
     setPhase("selected");
+    if (start) void runFrom(accepted);
   };
 
-  const run = async () => {
-    if (!files.length || phase === "working") return;
+  const runFrom = async (batch: File[]) => {
+    if (!batch.length || phaseRef.current === "working") return;
+    phaseRef.current = "working";
+    setDownloadStarted(false);
     setPhase("working");
     setError(null);
     setResults([]);
     setElapsed(0);
     setPlaying(false);
     const started = Date.now();
-    track("task_start", { tool: "mov-to-mp4", count: files.length });
+    // selling-funnel.v1 reads the event name tool_start (task_start is the same step).
+    track("task_start", { tool: "mov-to-mp4", count: batch.length, step: "tool_start" });
+    track("tool_start", { tool: "mov-to-mp4", count: batch.length, step: "tool_start" });
     tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
     const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
-      const out = await convertFiles(files, onProgress);
+      const out = await convertFiles(batch, onProgress);
       const next: Result[] = out.map((o, i) => ({
         name: o.name,
         url: URL.createObjectURL(new Blob([o.bytes as BlobPart], { type: "video/mp4" })),
         bytes: o.bytes.byteLength,
-        sourceName: files[i]?.name ?? o.name,
+        sourceName: batch[i]?.name ?? o.name,
         sourceBytes: o.sourceBytes,
       }));
       results.forEach((r) => URL.revokeObjectURL(r.url));
       setResults(next);
+      phaseRef.current = "done";
       setPhase("done");
       track("task_complete", { tool: "mov-to-mp4", ms: Date.now() - started });
       // The file is ready to take: record the export here, not only on the
@@ -155,7 +165,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       }
       setErrorKind(message === "cancelled" ? "cancelled" : "conversion");
       setError(message === "cancelled" ? t.toolCancelled : `${t.toolErrorConvert} ${message}`);
-      setPhase(files.length ? "selected" : "empty");
+      const next = batch.length ? "selected" : "empty";
+      phaseRef.current = next;
+      setPhase(next);
     } finally {
       if (tickRef.current) clearInterval(tickRef.current);
       setProgress(null);
@@ -177,18 +189,42 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setDuration(0);
   };
 
+  const run = async () => runFrom(files);
+
   const loadSample = async () => {
+    if (sampleBusy || phase === "working") return;
+    setSampleBusy(true);
     setError(null);
     setErrorKind(null);
+    setDownloadStarted(false);
     try {
       const res = await fetch(SAMPLE.href);
       if (!res.ok) throw new Error(String(res.status));
       const buf = await res.arrayBuffer();
-      accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })]);
+      accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })], true);
     } catch (cause) {
       setErrorKind("conversion");
       setError(`${t.toolTrySample}: ${cause instanceof Error ? cause.message : String(cause)}`);
+    } finally {
+      setSampleBusy(false);
     }
+  };
+
+  const saveMp4 = async (result: Result, event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    setDownloadStarted(true);
+    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: result.bytes, step: "download" });
+    const bytes = await fetch(result.url).then((res) => res.arrayBuffer());
+    const blob = new Blob([bytes], { type: "video/mp4" });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = result.name;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(href), 30_000);
   };
 
   const clear = () => {
@@ -382,15 +418,14 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   className="btn-dl"
                   href={r.url}
                   download={r.name}
-                  onClick={() => {
-                    // A second export row when the visitor actually takes the file.
-                    // The first was written when the file became ready, so a
-                    // download that never fires this click is still recorded.
-                    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
-                  }}
+                  data-shipsite-export=""
+                  onClick={(event) => { void saveMp4(r, event); }}
                 >
                   {t.toolDownload}
                 </a>
+                {downloadStarted ? (
+                  <p className="download-started" role="status">{t.toolDownloadStarted}</p>
+                ) : null}
               </div>
               <div className="preview">
                 <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />

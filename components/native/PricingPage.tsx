@@ -75,8 +75,19 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     <h2>{p.name}</h2>
                     {id === "regular" ? <span className="tier-flag">Most picked</span> : null}
                     <p className="price-line">
-                      <strong>{paid ? money(p.monthly) : "$0"}</strong>
-                      <span className="price-term">{paid ? "/month, billed monthly" : "/mo — free forever"}</span>
+                      {paid ? (
+                        <>
+                          <strong>Get Regular — $9.90/month</strong>
+                          <span className="price-term">
+                            {id === "regular" ? "the entry plan, billed monthly" : "entry plan. This card is Studio — $19.99/month"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <strong>$0</strong>
+                          <span className="price-term">/mo — free forever</span>
+                        </>
+                      )}
                     </p>
                     <p className="refund-line" data-refund-terms={id}>
                       {paid
@@ -95,10 +106,13 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     </ul>
                     {paid ? (
                       <>
-                        <span className="tier-cta tier-soon" aria-disabled="true">
-                          Coming soon
+                        <span className="tier-cta tier-soon" data-shipsite-cta="" data-shipsite-offer="regular-monthly" data-product="regular" aria-disabled="true">
+                          Get Regular — $9.90/month
                         </span>
-                        <p className="tier-soon-note">Paid plans open once account sign-in is live.</p>
+                        <p className="tier-soon-note">
+                          {id === "studio" ? "Studio is $19.99/month. " : ""}
+                          Coming soon — paid plans open once account sign-in is live. No checkout yet.
+                        </p>
                       </>
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">

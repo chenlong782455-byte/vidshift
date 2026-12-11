@@ -10,10 +10,10 @@ export function PlanCta({ planId, name, price }: { planId: string; name: string;
   void price;
   return (
     <>
-      <span className="tier-cta tier-soon" aria-disabled="true">
-        Coming soon
+      <span className="tier-cta tier-soon" data-shipsite-cta="" data-shipsite-offer="regular-monthly" data-product="regular" aria-disabled="true">
+        Get Regular — $9.90/month
       </span>
-      <p className="tier-soon-note">Paid plans open once account sign-in is live.</p>
+      <p className="tier-soon-note">Coming soon — paid plans open once account sign-in is live. No checkout yet.</p>
     </>
   );
 }

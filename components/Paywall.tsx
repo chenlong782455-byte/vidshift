@@ -63,9 +63,17 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
+/** Whether an offer can be shown: words for its button and a funnel id.
+ *  Free-first launch: href is the pricing page, not checkout, until sign-in is live.
+ *  A live checkout link is still accepted once payments are on. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
+  return Boolean(
+    offer &&
+      TAG.test(offer.id) &&
+      TAG.test(offer.tierId) &&
+      offer.button.trim() &&
+      (offer.href.startsWith("/pricing") || /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href)),
+  );
 }
 
 // ---- One offer per moment: the page-level registry ----
@@ -200,9 +208,14 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // Free-first: sign-in is not configured, so this is not a checkout control.
+  // The first line is still the entry offer, before any higher price.
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <span {...ctaMarks(moment, offer, marks)} style={look.button} aria-disabled="true">
+        {offer.button}
+      </span>
+      <p style={look.terms}>Coming soon — paid plans open once account sign-in is live. No checkout yet.</p>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -290,8 +303,8 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     const hide = () => setHidden(true);
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
+        <span {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</span>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );
