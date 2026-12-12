@@ -32,7 +32,10 @@ async function trackPage(page, tag) {
     const u = r.url();
     // Teardown cancels in-flight loads (ffmpeg-core.wasm, blob fetches) when a
     // page or context closes: not a visitor-visible failure.
-    if (r.failure()?.errorText === "net::ERR_ABORTED") return;
+    const why = `${r.failure()?.errorText ?? ""} ${r.errorText ?? ""}`;
+    // Chromium names a cancelled load net::ERR_ABORTED; WebKit reports the
+    // same teardown cancel as "Load request cancelled" / an internal error.
+    if (/ERR_ABORTED|request cancelled|internal error/i.test(why)) return;
     if (u.startsWith(URL_)) failedRequests.push(`${tag}: ${u} ${r.failure()?.errorText ?? ""}`);
   });
   page.on("response", (r) => {
