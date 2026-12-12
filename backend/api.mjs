@@ -1,3 +1,5 @@
+import { handlePay } from "./payments.mjs";
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -24,7 +26,12 @@ export async function handleApi(request, env) {
     return json({ sign_in_ready: false });
   }
 
-  if (path.startsWith("/api/a") || path.startsWith("/api/p")) {
+  if (path.startsWith("/api/pay/")) {
+    const paid = await handlePay(request, env, url);
+    if (paid) return paid;
+  }
+
+  if (path.startsWith("/api/a")) {
     return json({ error: "not_open", reason: "free_first" }, 404);
   }
 

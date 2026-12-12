@@ -59,7 +59,7 @@ export function SiteHeader({
               </Link>
             ))}
             <Link
-              className="nav-keep header-cta"
+              className="header-cta"
               href="/convert-video-to-mp4/"
               aria-current={current(path, "/convert-video-to-mp4/")}
             >

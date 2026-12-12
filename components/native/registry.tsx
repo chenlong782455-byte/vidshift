@@ -8,8 +8,10 @@ import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import ConvertVideoToMp4Page from "./ConvertVideoToMp4Page";
+import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -27,8 +29,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/convert-video-to-mp4/": ConvertVideoToMp4Page,
+  "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/refund/": RefundPage,
   "/terms/": TermsPage,
 };
 

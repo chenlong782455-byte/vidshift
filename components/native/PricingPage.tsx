@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PlanCta } from "@/components/site/PlanCta";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
@@ -31,12 +32,11 @@ function useWeekResults(): Proof {
 
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
-  regular: "A batch queue for a folder of clips, with files ten times larger.",
+  regular: "A folder of clips in one sitting, with files four times larger.",
   studio: "The whole camera roll in one sitting — the biggest files, the longest lists.",
 };
 
 export default function PricingPage({ content }: NativeRouteProps) {
-  const free = PLANS.free;
   const proof = useWeekResults();
   // The funnel's price_view: the pricing page has rendered its tier prices.
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
@@ -80,7 +80,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     </p>
                     <p className="refund-line" data-refund-terms={id}>
                       {paid
-                        ? "Not on sale yet. Cancel and refund terms are in the note under these cards and on the terms page."
+                        ? "Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused."
                         : "Free stays free. No card, no account, nothing to cancel or refund."}
                     </p>
                     <p className="tier-blurb">{BLURBS[id]}</p>
@@ -91,15 +91,14 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <li>
                         Up to <strong>{formatBytes(p.size)}</strong> per file
                       </li>
-                      {paid ? <li>Batch queue runs without sign-in prompts</li> : <li>No account needed</li>}
+                      {paid ? <li>Batch queue, local conversion, no upload</li> : <li>No account needed</li>}
                     </ul>
                     {paid ? (
-                      <>
-                        <span className="tier-cta tier-soon" aria-disabled="true">
-                          Coming soon
-                        </span>
-                        <p className="tier-soon-note">Paid plans open once account sign-in is live.</p>
-                      </>
+                      <PlanCta
+                        planId={id}
+                        name={p.name}
+                        price={`${money(p.monthly)}/month`}
+                      />
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter
@@ -189,7 +188,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
         </div>
       </main>
       <SiteFooter config={siteConfig} />
-      <span hidden data-free-files={free.files} />
     </>
   );
 }

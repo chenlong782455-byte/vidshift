@@ -12,18 +12,13 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <section className="page-hero">
-          <div className="container">
-            <h1>{content.h1}</h1>
-            <CopyProse text={content.heroText} className="lede" />
-          </div>
-        </section>
-
-        <section id="converter" className="tool-section" aria-label="MOV to MP4 converter">
-          <div className="container">
+        <div className="wrap page">
+          <h1 className="tool-title">{content.h1}</h1>
+          <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
             <ConverterTool t={t} />
-          </div>
-        </section>
+          </section>
+          <CopyProse text={content.heroText} className="lede" />
+        </div>
 
         <div className="container prose-stack">
           {content.sections.map((s) => (
