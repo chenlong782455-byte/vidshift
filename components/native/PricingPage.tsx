@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { PlanCta } from "@/components/site/PlanCta";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
@@ -94,11 +93,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       {paid ? <li>Batch queue, local conversion, no upload</li> : <li>No account needed</li>}
                     </ul>
                     {paid ? (
-                      <PlanCta
-                        planId={id}
-                        name={p.name}
-                        price={`${money(p.monthly)}/month`}
-                      />
+                      <p className="tier-soon" data-plan-status="coming-soon">
+                        Coming soon
+                      </p>
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter

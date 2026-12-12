@@ -5,10 +5,9 @@
   "heroText": "Sign in only when a paid plan should queue more than one file, or a file over the free size. One conversion stays available on the home page with no account.",
   "ctas": [
     {
-      "label": "Continue with Google",
-      "href": "/sign-in/",
-      "primary": true,
-      "action": "google_login"
+      "label": "Convert one file free",
+      "href": "/",
+      "primary": true
     },
     {
       "label": "Convert one file free",
