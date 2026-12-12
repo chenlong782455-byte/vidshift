@@ -280,6 +280,17 @@ a.btn-primary { text-decoration: none; }
 .swap { color: var(--text-dim); font-size: 15px; margin: 4px 0 0; }
 .swap s { color: var(--text-dim); }
 .result-enter { animation: rise 0.25s ease-out; }
+
+/* Free single-file result: Download stays an underlined link beside its status.
+   The batch paywall is a later sibling in normal flow, never an overlay. */
+.result-block { display: grid; gap: 14px; position: static; }
+.result { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; position: static; }
+.download-row { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-dl { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 2px; color: var(--accent); background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.btn-dl:hover, .btn-dl:focus-visible { color: var(--text); }
+.download-note { color: var(--text-dim); font-size: 0.95rem; }
+.only-success { display: grid; gap: 16px; }
+.only-success [data-shipsite-paywall] { position: static; margin-top: 4px; clear: both; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .next { color: var(--text-dim); font-size: 15px; margin: 18px 0 0; }
 .next a { color: var(--secondary); }

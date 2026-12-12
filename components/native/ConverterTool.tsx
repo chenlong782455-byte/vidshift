@@ -63,6 +63,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton };
   const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [downloadNote, setDownloadNote] = useState("");
   const [playTime, setPlayTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -113,6 +114,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setResults([]);
     setElapsed(0);
     setPlaying(false);
+    setDownloadNote("");
     const started = Date.now();
     track("task_start", { tool: "mov-to-mp4", count: files.length });
     tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
@@ -378,19 +380,33 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
                   <p className="check">{t.toolReady}</p>
                 </div>
-                <a
-                  className="btn-dl"
-                  href={r.url}
-                  download={r.name}
-                  onClick={() => {
-                    // A second export row when the visitor actually takes the file.
-                    // The first was written when the file became ready, so a
-                    // download that never fires this click is still recorded.
-                    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
-                  }}
-                >
-                  {t.toolDownload}
-                </a>
+                <span className="download-row">
+                  <a
+                    className="btn-dl"
+                    href={r.url}
+                    download={r.name}
+                    data-shipsite-export=""
+                    onClick={(event) => {
+                      // Keep the save on this page. A bare click on a blob: href
+                      // is treated as an outbound navigation and never downloads.
+                      event.preventDefault();
+                      const save = document.createElement("a");
+                      save.href = r.url;
+                      save.download = r.name;
+                      save.rel = "noopener";
+                      document.body.appendChild(save);
+                      save.click();
+                      save.remove();
+                      setDownloadNote("Download started");
+                      track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+                    }}
+                  >
+                    {t.toolDownload}
+                  </a>
+                  {downloadNote ? (
+                    <span className="download-note" role="status">{downloadNote}</span>
+                  ) : null}
+                </span>
               </div>
               <div className="preview">
                 <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
