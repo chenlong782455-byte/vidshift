@@ -93,7 +93,7 @@ h1, h2, h3 { font-family: Outfit, "Atkinson Hyperlegible", sans-serif; font-weig
 main > .page,
 main > .container {
   box-sizing: border-box;
-  width: min(1200px, 100% - 2 * 32px);
+  width: min(1200px, 100% - 2 * var(--ss-gutter, 32px));
   margin-inline: auto;
   padding-inline: 0;
 }
@@ -119,7 +119,18 @@ a { color: var(--secondary); }
 }
 .skip-link:focus { left: 0; }
 
-/* Header */
+/* Header and footer are full-bleed bars. Their left edge is the same
+   feature line as main's content (the kit's grid starts content after
+   one gutter). The bar itself is full width so a painted background
+   still reaches the screen; the inset lives on the inner container. */
+.site-header,
+.site-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(var(--ss-gutter, 32px), calc((100% - var(--ss-feature, 1200px)) / 2));
+}
 .site-header { background: var(--background); }
 .site-header .nav { display: flex; align-items: center; gap: 0; height: 64px; }
 .brand {
@@ -153,7 +164,7 @@ a { color: var(--secondary); }
 .phone-menu { display: none; }
 .phone-menu[hidden] { display: none; }
 @media (max-width: 900px) {
-  .wrap, .container { padding: 0 18px; width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0; }
+  .wrap, .container { padding: 0; width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0; }
   .nav .links a:not(.nav-keep) { display: none; }
   .nav .links a.header-cta { display: none; }
   .nav .menu-toggle {
@@ -166,7 +177,7 @@ a { color: var(--secondary); }
   .nav .account-slot { margin-left: 8px; }
   .phone-menu {
     display: block; border-top: 1px solid var(--surface);
-    background: var(--surface); padding: 12px 18px 20px;
+    background: var(--surface); padding: 12px 0 20px;
   }
   .phone-menu a {
     display: block; padding: 12px 4px; color: var(--text-dim);
@@ -423,8 +434,15 @@ section.below td { color: var(--text-dim); }
 .contact-form .btn-primary { width: 100%; min-height: 48px; }
 .form-status, .status-line { min-height: 1.4em; color: var(--text-dim); font-size: 15px; margin: 8px 0 0; }
 
-/* Footer */
-.site-footer { border-top: 1px solid var(--surface); margin-top: 56px; padding: 32px 0 44px; color: var(--text-dim); font-size: 14px; }
+/* Footer. Horizontal inset is set with the header so the bar's content
+   edge matches main. Only vertical padding lives here. */
+.site-footer {
+  border-top: 1px solid var(--surface);
+  margin-top: 56px;
+  padding-block: 32px 44px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
 .site-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
 .site-footer h3 { font-size: 16px; color: var(--text); margin: 0 0 10px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
@@ -432,6 +450,7 @@ section.below td { color: var(--text-dim); }
 .site-footer a { color: var(--text-dim); text-decoration: none; padding: 4px 0; display: inline-block; }
 .site-footer a:hover { color: var(--text); }
 .site-footer .smallprint { margin-top: 28px; max-width: 80ch; }
+.chrome-inner { box-sizing: border-box; width: 100%; min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

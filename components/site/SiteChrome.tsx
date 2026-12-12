@@ -30,7 +30,7 @@ export function SiteHeader({
     <>
     <FunnelTag />
     <header className="site-header">
-      <div className="ss-container">
+      <div className="chrome-inner">
         <nav className="nav" aria-label="Main">
           <Link className="brand" href="/" aria-label="Vidshift home">
             {config.brandLogo ? (
@@ -75,8 +75,7 @@ export function SiteHeader({
             </button>
           </div>
         </nav>
-      </div>
-      <div className="phone-menu" id="site-menu" hidden={!open}>
+        <div className="phone-menu" id="site-menu" hidden={!open}>
         {(config.nav ?? []).map((item) => (
           <Link
             key={item.href}
@@ -90,6 +89,7 @@ export function SiteHeader({
         <Link href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
+        </div>
       </div>
     </header>
     </>
@@ -99,7 +99,7 @@ export function SiteHeader({
 export function SiteFooter({ config = siteConfig }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
-      <div className="ss-container">
+      <div className="chrome-inner">
         <div className="cols">
           {(config.footerGroups ?? []).map((group) => (
             <div key={group.title}>
