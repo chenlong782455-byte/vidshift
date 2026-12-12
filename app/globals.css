@@ -187,7 +187,7 @@ a { color: var(--secondary); }
 }
 
 /* Hero */
-.hero-figure { margin: 48px 0 0; }
+.hero-figure { margin: 0; }
 .hero-figure img {
   display: block; width: 100%; height: auto; border-radius: var(--radius);
   max-height: 420px; object-fit: cover;
@@ -353,8 +353,11 @@ a.btn-primary { text-decoration: none; }
 .next { color: var(--text-dim); font-size: 15px; margin: 18px 0 0; }
 .next a { color: var(--secondary); }
 
-/* Content sections */
-section.below { padding: 56px 0 0; }
+/* Same-level sections share one gap. An odd element's own margin does not add to it. */
+.page > section + section { margin-top: var(--space-section); }
+.page > .lede + .hero-figure,
+.page > .hero-figure + section { margin-top: var(--space-section); }
+section.below { padding: 0; }
 section.below h2 { font-size: 28px; margin: 0 0 10px; text-wrap: balance; }
 section.below p { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; text-wrap: pretty; }
 section.below ul { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; padding-left: 22px; }

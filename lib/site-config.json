@@ -974,13 +974,13 @@
     }
   ],
   "footerNote": "Vidshift is an independent site run by its owner. It is not VidShift.io and is not affiliated with any converter named here. Files stay in your browser. Paid plans bill through the payment provider.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SY6R4EFD9S",
     "clarity": "zpmklvu4r4",
