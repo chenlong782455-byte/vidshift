@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:40:02.549Z",
+  "updatedAt": "2026-12-11T07:31:19.568Z",
   "assets": {
     "/images/desk-transfer-night.png": {
       "path": "/images/desk-transfer-night.png",
@@ -143,37 +143,32 @@
       "width": 1184,
       "height": 864,
       "orientation": "landscape",
-      "dominantColors": [
-        "#14120c",
-        "#080c0c",
-        "#382615",
-        "#0d1413",
-        "#191813"
-      ],
-      "contentDescription": "A family sits on a sofa viewed from behind, watching a bright video playing on a wall-mounted TV in a dim living room; a mug and remote sit on the armrest.",
+      "dominantColors": [],
+      "contentDescription": "Three people sit on a dark sofa facing a wall-mounted screen showing a baker with loaves beside a lit oven.",
       "subjectTags": [
         "family",
+        "living room",
+        "television",
         "sofa",
-        "tv",
-        "living-room",
-        "video-playback",
-        "night"
+        "baking",
+        "evening"
       ],
       "composition": "full-scene",
       "textDensity": "none",
-      "qualityScore": 85,
+      "qualityScore": 86,
       "suitableRoles": [
+        "atmospheric-background",
         "hero-subject",
         "section-media",
-        "atmospheric-background"
+        "gallery-media"
       ],
       "usage": "page",
       "annotator": "vlm",
-      "annotatedAt": "2026-12-09T03:37:15.540Z",
-      "sourceEtag": "83e3ddfa8b6400cead9d512c8fd48e2d"
+      "annotatedAt": "2026-12-11T07:31:19.568Z",
+      "sourceEtag": "6bdf396629a43bcb2a63a89cb697f1cf"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-09T03:40:02.549Z"
+    "lastVlmSuccessAt": "2026-12-11T07:31:19.568Z"
   }
 }

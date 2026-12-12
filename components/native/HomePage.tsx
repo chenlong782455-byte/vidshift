@@ -11,12 +11,12 @@ export default function HomePage({ content }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} />
       <main>
-        <div className="wrap page">
-          <h1>{content.h1}</h1>
-          <CopyProse text={content.heroText} className="lede" />
+        <div className="page">
+          <h1 className="tool-title">{content.h1}</h1>
           <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
             <ConverterTool t={t} />
           </section>
+          <CopyProse text={content.heroText} className="lede" />
           <figure className="hero-figure">
             <img
               src="/images/hero-late-desk.png"

@@ -1,50 +1,105 @@
 {
   "title": "Privacy Policy — Vidshift",
-  "description": "Privacy Policy for Vidshift: data practices, commitments, and how to reach the operator.",
+  "description": "Vidshift privacy policy: the video stays in the browser, an account email if you sign in, a payment reference at Stripe, and cookieless aggregate counts.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Vidshift. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "This page states the privacy policy for Vidshift. Practices change only after this page is updated. Last updated 9 December 2026. A deletion request goes through the [contact form](/contact/).",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
-    {
-      "id": "data-categories-email-payment-reference-aggregat",
-      "title": "Data Categories (Email, Payment Reference, Aggregate Usage)",
-      "body": "This site processes the following categories of data: none (source: browser; purpose: local in-browser media conversion via ffmpeg.wasm; files never leave the visitor's device, no copy retained server-side; retention: not retained; media exists only in visitor memory for the session; processor: first party (in-browser wasm); legal basis: not_applicable); account/email (source: form; purpose: sign-in and billing notifications for paid tiers (Regular, Studio); retention: life of account; deleted on account deletion request via contact path; processor: first party; legal basis: contract); payment-reference (source: processor; purpose: subscription status and Stripe customer id; card data collected only on Stripe-hosted checkout, never by this site; retention: life of subscription plus accounting record period; processor: Stripe (DPA to be accepted); legal basis: contract); usage/log (source: server; purpose: aggregate cookieless page/interaction counts (conversion completion measurement), no identifiers, no device storage; retention: 12 months aggregate; processor: first party; legal basis: legitimate interest). No personal data beyond what is listed here is collected."
-    },
-    {
-      "id": "processors-stripe-hosting-platform-scc-covered-t",
-      "title": "Processors (Stripe, Hosting Platform, SCC-Covered Transfers)",
-      "body": "Who processes this data: first party (in-browser wasm) handles none; first party handles account/email, usage/log; Stripe (DPA to be accepted) handles payment-reference. No other party receives it."
-    },
-    {
-      "id": "retention-and-deletion",
-      "title": "Retention And Deletion",
-      "body": "How long each kind of data is kept: none: not retained; media exists only in visitor memory for the session; account/email: life of account; deleted on account deletion request via contact path; payment-reference: life of subscription plus accounting record period; usage/log: 12 months aggregate. When that period ends, the data is deleted."
-    },
-    {
-      "id": "visitor-rights-and-monitored-contact-email",
-      "title": "Visitor Rights And Monitored Contact Email",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "cookie-disclosure-section-strictly-necessary-sig",
-      "title": "Cookie Disclosure Section: Strictly Necessary Sign-In Session Cookie Only; Aggregate Cookieless Analytics; No Functional/Advertising Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, duration, and the input format) so we can see whether the converter is working. The summary does not include the file name, the picture, or the sound. A file that exceeds the free size limit is refused on your device before any conversion starts. We do not sell conversion summaries, and we do not use them to build an advertising profile. You can use the converter without an account."
+    },
+    {
+      "id": "data-categories",
+      "title": "What is processed",
+      "body": "Four categories, and nothing beyond them. The video itself is not one of them.",
+      "items": [
+        {
+          "title": "The video",
+          "body": "Source: your browser. Purpose: local conversion. Retention: not retained. It exists only in memory for the session. Processor: first party. Basis: not applicable."
+        },
+        {
+          "title": "Account email",
+          "body": "Source: the sign-in form. Purpose: sign-in and billing notices for Regular and Studio. Kept for the life of the account, then deleted when you ask."
+        },
+        {
+          "title": "Payment reference",
+          "body": "Source: the processor. Purpose: subscription status and a Stripe customer id. Card data is collected only on Stripe-hosted checkout, never by this site."
+        },
+        {
+          "title": "Aggregate counts",
+          "body": "Source: the server. Cookieless page and interaction counts, no identifiers, kept 12 months in aggregate. Basis: legitimate interest."
+        }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "Who handles it",
+      "body": "First party handles the in-browser conversion, the account email, and the aggregate counts. Stripe handles the payment reference. No other party receives it.",
+      "items": [
+        {
+          "title": "How long it is kept",
+          "body": "The video is not retained. The email lasts the life of the account. The payment reference lasts the subscription plus the accounting record period. Counts last 12 months. Each is deleted when that period ends."
+        },
+        {
+          "title": "Your rights",
+          "body": "You may ask what data relates to you, ask for a correction, or ask for deletion. Use the contact form. The operator responds within a reasonable time."
+        }
+      ]
+    },
+    {
+      "id": "cookies-note",
+      "title": "Cookies and counts",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. The [cookie policy](/cookies/) names the one session cookie. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected before they are set.",
+      "items": [
+        {
+          "title": "What the counts are",
+          "body": "Page views and clicks, in aggregate, with no cookie, no visitor or session identifier, and no storage on your device. Counts are not linked to each other or to you."
+        },
+        {
+          "title": "Do Not Track",
+          "body": "Browsers that send Do Not Track or Global Privacy Control are not counted."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-09"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy — Vidshift",
+        "url": "https://cliptomp4.app/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://cliptomp4.app/privacy/"
+          }
+        ]
+      }
+    ]
   }
 }

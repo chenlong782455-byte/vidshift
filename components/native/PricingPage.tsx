@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
+import { PlanCta } from "@/components/site/PlanCta";
 import { track } from "@/lib/events";
 
 type Proof = { results: number | null };
@@ -31,27 +32,22 @@ function useWeekResults(): Proof {
 
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
-  regular: "A batch queue for a folder of clips, with files ten times larger.",
+  regular: "A folder of clips in one sitting, with files four times larger.",
   studio: "The whole camera roll in one sitting — the biggest files, the longest lists.",
 };
 
 export default function PricingPage({ content }: NativeRouteProps) {
-  const free = PLANS.free;
   const proof = useWeekResults();
+  const [annual, setAnnual] = useState(false);
   // The funnel's price_view: the pricing page has rendered its tier prices.
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
   return (
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <section className="page-hero">
-          <div className="container">
-            <h1>{content.h1}</h1>
-            <CopyProse text={content.heroText} className="lede" />
-          </div>
-        </section>
-
-        <div className="container prose-stack">
+        <div className="page">
+          <h1 className="tool-title">{content.h1}</h1>
+          <CopyProse text={content.heroText} className="lede" />
           <section className="proof-wrap" aria-labelledby="week-results-heading" data-week-results={proof.results === null ? "pending" : String(proof.results)}>
             <h2 id="week-results-heading">This week on Vidshift</h2>
             {proof.results === null ? (
@@ -66,21 +62,35 @@ export default function PricingPage({ content }: NativeRouteProps) {
           </section>
 
           <section className="tier-grid-wrap">
-            <div className="tier-grid">
+            <div className="billing-toggle" role="group" aria-label="Billing period">
+              <button type="button" className={annual ? "" : "is-on"} aria-pressed={!annual} onClick={() => setAnnual(false)}>
+                Monthly
+              </button>
+              <button type="button" className={annual ? "is-on" : ""} aria-pressed={annual} onClick={() => setAnnual(true)}>
+                Yearly
+              </button>
+            </div>
+            <div className="tier-grid" role="list">
               {PLAN_ORDER.map((id) => {
                 const p = PLANS[id];
                 const paid = p.monthly > 0;
+                const cents = annual && paid ? p.annual : p.monthly;
+                const planId = paid && annual ? `${id}-annual` : id;
+                const term = !paid ? "/mo — free forever" : annual ? "/year, billed yearly" : "/month, billed monthly";
                 return (
-                  <article key={id} className={`tier-card${id === "regular" ? " is-recommended" : ""}`} data-plan={id}>
+                  <article key={id} className={`tier-card${id === "regular" ? " is-recommended" : ""}`} data-plan={id} role="listitem">
                     <h2>{p.name}</h2>
                     {id === "regular" ? <span className="tier-flag">Most picked</span> : null}
                     <p className="price-line">
-                      <strong>{paid ? money(p.monthly) : "$0"}</strong>
-                      <span className="price-term">{paid ? "/month, billed monthly" : "/mo — free forever"}</span>
+                      <strong>{paid ? money(cents) : "$0"}</strong>
+                      <span className="price-term">{term}</span>
                     </p>
+                    {paid && annual ? (
+                      <p className="price-save">Save {money(p.monthly * 12 - p.annual)} against twelve months.</p>
+                    ) : null}
                     <p className="refund-line" data-refund-terms={id}>
                       {paid
-                        ? "Not on sale yet. Cancel and refund terms are in the note under these cards and on the terms page."
+                        ? "Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused."
                         : "Free stays free. No card, no account, nothing to cancel or refund."}
                     </p>
                     <p className="tier-blurb">{BLURBS[id]}</p>
@@ -91,15 +101,10 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <li>
                         Up to <strong>{formatBytes(p.size)}</strong> per file
                       </li>
-                      {paid ? <li>Batch queue runs without sign-in prompts</li> : <li>No account needed</li>}
+                      {paid ? <li>Batch queue, local conversion, no upload</li> : <li>No account needed</li>}
                     </ul>
                     {paid ? (
-                      <>
-                        <span className="tier-cta tier-soon" aria-disabled="true">
-                          Coming soon
-                        </span>
-                        <p className="tier-soon-note">Paid plans open once account sign-in is live.</p>
-                      </>
+                      <PlanCta planId={planId} name={`Get ${p.name}`} price={money(cents)} />
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter
@@ -119,6 +124,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               <h2>{s.title}</h2>
               <CopyProse text={s.body} />
               {s.id === "comparison" ? (
+                <div className="ss-scroll">
                 <table className="compare-table">
                   <thead>
                     <tr>
@@ -134,14 +140,14 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     <tr>
                       <th scope="row">Videos per queue</th>
                       <td>1</td>
-                      <td>10</td>
-                      <td>30</td>
+                      <td>20</td>
+                      <td>100</td>
                     </tr>
                     <tr>
                       <th scope="row">Largest file</th>
-                      <td>200 MB</td>
-                      <td>1 GB</td>
+                      <td>500 MB</td>
                       <td>2 GB</td>
+                      <td>4 GB</td>
                     </tr>
                     <tr>
                       <th scope="row">Price</th>
@@ -157,6 +163,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     </tr>
                   </tbody>
                 </table>
+                </div>
               ) : null}
               {s.items ? (
                 <ul className="point-list">
@@ -189,7 +196,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
         </div>
       </main>
       <SiteFooter config={siteConfig} />
-      <span hidden data-free-files={free.files} />
     </>
   );
 }

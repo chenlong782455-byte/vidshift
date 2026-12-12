@@ -1,87 +1,98 @@
 {
-  "title": "About Vidshift — Who Runs This Converter",
-  "description": "Vidshift is an independent converter site run by its owner. Files convert in your browser and never leave your device.",
+  "title": "About Vidshift — who runs this converter",
+  "description": "Vidshift is an independent site run by its owner. It converts MOV and WebM to an MP4 in your browser and does not edit, host, or store the file.",
   "h1": "About Vidshift",
-  "heroText": "Vidshift is an independent site run by its owner, one person. It does one job: converting MOV videos, especially iPhone recordings, into MP4 files that play everywhere.\n\nQuestions go to that same person through the [contact form](/contact/).",
-  "ctas": [],
+  "heroText": "Vidshift is an independent site run by its owner. It is for anyone who has a MOV or a WebM that a phone or a web page will not play, and wants an MP4 without sending the file away.",
+  "ctas": [
+    {
+      "label": "Convert a video",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-it-does",
       "title": "What it does",
-      "body": "The converter reads the video you choose, transcodes it to H.264 video and AAC audio inside an MP4 container, and hands back a preview and a download. Everything runs in your browser, so your files are never uploaded and never stored anywhere.\n\nThe encoder is an open-source WebAssembly build. Disconnect the network after the page loads and the conversion still finishes. The preview and its seek bar let you check picture and sound before you download.",
-      "image": {
-        "src": "/images/mp4-scrub.png",
-        "alt": "A converted MP4 being scrubbed in a player",
-        "credit": "Vidshift illustration",
-        "sourceUrl": "/"
-      },
+      "body": "You choose a video. The page returns a playable preview and a download. How the picture and sound are written is on the [video to MP4 page](/convert-video-to-mp4/).",
       "items": [
         {
-          "title": "In the browser",
-          "body": "The conversion runs on your machine. Nothing is uploaded, and the file is never stored on a server."
+          "title": "What it reads",
+          "body": "A file you pick, including WebM and MOV. Other containers are left for the converter page to list."
         },
         {
-          "title": "A file you can send",
-          "body": "The result is an MP4 that Windows, Android and web players expect, with a preview and a seek bar so you can check it first."
+          "title": "Where it runs",
+          "body": "Browser conversion on your own device. The file is not uploaded, and closing the tab ends the job."
         },
         {
-          "title": "Free to start",
-          "body": "One video up to 200 MB needs no account and no watermark. Larger queues, when they are offered, only raise how many files you can line up."
+          "title": "What you get back",
+          "body": "MP4 output you can play in the page, then save. Hardware encoding is used when the browser offers it, so a long clip finishes sooner on a recent desktop."
         }
       ]
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What it does not do",
-      "body": "It does not edit, trim or compress videos beyond the conversion, it does not host or share your files, and it does not see what you convert. There is no account for the free tool; paid plans exist only to lift the batch limits.\n\nThere is no timeline, no trim, and no effect stack. If the clip needs cutting, that happens in another app before you drop it here. There is no library of your videos, and no link you can send someone else to fetch the result.",
+      "id": "what-it-does-not",
+      "title": "What it leaves out",
+      "body": "The product is a converter, not an editor and not a library.",
       "items": [
         {
-          "title": "Not an editor",
-          "body": "Convert only. Cutting, grading and effects belong in another app."
+          "title": "No cut or grade",
+          "body": "There is no trim, no timeline, and no effect stack. Cut the clip in another app first if it needs cutting."
         },
         {
-          "title": "Not a cloud locker",
-          "body": "No upload, no stored library, and no share link. The download stays on your device."
+          "title": "No share link",
+          "body": "Nothing is hosted. There is no library of past videos and no link you can send someone to fetch the result."
         },
         {
-          "title": "Not another product's desk",
-          "body": "Account, login and billing questions for other converter sites do not belong here."
+          "title": "Not another product",
+          "body": "This site is not VidShift.io. It does not recover that product's login, and it is not affiliated with, sponsored by, or endorsed by any trademark it names."
         }
       ]
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "One person, independently, with no company behind it and no name to put here. Questions go through the contact form and are read by the same person who built the tool.\n\nWrite there about a file that will not convert, a playback problem, or a question about the site."
-    },
-    {
-      "id": "not-vidshift-io",
-      "title": "Not VidShift.io",
-      "body": "This site is an independent, unofficial converter. It is not affiliated with, endorsed by, or a substitute for VidShift.io, and it does not offer that product's login, account recovery or support. If you searched for VidShift.io, this is a different site with a similar name. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "device-test",
-      "title": "Tested on the device that will play it",
-      "body": "A file that plays on the machine that converted it can still fail on the phone or computer it was meant for. The preview on the result screen is a check, not a promise. Send the downloaded MP4 to the target device and play it there before you delete the original. That device test is the only playback proof the site stands behind."
-    },
-    {
-      "id": "how-it-was-built",
-      "title": "How this site was written",
-      "body": "Parts of this site's copy and code were drafted with AI assistance and then reviewed and edited by the owner before they were published. The converter itself is a published WebAssembly build of an open-source encoder, not a model that invents a video. If a sentence on the site is wrong, the contact form is the way to say so."
+      "body": "One person runs the site, with no company name to put here. Questions go through the [contact form](/contact/) and are read by that same person. Public copy is drafted with AI assistance and checked before it is published. If a sentence is wrong, that form is the way to say so."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About Vidshift",
-    "description": "Vidshift is an independent converter site run by its owner. Files convert in your browser and never leave your device."
-  },
-  "assetCredits": [
-    {
-      "src": "/images/mp4-scrub.png",
-      "credit": "Vidshift illustration",
-      "sourceUrl": "/",
-      "license": "ai-image-generated"
-    }
-  ]
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://cliptomp4.app/about/#webpage",
+        "url": "https://cliptomp4.app/about/",
+        "name": "About Vidshift",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        },
+        "publisher": {
+          "@id": "https://cliptomp4.app/#org"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://cliptomp4.app/about/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cliptomp4.app/#org",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
+      }
+    ]
+  }
 }

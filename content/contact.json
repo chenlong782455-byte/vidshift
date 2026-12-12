@@ -1,25 +1,85 @@
 {
   "title": "Contact Vidshift",
-  "description": "Write to Vidshift through the message form: a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "description": "Write to Vidshift through the form on this page about a wrong result, a missing feature, a paid plan, or a deletion request.",
   "h1": "Contact Vidshift",
-  "heroText": "Use the message form below. Every message reaches the site's owner.",
-  "ctas": [],
+  "heroText": "Use the message form on this page. Every message reaches the site's owner, and the form is the way to reach the site. Who that person is is on [About Vidshift](/about/).",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write",
-      "body": "Tell us what you were doing and what went wrong, in as much detail as you can. If a converted file does not play, name the video's length and format and what you expected instead. If it is a billing question, include the date of the payment."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Write about a result that looks wrong, a feature you expected and did not find, a paid plan or a billing question, or a privacy or deletion request.",
+      "items": [
+        {
+          "title": "A wrong result",
+          "body": "Include the input you used and the result you expected, plus the video's length and container if playback failed."
+        },
+        {
+          "title": "A plan or a bill",
+          "body": "Include the date of the payment and which plan the charge was for, so the period can be matched."
+        },
+        {
+          "title": "A deletion request",
+          "body": "Include the email on the account. That is enough to find the record and delete it."
+        }
+      ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We cannot convert files for you by email, recover files after you have closed the browser tab, or help with videos you do not have the rights to convert."
+      "id": "what-we-cannot",
+      "title": "What this site cannot help with",
+      "body": "Some requests have no answer here, even with a clear message.",
+      "items": [
+        {
+          "title": "Convert it for you",
+          "body": "Files are not accepted by message. The conversion runs in your browser on the [MOV and WebM converter](/)."
+        },
+        {
+          "title": "Recover a closed tab",
+          "body": "Once the tab is closed, the video is gone from memory. Keep the original until the download is saved."
+        },
+        {
+          "title": "Rights you do not hold",
+          "body": "Videos you do not have the right to convert are outside what this site will help with. The [terms of use](/terms/) say so."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Vidshift",
-    "url": "https://cliptomp4.app/contact/"
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact Vidshift",
+        "url": "https://cliptomp4.app/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://cliptomp4.app/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

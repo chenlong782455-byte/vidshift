@@ -8,9 +8,9 @@ export const EXTENSIONS = ["mov", "mp4", "m4v", "webm"] as const;
 export type PlanId = "free" | "regular" | "studio";
 
 export const LIMITS: Record<PlanId, { files: number; bytes: number }> = {
-  free: { files: 1, bytes: 200_000_000 },
-  regular: { files: 10, bytes: 1_000_000_000 },
-  studio: { files: 30, bytes: 2_000_000_000 },
+  free: { files: 1, bytes: 500_000_000 },
+  regular: { files: 20, bytes: 2_000_000_000 },
+  studio: { files: 100, bytes: 4_000_000_000 },
 };
 
 export type EngineStep = "read" | "picture" | "sound" | "write";

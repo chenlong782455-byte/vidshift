@@ -1,11 +1,11 @@
 {
   "name": "Vidshift",
   "short_name": "Vidshift",
-  "description": "Convert MOV to MP4 free in your browser. No upload, no sign-up, no watermark — H.264 video and AAC audio, with a playable preview before download.",
+  "description": "Convert MOV and WebM to an MP4 with H.264 video and AAC audio in your browser. No upload, no sign-up, and a playable preview before you download.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0a1416",
-  "theme_color": "#0a1416",
+  "background_color": "#1b2430",
+  "theme_color": "#1b2430",
   "icons": [
     {
       "src": "/favicon.svg",

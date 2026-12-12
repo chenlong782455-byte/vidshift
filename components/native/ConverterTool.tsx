@@ -12,13 +12,13 @@ import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../
 import { ENTRY_OFFER } from "../../lib/paywall-offer";
 import { track } from "../../lib/events";
 
-// Free tier: one video per conversion, up to 200 MB (per lib/plans.ts and the pricing
-// contract: Regular = 10 files at 1 GB, Studio = 30 at 2 GB, sold on /pricing/).
-// Queue cap is Studio's 30 files. The free tier's one-file allowance is a
+// Free tier: one video per conversion, up to 500 MB (lib/plans.ts and the pricing
+// contract: Regular = 20 files at 2 GB, Studio = 100 at 4 GB).
+// Queue cap is Studio's 100 files. The free tier's one-file allowance is a
 // shown limit hint, never a block: a second queued file still converts and
 // the result carries the upgrade moment (the limit-moments contract).
-const MAX_FILES = 30;
-const MAX_BYTES = 200 * 1000 * 1000;
+const MAX_FILES = 100;
+const MAX_BYTES = 500 * 1000 * 1000;
 
 const SAMPLE = {
   href: "/samples/vidshift-sample.mp4",
@@ -301,7 +301,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               title={limitHit.over === "size"
                 ? t.paywallLimitTitle.replace("{name}", limitHit.name).replace("{size}", fmtBytes(limitHit.size))
                 : t.toolErrorCount}
-              limit={limitHit.over === "size" ? { free: 200, paid: 1000, unit: "megabyte" } : { free: 1, paid: 10, unit: "video" }}
+              limit={limitHit.over === "size" ? { free: 500, paid: 2000, unit: "megabyte" } : { free: 1, paid: 20, unit: "video" }}
               freeLabel={t.paywallFreeLabel}
               paidLabel={t.paywallPaidLabel}
               workaround={t.paywallLimitWorkaround}

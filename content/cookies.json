@@ -1,0 +1,77 @@
+{
+  "title": "Cookie Policy — Vidshift",
+  "description": "Vidshift sets only a strictly necessary sign-in session cookie. Aggregate counts use no cookies and store nothing on your device.",
+  "h1": "Cookie Policy",
+  "heroText": "Vidshift sets one cookie, and only after you sign in. There is no advertising cookie and no analytics cookie. Last updated 9 December 2026. How counts are kept is also in the [privacy policy](/privacy/).",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-set",
+      "title": "What is set",
+      "body": "A strictly necessary session cookie keeps you signed in so a paid plan can be recognised. It is not used to track you across other sites, and the free converter does not need it.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Set when you sign in. It holds the session, not your video and not a marketing id. It ends when the session ends or you sign out."
+        },
+        {
+          "title": "Nothing else",
+          "body": "No functional cookie, no advertising cookie, and no third-party cookie. No consent banner is required for a strictly necessary session cookie."
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "title": "Counts without cookies",
+      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier, and no storage on your device.",
+      "items": [
+        {
+          "title": "Not linked to you",
+          "body": "Individual counts are not linked to each other or to an account. Browsers that send Do Not Track or Global Privacy Control are not counted."
+        },
+        {
+          "title": "If that changes",
+          "body": "If analytics or advertising cookies are ever introduced, the privacy policy will be updated first and consent collected before they are set."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookie Policy — Vidshift",
+        "url": "https://cliptomp4.app/cookies/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies",
+            "item": "https://cliptomp4.app/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

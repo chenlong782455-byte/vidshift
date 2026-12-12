@@ -1,0 +1,89 @@
+{
+  "title": "Sign In — Vidshift",
+  "description": "Sign in to Vidshift to queue a batch or a larger file on a paid plan. One free conversion does not need an account.",
+  "h1": "Sign in to Vidshift",
+  "heroText": "Sign in only when a paid plan should queue more than one file, or a file over the free size. One conversion stays available on the home page with no account.",
+  "ctas": [
+    {
+      "label": "Convert one file free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Convert one file free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-sign-in-is-for",
+      "title": "What an account is for",
+      "body": "An account keeps the paid plan on this browser so a batch can start. It is not required to convert a single file.",
+      "items": [
+        {
+          "title": "A batch",
+          "body": "After sign-in, a paid plan can queue a set of clips instead of one file at a time."
+        },
+        {
+          "title": "A larger file",
+          "body": "A file over the free size starts only on a paid plan, and that plan is tied to the account."
+        },
+        {
+          "title": "Not for the free file",
+          "body": "The free conversion on the [home page](/) does not ask you to sign in."
+        }
+      ]
+    },
+    {
+      "id": "account-and-billing",
+      "title": "Email, plans, and leaving",
+      "body": "Google sign-in provides the account email used for purchases and the receipts that go with them. Payment details stay with the hosted checkout, never on this page.",
+      "items": [
+        {
+          "title": "Change or cancel a plan",
+          "body": "Plan changes and cancellation live on the [pricing page](/pricing/), not in this sign-in step."
+        },
+        {
+          "title": "Delete the account",
+          "body": "To delete the account email, write through the form on the [contact page](/contact/) and say it is a deletion request."
+        },
+        {
+          "title": "A wrong result",
+          "body": "A file that converted badly is a message for that same form, with the input and the result you expected. This page cannot rerun a file."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cliptomp4.app/sign-in/#webpage",
+        "url": "https://cliptomp4.app/sign-in/",
+        "name": "Sign In — Vidshift",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vidshift",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sign in",
+            "item": "https://cliptomp4.app/sign-in/"
+          }
+        ]
+      }
+    ]
+  }
+}

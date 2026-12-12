@@ -1,158 +1,177 @@
 {
-  "title": "Vidshift — Convert MOV to MP4 in Your Browser, Free",
-  "description": "Vidshift turns an iPhone MOV file into an MP4 with H.264 video and AAC audio right in your browser. No upload, no sign-up, free.",
-  "h1": "Convert MOV to MP4 in Your Browser with Vidshift",
-  "heroText": "Your iPhone video won't open where you sent it. Vidshift converts a MOV file to an MP4 with H.264 video and AAC audio in a browser conversion that never uploads your file. Pick the video, wait a moment, download MP4. It's free, with no sign-up and no watermark.",
+  "title": "Vidshift — Free MOV and WebM to MP4",
+  "description": "Vidshift turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload, then check it on the target device.",
+  "h1": "Vidshift: free MOV and WebM to MP4",
+  "heroText": "Vidshift turns the video that will not play into an MP4 with H.264 video and AAC audio, in your browser, so the file never leaves your device. One file is free, with no sign-up and no watermark.",
   "ctas": [
     {
-      "label": "Convert my MOV file",
+      "label": "Convert a video",
       "href": "/",
       "primary": true
     },
     {
-      "label": "iPhone to MP4 guide",
-      "href": "/convert-video-to-mp4/",
+      "label": "See batch plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "converter",
-      "title": "The converter",
-      "body": "The tool sits at the top of this page. Drop in a video or pick one from your folder, press Convert, and it returns a finished MP4 you can play and download — you can also queue several files in one go.",
+      "title": "Start with the file",
+      "body": "Choose the file that will not play. Vidshift returns a preview you can play, then a download of the MP4."
+    },
+    {
+      "id": "supported-inputs",
+      "title": "What you can convert",
+      "body": "A MOV file from a phone or camera, and a WebM from a screen recording or a browser export, are the two inputs Vidshift converts. Both come back as one MP4.",
       "items": [
         {
-          "title": "What you give it",
-          "body": "Video files from your device — MOV, MP4, M4V or WebM. Nothing is uploaded; the work happens in your browser."
+          "title": "MOV file",
+          "body": "Phone and camera clips often arrive as a MOV file. The MP4 can be placed in a web page."
         },
         {
-          "title": "What you get",
-          "body": "An MP4 with H.264 video and AAC audio, a playable preview with its own seek bar, and a download button per file."
+          "title": "WebM",
+          "body": "Screen recordings and browser exports often arrive as WebM. Choose that file when the recipient cannot open it."
         },
         {
-          "title": "How long it takes",
-          "body": "A short clip finishes in under a minute on most laptops. The tool shows which stage it is on — read, encode, write — with a progress bar, an elapsed timer and a Cancel button."
+          "title": "Left out",
+          "body": "AVI, MKV, and other containers are not accepted. If the file is refused, it is not one of the two inputs above."
         }
       ]
     },
     {
-      "id": "supported-inputs",
-      "title": "Files it reads",
-      "body": "Vidshift reads an MOV file from an iPhone, iPad or Mac, and also accepts MP4, M4V and WebM if that's what you have. Output is always MP4: H.264 video with an AAC audio track, the combination nearly every phone, computer and web app expects. The conversion runs on an in-browser WebAssembly encoder, so it works the same on any operating system. The free tool is sized for one video up to 200 MB — the limit is shown next to the drop zone, and if a file is over it the tool tells you right away instead of failing mid-way.",
-      "image": {
-        "src": "/images/mp4-scrub.png",
-        "alt": "A converted MP4 being scrubbed through in a video player",
-        "credit": "Vidshift illustration",
-        "sourceUrl": "https://cliptomp4.app/"
-      }
-    },
-    {
       "id": "verify-playback",
-      "title": "Check it before you send it",
-      "body": "A converted file that plays on your machine but not on the recipient's hasn't solved anything. The result screen shows a playable preview of each finished MP4, with play/pause and a seek bar, so you can confirm the picture and audio track are intact before you download. The browser conversion runs locally through [an open-source video conversion project](https://github.com/ffmpegwasm/ffmpeg.wasm), and H.264-in-MP4 is the format Windows, Android and web players are built around, which is why the result opens where the original MOV was refused. For a full playback test, send the downloaded file to the target device before you delete the original.",
-      "image": {
-        "src": "/images/playback-check.png",
-        "alt": "The same video playing on a laptop and a phone after conversion",
-        "credit": "Vidshift illustration",
-        "sourceUrl": "https://cliptomp4.app/"
-      }
+      "title": "Check the target device",
+      "body": "A finished download is not the same as a clip the other person can open. Play the MP4 in the preview on this page, then on the target device before you send it.",
+      "items": [
+        {
+          "title": "Why this pairing",
+          "body": "H.264 in MP4 is broadly compatible in HTML across current major browsers, per the [MDN web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs). AAC is the usual sound track in that MP4, per the [MDN audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs)."
+        },
+        {
+          "title": "What this does not prove",
+          "body": "That guide describes browser playback, not every phone, TV, or desktop player. A playback test on the target device is still yours to run."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Preview here",
+          "body": "Play the preview. Confirm you see a picture and hear the track before you download."
+        },
+        {
+          "title": "Open the MP4",
+          "body": "On the target device, open the downloaded file in the browser or the phone's player, not only in the app that recorded it."
+        },
+        {
+          "title": "Send after the check",
+          "body": "Send the file only after that playback test. A file that fails it is not ready to hand over."
+        }
+      ]
     },
     {
       "id": "example-and-limits",
-      "title": "A worked example",
-      "body": "An iPhone records a two-minute clip as an HEVC MOV. It plays on the phone, but a Windows colleague sees a black rectangle. Drop the file into Vidshift, wait while the progress bar moves through read, encode and write, play the preview, download MP4, and the colleague's player opens it with sound. Want to see the loop without your own file first? The tool carries a sample clip — the Big Buck Bunny trailer (© Blender Foundation, CC-BY 3.0) — one press converts it end to end. The free tier is sized for a single video up to 200 MB; the tool tells you when a second file or a bigger one goes past it. If you regularly convert whole folders, the paid plans raise the queue to 10 files at 1 GB (Regular) and 30 files at 2 GB (Studio). Phone browsers can run out of memory on long recordings; a desktop browser handles them best.",
-      "image": {
-        "src": "/images/phone-wont-open.png",
-        "alt": "An iPhone clip that a Windows laptop refuses to open",
-        "credit": "Vidshift illustration",
-        "sourceUrl": "https://cliptomp4.app/"
-      }
+      "title": "One file, then a batch",
+      "body": "Free use is one file at a time, up to 500 MB, in the standard queue. A second file, or one over that size, waits for a paid plan.",
+      "items": [
+        {
+          "title": "When one file is not enough",
+          "body": "A set of clips, or a file past that size, is a [batch plan](/pricing/) job. Paid queues start now instead of sitting in the free queue."
+        }
+      ]
     },
     {
-      "id": "start",
-      "title": "Ready when your file is",
-      "body": "Scroll up, drop in the video, and download MP4."
-    },
-    {
-      "id": "who-runs",
-      "title": "Who runs Vidshift",
-      "body": "An independent site run by its owner. Read [about Vidshift](/about/) or [write to us](/contact/)."
+      "id": "home-close",
+      "title": "Convert the file now",
+      "body": "Choose the MOV or WebM on this page and take the MP4."
     }
   ],
   "faq": [
     {
-      "question": "Does my video leave my device?",
-      "answer": "No. The conversion runs in your browser and the file is never uploaded to a server. You can convert with the network disconnected once the page has loaded, and the only copy of your video is the one on your own storage."
+      "question": "Why is the MP4 silent?",
+      "answer": "A silent file usually means the source had no audio track, or the track could not be read. The preview on this page plays the AAC audio when a track was converted. If the preview is silent too, the source likely had none."
     },
     {
-      "question": "Will the quality change?",
-      "answer": "The video is re-encoded to H.264 and the audio track to AAC, the same formats iPhones use by default. At these settings most clips look and sound the same as the original, and the preview on the result lets you check before you download."
+      "question": "Do I need an account to convert one file?",
+      "answer": "No. One file converts without an account. A paid plan that queues more than one file is listed on the pricing page, and checkout is not open yet."
     },
     {
-      "question": "Can I convert more than one video at once?",
-      "answer": "You can queue several files in one run, and the free tier is sized for one video up to 200 MB at a time — the tool tells you when a file goes past that. For a standing batch queue of 10 files at 1 GB each (Regular) or 30 files at 2 GB (Studio), see the pricing page."
-    },
-    {
-      "question": "Why not just rename MOV to MP4?",
-      "answer": "Renaming changes the file's label, not its contents, so players that refused the file refuse it again. A real conversion writes new H.264 video and AAC audio into an MP4 container, which is what makes the result open on Windows, Android and web apps."
+      "question": "Is Vidshift the same as VidShift.io?",
+      "answer": "No. Vidshift is an independent site run by its owner. See [who runs Vidshift](/about/). It is not affiliated with VidShift.io or any other converter named on these pages."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": "https://cliptomp4.app/#webpage",
+        "url": "https://cliptomp4.app/",
+        "name": "Vidshift — Free MOV and WebM to MP4",
+        "description": "Vidshift turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser.",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        },
+        "publisher": {
+          "@id": "https://cliptomp4.app/#org"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cliptomp4.app/#website",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/",
+        "publisher": {
+          "@id": "https://cliptomp4.app/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cliptomp4.app/#org",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
+      },
+      {
         "@type": "SoftwareApplication",
         "name": "Vidshift",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Web browser",
         "url": "https://cliptomp4.app/",
-        "description": "Converts MOV and other video files to MP4 with H.264 video and AAC audio entirely in the visitor's browser.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Regular",
-            "price": "9.90",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          }
-        ]
+        "description": "Converts a MOV or WebM file into an MP4 with H.264 video and AAC audio in the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://cliptomp4.app/#org"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does my video leave my device?",
+            "name": "Why is the MP4 silent?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The conversion runs in your browser and the file is never uploaded to a server."
+              "text": "A silent file usually means the source had no audio track, or the track could not be read. The preview on this page plays the AAC audio when a track was converted. If the preview is silent too, the source likely had none."
             }
           },
           {
             "@type": "Question",
-            "name": "Will the quality change?",
+            "name": "Do I need an account to convert one file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The video is re-encoded to H.264 and the audio to AAC, the same formats iPhones use by default; most clips look and sound the same as the original."
+              "text": "No. One file converts without sign-in. Sign in is only for a paid plan that queues more than one file."
             }
           },
           {
             "@type": "Question",
-            "name": "Why not just rename MOV to MP4?",
+            "name": "Is Vidshift the same as VidShift.io?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Renaming changes the label, not the contents. A real conversion writes H.264 video and AAC audio into an MP4 container, which players on Windows, Android and web apps open."
+              "text": "No. Vidshift is an independent site run by its owner. See who runs Vidshift on the about page. It is not affiliated with VidShift.io or any other converter named on these pages."
             }
           }
         ]
