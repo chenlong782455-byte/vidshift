@@ -11,6 +11,13 @@
 .about-hero {
   padding: 48px 0 28px;
 }
+/* Same feature width as main > .page / main > .container. The hero is a
+   section, so the container rule does not catch it. */
+main > .about-hero {
+  box-sizing: border-box;
+  width: min(1200px, 100% - 2 * var(--ss-gutter, 32px));
+  margin-inline: auto;
+}
 
 .about-hero-grid {
   display: grid;

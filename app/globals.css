@@ -358,6 +358,8 @@ section.below th { color: var(--text); background: var(--surface); }
 section.below td { color: var(--text-dim); }
 .page-hero { padding: 44px 0 8px; }
 .page-hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 12px; max-width: 22ch; text-wrap: balance; }
+/* main already insets a direct child to the feature line, so a .container
+   inside it carries no extra gutter. The page's left edge is the header's. */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);

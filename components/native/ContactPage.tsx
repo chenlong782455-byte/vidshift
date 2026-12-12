@@ -11,12 +11,10 @@ export default function ContactPage({ content }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <section className="page-hero">
-          <div className="container">
-            <h1>{content.h1}</h1>
-            <CopyProse text={content.heroText} className="lede" />
-          </div>
-        </section>
+        <header className="page-hero">
+          <h1>{content.h1}</h1>
+          <CopyProse text={content.heroText} className="lede" />
+        </header>
 
         <div className="container contact-layout">
           <div className="contact-form-col">
