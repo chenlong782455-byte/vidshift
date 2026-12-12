@@ -30,7 +30,7 @@ export function SiteHeader({
     <>
     <FunnelTag />
     <header className="site-header">
-      <div className="wrap">
+      <div className="ss-container">
         <nav className="nav" aria-label="Main">
           <Link className="brand" href="/" aria-label="Vidshift home">
             {config.brandLogo ? (
@@ -99,7 +99,7 @@ export function SiteHeader({
 export function SiteFooter({ config = siteConfig }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
-      <div className="wrap">
+      <div className="ss-container">
         <div className="cols">
           {(config.footerGroups ?? []).map((group) => (
             <div key={group.title}>
