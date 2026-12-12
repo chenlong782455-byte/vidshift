@@ -86,7 +86,11 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <span className="price-term">{term}</span>
                     </p>
                     {paid && annual ? (
-                      <p className="price-save">Save {money(p.monthly * 12 - p.annual)} against twelve months.</p>
+                      <p className="price-save">
+                        {id === "studio"
+                          ? "One charge of $199.90 covers the year."
+                          : "One charge of $99 covers the year."}
+                      </p>
                     ) : null}
                     <p className="refund-line" data-refund-terms={id}>
                       {paid
@@ -101,7 +105,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <li>
                         Up to <strong>{formatBytes(p.size)}</strong> per file
                       </li>
-                      {paid ? <li>Batch queue, local conversion, no upload</li> : <li>No account needed</li>}
+                      {paid ? null : <li>No account needed</li>}
                     </ul>
                     {paid ? (
                       <PlanCta planId={planId} name={`Get ${p.name}`} price={money(cents)} />

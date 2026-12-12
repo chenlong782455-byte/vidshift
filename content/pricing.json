@@ -1,6 +1,6 @@
 {
   "title": "Vidshift pricing — Regular and Studio plans",
-  "description": "Vidshift pricing for people who convert MOV and WebM folders. Regular and Studio are monthly plans, with a yearly view on the same card.",
+  "description": "Vidshift pricing for people who convert MOV and WebM folders. Regular and Studio are monthly plans, and each card can show the yearly total.",
   "h1": "Vidshift pricing",
   "heroText": "These plans are for people who convert whole folders of MOV and WebM files, not a single clip. The large figure on each card is the monthly price. Batch size and the largest file live in the comparison.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The card names the plan and who it is for. Switch the card to yearly to see the monthly equivalent, the share saved, and the yearly total.",
+      "body": "The card names the plan and who it is for. Queue size and the largest file sit in the comparison.",
       "items": [
         {
           "title": "Free",
@@ -27,18 +27,18 @@
         },
         {
           "title": "Regular",
-          "body": "For a folder of clips. $9.90 a month. Yearly view: $8.25 a month, save 17%, billed $99 yearly. The queue runs on your device with no waiting on a server."
+          "body": "For a folder of clips. $9.90 a month. Conversion stays on your device, with no upload."
         },
         {
           "title": "Studio",
-          "body": "For a full camera roll. $19.99 a month. Yearly view: $16.66 a month, save 17%, billed $199.90 yearly. Same on-device queue, built for a long sitting."
+          "body": "For a full camera roll. $19.99 a month. Conversion stays on your device, built for a long sitting."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Paid plans differ in how many files you can queue and how large each file can be. Prices stay on the cards.",
+      "body": "The comparison lists the queue and file size for each plan. Prices stay on the cards.",
       "table": {
         "caption": "Plan differences",
         "columns": [
@@ -82,7 +82,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "These answers cover billing only. Batch size and file size are in the comparison above.",
+      "body": "These answers cover billing only.",
       "items": [
         {
           "title": "Can I cancel anytime?",
@@ -98,7 +98,7 @@
         },
         {
           "title": "Is there a free trial?",
-          "body": "No. The converter itself is free for one video at a time. The plans only raise how many files you can queue and how large each file can be."
+          "body": "No. The converter itself is free for one video at a time. Paid plans are for people who need a longer sitting."
         }
       ]
     }
