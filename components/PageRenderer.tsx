@@ -316,6 +316,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // the template invents nothing site-specific.
   const isHome = normalizeRoutePath(route.path) === "/";
   const homeUrl = absoluteSiteUrl("/");
+  const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -328,8 +329,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${homeUrl}#website`,
-    name: config.title || config.brandName,
-    description: config.description,
+    name: homeRoute?.title || content.title || config.title || config.brandName,
+    description: homeRoute?.description || content.description || config.description,
     url: homeUrl,
     publisher: { "@id": `${homeUrl}#organization` },
   } : null;
@@ -338,7 +339,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // a person called "Beat Maker" (claude-seo audit, 2026-11-18). The brand
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
-  const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
   const lastChecked = latestCheckedAt(content);
   const jsonLdCtx = {
     title: pageTitle,
