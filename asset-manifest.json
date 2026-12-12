@@ -6,9 +6,8 @@
     "/images/phone-wont-open.png",
     "/images/playback-check.png",
     "/images/vision-manifest.json",
-    "/images/entities/cmp-batch.svg",
-    "/images/entities/cmp-size.svg",
-    "/images/entities/cmp-price.svg"
+    "/images/entities/batch-size.svg",
+    "/images/entities/file-ceiling.svg"
   ],
   "missing": []
 }

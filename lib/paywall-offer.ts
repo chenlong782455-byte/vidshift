@@ -4,8 +4,8 @@
 // at its own price. The buttons' words live in lib/ui-strings.ts; this file only
 // carries the offer's shape for components/Paywall.tsx.
 export const ENTRY_OFFER = {
-  id: "regular-monthly",
+  id: "regular",
   tierId: "regular",
   href: "/pricing/",
-  terms: "Regular · billed monthly",
+  terms: "Regular · $9.90 a month",
 } as const;

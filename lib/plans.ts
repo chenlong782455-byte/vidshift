@@ -21,7 +21,9 @@ export const PLANS = {
 export type PlanId = keyof typeof PLANS;
 export const PLAN_ORDER: PlanId[] = ["free", "regular", "studio"];
 export function planId(value: string | null | undefined): PlanId {
-  return value === "regular" || value === "studio" ? value : "free";
+  if (value === "regular" || value === "regular-annual") return "regular";
+  if (value === "studio" || value === "studio-annual") return "studio";
+  return "free";
 }
 export function money(cents: number) {
   const dollars = cents / 100;

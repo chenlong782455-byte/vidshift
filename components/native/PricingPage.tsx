@@ -134,14 +134,14 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     <tr>
                       <th scope="row">Videos per queue</th>
                       <td>1</td>
-                      <td>10</td>
-                      <td>30</td>
+                      <td>20</td>
+                      <td>100</td>
                     </tr>
                     <tr>
                       <th scope="row">Largest file</th>
-                      <td>200 MB</td>
-                      <td>1 GB</td>
+                      <td>500 MB</td>
                       <td>2 GB</td>
+                      <td>4 GB</td>
                     </tr>
                     <tr>
                       <th scope="row">Price</th>

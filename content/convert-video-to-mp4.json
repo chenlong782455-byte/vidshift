@@ -1,0 +1,175 @@
+{
+  "title": "Convert video to MP4 — Vidshift",
+  "description": "Convert a video to MP4 in your browser. Vidshift returns H.264 video and an AAC audio track, with a preview you can play before you save the file.",
+  "h1": "Convert video to MP4",
+  "heroText": "Drop in a video and get an MP4 back. Vidshift reads the file you choose, including WebM and MOV, and returns H.264 video with an AAC audio track so a phone and a web page can play it. The conversion stays in your browser. One video needs no account. The same converter also sits on the [home page](/).",
+  "ctas": [
+    {
+      "label": "Convert this video",
+      "href": "/convert-video-to-mp4/",
+      "primary": true
+    },
+    {
+      "label": "See plan limits",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "The page shows a playable preview, then a download of the MP4 output. Play it on this device before you send it on.",
+      "items": [
+        {
+          "title": "Picture and sound",
+          "body": "Video is written as H.264. The audio track is written as AAC, the pair most phones and web players expect inside an MP4."
+        },
+        {
+          "title": "Where the work happens",
+          "body": "Browser conversion on the machine you are using. Nothing is uploaded, so a long clip does not wait on a transfer first."
+        },
+        {
+          "title": "A faster path when the browser has one",
+          "body": "Hardware encoding is used when this browser can encode H.264 that way. Otherwise the same MP4 is written in software on the same device."
+        }
+      ]
+    },
+    {
+      "id": "how-it-runs",
+      "title": "Three moves",
+      "body": "The job is the same whether the source is a phone recording or a screen capture.",
+      "steps": [
+        {
+          "title": "Choose the video",
+          "body": "Pick the file from the folder it already lives in. It stays there while the page reads it."
+        },
+        {
+          "title": "Wait for the MP4",
+          "body": "The page reads the file, writes the new picture and sound, and shows progress. You can keep using the rest of the page."
+        },
+        {
+          "title": "Play, then save",
+          "body": "Scrub the preview. If picture and sound are right, download the MP4 and play it once on the phone or page it is meant for."
+        }
+      ]
+    },
+    {
+      "id": "when-it-fails",
+      "title": "When a file will not play",
+      "body": "A preview on this computer is a check, not a promise for every device. Send the download to the phone and play it there before you delete the original.",
+      "items": [
+        {
+          "title": "A container the page does not read",
+          "body": "If the file is not a video the converter accepts, the page says so instead of returning a broken MP4. WebM and MOV are accepted."
+        },
+        {
+          "title": "A browser that cannot finish",
+          "body": "A recent desktop browser such as Chrome or Edge is the reliable path. A phone browser may refuse a long file even when the desktop finishes it."
+        },
+        {
+          "title": "More than one file",
+          "body": "This page converts the video you chose. A standing queue of many files is what the paid plans on the [pricing page](/pricing/) are for."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the preview plays but the phone does not?",
+      "answer": "Play the downloaded file on the phone it is meant for before you delete the original. A preview on the computer that made the file is not the same device."
+    },
+    {
+      "question": "What should I send if a file is refused?",
+      "answer": "Write through the [contact form](/contact/) with the file's length and container, and the result you expected. Do not attach the video."
+    },
+    {
+      "question": "Where do batch limits live?",
+      "answer": "This page converts the video you chose. How many files a paid plan queues is on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I keep using the page while it runs?",
+      "answer": "Yes. Progress stays on the page, and the rest of the page remains usable while the file is written."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cliptomp4.app/convert-video-to-mp4/#webpage",
+        "url": "https://cliptomp4.app/convert-video-to-mp4/",
+        "name": "Convert video to MP4",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://cliptomp4.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Convert video",
+            "item": "https://cliptomp4.app/convert-video-to-mp4/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vidshift",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://cliptomp4.app/convert-video-to-mp4/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if the preview plays but the phone does not?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Play the downloaded file on the phone it is meant for before you delete the original. A preview on the computer that made the file is not the same device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I send if a file is refused?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form with the file's length and container, and the result you expected. Do not attach the video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do batch limits live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This page converts the video you chose. How many files a paid plan queues is on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep using the page while it runs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Progress stays on the page, and the rest of the page remains usable while the file is written."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

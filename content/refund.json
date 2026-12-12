@@ -1,0 +1,123 @@
+{
+  "title": "Vidshift — Refund policy",
+  "description": "Ask Vidshift about a paid charge through the contact form. The page says what a message should carry and what it will not do.",
+  "h1": "Refund policy",
+  "heroText": "A question about a charge you already paid is a message on the contact form. This page does not convert a file.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-refund-covers",
+      "title": "What you can ask about",
+      "body": "Write when a charge does not match the plan you chose, or when paid work never returned a file.",
+      "items": [
+        {
+          "title": "A charge that looks wrong",
+          "body": "Bring the statement line next to the plan name on your receipt before you write."
+        },
+        {
+          "title": "Paid work that returned nothing",
+          "body": "If the batch queue accepted the job and returned no file, name that file. The result you wanted was a download MP4 with H.264 video."
+        },
+        {
+          "title": "Not a charge",
+          "body": "Picking a file and keeping the free result do not create a payment to reverse."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Use the contact form. Do not send a card number, and do not look for an email address on this page.",
+      "steps": [
+        {
+          "title": "Open the form",
+          "body": "Use [Contact Vidshift](/contact/) and put refund or billing in the first line."
+        },
+        {
+          "title": "Name the charge",
+          "body": "Give the date, the amount you were charged, and the plan name. Plan prices stay on [Plans and Pricing](/pricing/)."
+        },
+        {
+          "title": "Say what you expected",
+          "body": "For a result that looks wrong, include the input and the result you expected."
+        },
+        {
+          "title": "Stay on that message",
+          "body": "The form keeps the message for the owner. There is no separate mailbox on this page."
+        }
+      ]
+    },
+    {
+      "id": "after-you-cancel",
+      "title": "Asking a plan to stop",
+      "body": "A message can also ask that a plan not renew. This page does not change a plan by itself.",
+      "items": [
+        {
+          "title": "Name the plan",
+          "body": "Say which plan the message is about, so a stop request is not read as a refund."
+        },
+        {
+          "title": "Two different requests",
+          "body": "A sentence about a future charge and a sentence about money already paid are not the same request. Write both if both apply."
+        },
+        {
+          "title": "No switch on this page",
+          "body": "There is no cancel control on this page."
+        }
+      ]
+    },
+    {
+      "id": "what-this-page-cannot-do",
+      "title": "What this page cannot do",
+      "body": "Vidshift is an independent site run by its owner. This page cannot reverse a card charge by itself.",
+      "items": [
+        {
+          "title": "No set window",
+          "body": "There is no published number of days that guarantees money back. The message is what the owner has to go on."
+        },
+        {
+          "title": "Not a playback desk",
+          "body": "Questions about file size, or whether a phone opens the file, belong on [Vidshift — Free MOV and WebM to MP4](/)."
+        },
+        {
+          "title": "Not another company",
+          "body": "This is not a card-network dispute desk, and not support for any other converter."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cliptomp4.app/refund/#webpage",
+        "url": "https://cliptomp4.app/refund/",
+        "name": "Vidshift — Refund policy",
+        "description": "Ask Vidshift about a paid charge through the contact form. The page says what a message should carry and what it will not do.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+}
