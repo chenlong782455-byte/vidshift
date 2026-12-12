@@ -115,6 +115,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               <h2>{s.title}</h2>
               <CopyProse text={s.body} />
               {s.id === "comparison" ? (
+                <div className="ss-scroll">
                 <table className="compare-table">
                   <thead>
                     <tr>
@@ -153,6 +154,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     </tr>
                   </tbody>
                 </table>
+                </div>
               ) : null}
               {s.items ? (
                 <ul className="point-list">

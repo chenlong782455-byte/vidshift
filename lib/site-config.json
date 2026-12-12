@@ -831,7 +831,7 @@
   }
 ],
   "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Converts a video file the visitor chooses, including WebM and MOV, into an MP4 with H.264 video and AAC audio, entirely in the visitor's browser, and gives a playable preview and download of the converted file."],"requiresAuth":true,"requiresBilling":true},
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "4efc2e0ae0e7f9248fa6e67856b1945b090b642837805259ab3e7405f8cdad21",
