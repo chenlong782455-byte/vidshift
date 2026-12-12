@@ -119,7 +119,7 @@ a { color: var(--secondary); }
 .brand-logo { width: 24px; height: 24px; display: block; }
 .nav .links a { color: var(--text-dim); text-decoration: none; font-size: 16px; padding: 8px 2px; }
 .nav .links a.header-cta {
-  background: var(--accent); color: var(--accent-ink); font-weight: 600;
+  background: var(--accent); color: #1a1208; font-weight: 600;
   border-radius: 999px; padding: 8px 18px; text-decoration: none;
 }
 .nav .links a.header-cta:hover,
@@ -178,21 +178,33 @@ a { color: var(--secondary); }
   display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch;
 }
 .drop {
+  position: relative;
   border: 2px dashed var(--line); border-radius: var(--radius); background: var(--background);
   padding: 36px 28px; text-align: center; cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   min-height: 220px;
 }
-.drop:hover { border-color: var(--secondary); }
+.drop:hover, .drop:active, .drop.is-pressed { border-color: var(--accent); background: var(--surface-2); }
 .drop.is-over { border-color: var(--accent); background: var(--surface-2); }
+.drop-pick {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; cursor: pointer; color: inherit; position: relative;
+}
 .drop svg { color: var(--text-dim); }
 .drop strong { font-family: "Gabarito", sans-serif; font-size: 20px; }
-.drop span { color: var(--text-dim); font-size: 15px; }
+.drop-copy { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
+.drop-status { margin: 0; min-height: 1.2em; color: var(--text); font-size: 15px; }
+.drop-file {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  opacity: 0.011; cursor: pointer; font-size: 16px; z-index: 2;
+}
+.drop.is-pressed { border-style: solid; }
 .choose {
+  position: relative; z-index: 3; pointer-events: none;
   margin-top: 6px; background: var(--surface-2); border: 1px solid var(--line);
   color: var(--text); cursor: pointer; font: inherit; font-size: 15px;
-  padding: 10px 18px; min-height: 40px; border-radius: var(--radius);
+  padding: 10px 18px; min-height: 44px; border-radius: var(--radius);
 }
 .choose:hover { border-color: var(--secondary); }
 .file-chip {
@@ -224,7 +236,7 @@ a { color: var(--secondary); }
 .btn-primary:active { background: #c9a51c; }
 .btn-primary[aria-disabled="true"] { background: #4c4636; color: #9a907a; cursor: not-allowed; }
 .btn-primary[aria-disabled="true"]:hover { background: #4c4636; }
-a.btn-primary { text-decoration: none; }
+a.btn-primary, label.btn-primary { text-decoration: none; }
 
 .btn-quiet {
   background: none; border: none; color: var(--text-dim); text-decoration: underline;

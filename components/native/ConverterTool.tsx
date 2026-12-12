@@ -62,6 +62,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   // monthly billing); the page states no other price for the plan.
   const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton };
   const [dragOver, setDragOver] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [playTime, setPlayTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -79,6 +80,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   }, []);
 
   const accept = (picked: File[]) => {
+    setPickerOpen(false);
     if (!picked.length) return;
     setError(null);
     setErrorKind(null);
@@ -243,7 +245,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 
   const dropzone = (
     <div
-      className={`drop${dragOver ? " is-over" : ""}`}
+      className={`drop${dragOver ? " is-over" : ""}${pickerOpen ? " is-pressed" : ""}`}
       data-dropzone="true"
       onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
       onDragLeave={() => setDragOver(false)}
@@ -253,31 +255,39 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         accept(Array.from(e.dataTransfer.files));
       }}
     >
-      <div>
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
-          <path
-            d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <strong>{t.toolDrop}</strong>
-      </div>
-      <button className="btn-quiet2" type="button" onClick={() => inputRef.current?.click()}>{t.toolChoose}</button>
-      <input
-        ref={inputRef}
-        type="file"
-        accept={ACCEPT}
-        multiple
-        className="visually-hidden-input"
-        data-tool-input="source"
-        aria-label={t.toolChoose}
-        tabIndex={-1}
-        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
-      />
+      <label className="drop-pick" htmlFor="vidshift-source">
+        <span className="drop-copy">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
+            <path
+              d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <strong>{t.toolDrop}</strong>
+        </span>
+        <span className="choose" aria-hidden="true">{t.toolChoose}</span>
+        <input
+          id="vidshift-source"
+          ref={inputRef}
+          type="file"
+          accept={ACCEPT}
+          multiple
+          className="drop-file"
+          data-tool-input="source"
+          aria-label={t.toolChoose}
+          onPointerDown={() => setPickerOpen(true)}
+          onFocus={() => setPickerOpen(true)}
+          onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
+          onBlur={() => setPickerOpen(false)}
+        />
+      </label>
+      <p className="drop-status" role="status" aria-live="polite">
+        {pickerOpen ? "Opening file picker…" : ""}
+      </p>
     </div>
   );
 
@@ -317,16 +327,21 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             </ul>
           )}
           <div className="row2">
+            {ready ? (
             <button
               className="btn-primary"
               type="button"
               data-tool-primary="true"
               data-jtbd-action="convert"
-              aria-disabled={!ready}
-              onClick={() => { if (ready) void run(); else inputRef.current?.click(); }}
+              onClick={() => { void run(); }}
             >
-              {ready ? t.toolStart : t.toolNeedFile}
+              {t.toolStart}
             </button>
+            ) : (
+            <label className="btn-primary" htmlFor="vidshift-source" data-tool-primary="true">
+              {t.toolNeedFile}
+            </label>
+            )}
             {files.length > 0 && (
               <button className="link-clear" type="button" onClick={clear}>{t.toolClear}</button>
             )}
