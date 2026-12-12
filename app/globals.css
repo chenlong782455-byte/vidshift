@@ -88,10 +88,15 @@ body { min-height: 100vh; margin: 0; }
 h1, h2, h3 { font-family: Outfit, "Atkinson Hyperlegible", sans-serif; font-weight: 700; letter-spacing: -0.02em; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .container { box-sizing: border-box; width: 100%; min-width: 0; }
-/* A page wrapper is not a second inset. Header and page share main's feature
-   line, so the wrapper adds no padding of its own. */
+/* The kit paints a direct child of main full-bleed, so the page wrapper
+   carries the feature width and the gutter itself. */
 main > .page,
-main > .container { padding-inline: 0; margin-inline: 0; max-width: none; width: 100%; }
+main > .container {
+  box-sizing: border-box;
+  width: min(1200px, 100% - 2 * 32px);
+  margin-inline: auto;
+  padding-inline: 0;
+}
 .prose-stack { min-width: 0; max-width: 100%; }
 .ss-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .compare-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -386,6 +391,7 @@ section.below td { color: var(--text-dim); }
 .tier-cta:hover { background: #efcf3f; color: var(--on-accent); }
 .tier-cta.is-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
 .tier-cta.is-secondary:hover { border-color: var(--secondary); background: var(--surface-2); color: var(--text); }
+.tier-cta.is-coming { background: transparent; color: var(--text-dim); font-weight: 600; border: 1px dashed var(--line); }
 .tier-note { color: var(--text-dim); font-size: 15px; margin: 0; }
 .billing-toggle { display: inline-flex; gap: 8px; margin-top: 18px; }
 .billing-btn {
