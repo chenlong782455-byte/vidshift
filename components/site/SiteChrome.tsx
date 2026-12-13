@@ -58,13 +58,14 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
-            <Link
-              className="header-cta"
+            <a
+              className="header-cta nav-keep"
               href="/convert-video-to-mp4/"
               aria-current={current(path, "/convert-video-to-mp4/")}
+              style={{ color: "#1a1208", backgroundColor: "#e6c229", WebkitTextFillColor: "#1a1208" }}
             >
               Convert now
-            </Link>
+            </a>
             <button
               className="menu-toggle"
               aria-expanded={open}

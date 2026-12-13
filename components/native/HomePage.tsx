@@ -49,6 +49,21 @@ export default function HomePage({ content }: NativeRouteProps) {
               )}
             </section>
           ))}
+          {(content.faq ?? []).length > 0 ? (
+            <section id="faq" className="below">
+              <h2>Questions people ask</h2>
+              <dl className="faq-list">
+                {(content.faq ?? []).map((q) => (
+                  <div key={q.question} className="faq-item">
+                    <dt>{q.question}</dt>
+                    <dd>
+                      <CopyProse text={q.answer} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={siteConfig} />
