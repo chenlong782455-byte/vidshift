@@ -69,11 +69,13 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
+  const blobsRef = useRef<Map<string, Blob>>(new Map());
   const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => () => {
+    blobsRef.current.clear();
     results.forEach((r) => URL.revokeObjectURL(r.url));
     if (tickRef.current) clearInterval(tickRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -83,6 +85,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     if (!picked.length) return;
     setError(null);
     setErrorKind(null);
+    blobsRef.current.clear();
     results.forEach((r) => URL.revokeObjectURL(r.url));
     setResults([]);
     setDownloadStarted(false);
@@ -122,13 +125,18 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
       const out = await convertFiles(files, onProgress);
-      const next: Result[] = out.map((o, i) => ({
-        name: o.name,
-        url: URL.createObjectURL(new Blob([o.bytes as BlobPart], { type: "video/mp4" })),
-        bytes: o.bytes.byteLength,
-        sourceName: files[i]?.name ?? o.name,
-        sourceBytes: o.sourceBytes,
-      }));
+      blobsRef.current.clear();
+      const next: Result[] = out.map((o, i) => {
+        const blob = new Blob([o.bytes as BlobPart], { type: "video/mp4" });
+        blobsRef.current.set(o.name, blob);
+        return {
+          name: o.name,
+          url: URL.createObjectURL(blob),
+          bytes: o.bytes.byteLength,
+          sourceName: files[i]?.name ?? o.name,
+          sourceBytes: o.sourceBytes,
+        };
+      });
       results.forEach((r) => URL.revokeObjectURL(r.url));
       setResults(next);
       setPhase("done");
@@ -167,6 +175,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 
   const reset = () => {
     cancelConversion();
+    blobsRef.current.clear();
     results.forEach((r) => URL.revokeObjectURL(r.url));
     setFiles([]);
     setResults([]);
@@ -245,9 +254,28 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     : errorKind === "cancelled" ? "cancelled"
     : "conversion-failed";
 
-  const noteDownload = (r: Result) => {
+  const noteDownload = (r: Result, event: React.MouseEvent<HTMLAnchorElement>) => {
+    const filename = r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`;
+    const blob = blobsRef.current.get(r.name);
+    // Save from the click itself. A blob href can be swallowed (Clarity's
+    // dead-click replay never starts a download) or revoked before the
+    // browser reads it. The anchor stays a real download link for tests
+    // and middle-click; this path is what a primary click uses.
+    if (blob && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      const fresh = URL.createObjectURL(blob);
+      const saver = document.createElement("a");
+      saver.href = fresh;
+      saver.download = filename;
+      saver.rel = "noopener";
+      document.body.appendChild(saver);
+      saver.click();
+      saver.remove();
+      window.setTimeout(() => URL.revokeObjectURL(fresh), 60_000);
+    }
     setDownloadStarted(true);
-    track("export", { tool: "mov-to-mp4", bytes: r.bytes, name: r.name });
+    track("export", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
+    track("download", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
   };
 
   const dropzone = (
@@ -393,7 +421,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   download={r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`}
                   data-tool-output
                   data-shipsite-export="mp4"
-                  onClick={() => noteDownload(r)}
+                  onClick={(event) => noteDownload(r, event)}
                 >
                   {t.toolDownload}
                 </a>
