@@ -142,22 +142,7 @@ a { color: var(--secondary); }
   font-weight: 700;
   color: var(--accent);
 }
-a.btn-dl {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: Outfit, sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  text-decoration: none;
-  cursor: pointer;
-}
-a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
+
 .sr-dl {
   position: absolute;
   width: 1px;
@@ -208,7 +193,7 @@ a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
   -webkit-text-fill-color: #1a1208 !important;
   forced-color-adjust: none;
   font-weight: 700;
-  border-radius: 999px; padding: 10px 18px; min-height: 44px;
+  border-radius: var(--radius); padding: 10px 18px; min-height: 44px;
   display: inline-flex; align-items: center; text-decoration: none;
 }
 .nav .links a.header-cta:hover,
@@ -234,6 +219,10 @@ a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
 /* Phone: one short row + menu drawer */
 .phone-menu { display: none; }
 .phone-menu[hidden] { display: none; }
+
+/* Three button looks, the same on every page.
+   Primary: the one filled action. Secondary: the other button. Quiet: a text action. */
+/* Button looks are defined once, after the tool card rules. */
 @media (max-width: 900px) {
   .wrap, .container { padding: 0; width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0; }
   .nav .links a:not(.nav-keep) { display: none; }
@@ -286,19 +275,19 @@ a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
 .chip.on { background: var(--accent); color: var(--on-accent); }
 .result-block { display: flex; flex-direction: column; gap: 12px; }
 .result { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: relative; z-index: 2; }
-.btn-dl {
+a.btn-dl {
   appearance: none;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-  color: #1a1208;
-  background: var(--accent, #e6c229);
-  border: 0;
-  border-radius: 999px;
-  padding: 10px 18px;
   position: relative;
   z-index: 3;
   pointer-events: auto;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  -webkit-text-fill-color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  border-radius: var(--radius);
 }
 .download-started { color: var(--text, #eae4d6); font-size: 14px; }
 .result-offer { position: relative; z-index: 1; margin-top: 12px; pointer-events: none; }
@@ -368,44 +357,73 @@ a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
 .action-col { display: flex; flex-direction: column; gap: 14px; }
 .bench .btn-primary { width: auto; max-width: 100%; }
 
-.btn-primary {
+/* Three button looks, the same on every page.
+   Primary: ticket yellow, dark ink, 10px corners.
+   Secondary: surface fill, hairline, same corners.
+   Quiet: no fill, underlined, same corners. */
+.btn-primary,
+.about-btn,
+.tier-cta:not(.is-secondary):not(.is-coming),
+.drop .btn-choose {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 56px; padding: 0 28px; border-radius: var(--radius);
+  min-height: 48px; padding: 0 22px; border-radius: var(--radius);
   background: var(--accent); color: var(--accent-ink);
-  font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px;
-  border: none; cursor: pointer; transition: background 0.15s ease;
-  text-align: center; width: auto; max-width: 100%;
+  -webkit-text-fill-color: var(--accent-ink);
+  font-family: Outfit, sans-serif; font-weight: 700; font-size: 16px;
+  border: none; cursor: pointer; text-align: center;
+  text-decoration: none; width: auto; max-width: 100%;
 }
-.btn-primary:hover { background: #ffe56a; }
-.btn-primary:active { background: #c9a51c; }
+.btn-primary:hover,
+.about-btn:hover,
+.tier-cta:not(.is-secondary):not(.is-coming):hover,
+.drop .btn-choose:hover { background: #ffe56a; color: var(--accent-ink); }
+.btn-primary:active,
+.about-btn:active,
+.tier-cta:not(.is-secondary):not(.is-coming):active,
+.drop .btn-choose:active { background: #c9a51c; color: var(--accent-ink); }
 .btn-primary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .btn-primary[aria-disabled="true"]:hover { background: var(--accent); }
-a.btn-primary { text-decoration: none; }
-
-.btn-quiet {
-  background: none; border: none; color: var(--text-dim); text-decoration: underline;
-  cursor: pointer; font: inherit; font-size: 15px; padding: 10px; min-height: 44px;
-}
-.btn-quiet:hover { color: var(--text); }
-.btn-quiet2 {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 40px; padding: 8px 16px; border-radius: var(--radius);
-  background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
-  cursor: pointer; font: inherit; font-size: 15px; text-decoration: none;
-}
-.btn-quiet2:hover { border-color: var(--secondary); }
-/* Choose file is the drop zone's primary path: solid ticket yellow, dark ink,
-   larger than the quiet style so it reads as the next step. */
+.btn-primary { min-height: 56px; padding: 0 28px; font-size: 18px; }
 .drop .btn-choose {
-				  display: inline-flex; align-items: center; justify-content: center;
-				  min-height: 52px; padding: 12px 28px; border-radius: var(--radius);
-				  background: #e6c229; color: #1a1208; -webkit-text-fill-color: #1a1208;
-				  border: none; cursor: pointer;
-				  font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px;
-				  text-decoration: none; position: relative; z-index: 1; pointer-events: none;
-					}
-.drop .btn-choose:hover { background: #ffe56a; color: #1a1208; }
-.drop .btn-choose:active { background: #c9a51c; color: #1a1208; }
+  min-height: 52px; padding: 12px 28px; font-size: 18px;
+  position: relative; z-index: 1; pointer-events: none;
+}
+
+.btn-secondary,
+.btn-mp3,
+.tier-cta.is-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 16px; border-radius: var(--radius);
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  -webkit-text-fill-color: var(--text);
+  cursor: pointer; font: inherit; font-size: 15px; font-weight: 650;
+  text-decoration: none; text-align: center;
+}
+.btn-secondary:hover,
+.btn-mp3:hover,
+.tier-cta.is-secondary:hover {
+  border-color: var(--secondary); background: var(--surface-2); color: var(--text);
+}
+
+.btn-quiet,
+.btn-quiet2,
+.tier-cta.is-coming,
+a.btn-dl,
+.btn-dl,
+.link-clear {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 12px; border-radius: var(--radius);
+  background: none; border: none; color: var(--text-dim);
+  -webkit-text-fill-color: var(--text-dim);
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; text-align: center;
+}
+.btn-quiet:hover,
+.btn-quiet2:hover,
+.tier-cta.is-coming:hover,
+a.btn-dl:hover,
+.btn-dl:hover,
+.link-clear:hover { color: var(--text); -webkit-text-fill-color: var(--text); background: none; }
 .link-clear {
   background: none; border: none; color: var(--text-dim); text-decoration: underline;
   cursor: pointer; font: inherit; font-size: 15px; padding: 12px 8px; min-height: 44px;
@@ -508,16 +526,7 @@ section.below td { color: var(--text-dim); }
 .tier-card ul { list-style: disc; padding-left: 22px; color: var(--text-dim); font-size: 15px; margin: 0; }
 .tier-card ul li { margin-bottom: 6px; }
 .tier-card .btn-primary, .tier-card .tier-cta { margin-top: auto; }
-.tier-cta {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 18px; border-radius: var(--radius);
-  background: var(--accent); color: var(--on-accent); font-weight: 700;
-  text-decoration: none; text-align: center;
-}
-.tier-cta:hover { background: #efcf3f; color: var(--on-accent); }
-.tier-cta.is-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
-.tier-cta.is-secondary:hover { border-color: var(--secondary); background: var(--surface-2); color: var(--text); }
-.tier-cta.is-coming { background: transparent; color: var(--text-dim); font-weight: 600; border: 1px dashed var(--line); cursor: pointer; font: inherit; text-align: center; }
+.tier-card .tier-cta { width: 100%; }
 .tier-note { color: var(--text-dim); font-size: 15px; margin: 0; }
 .billing-toggle { display: inline-flex; gap: 8px; margin-top: 18px; }
 .billing-btn {
