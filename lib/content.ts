@@ -141,6 +141,9 @@ function sanitizeHeading(value: string): string {
   const withoutToken = next.replace(new RegExp(VISITOR_PIPELINE_TOKEN.source, "gi"), "").replace(/\s+/g, " ").trim();
   if (withoutToken !== next) next = softenShouting(withoutToken);
   if (!next) return "";
+  // A leading lowercase letter that is already part of a product name
+  // (iPhone, iPad, macOS) stays as written. Capitalizing it invents "IPhone".
+  if (/^(?:iPhone|iPad|iPod|iOS|iMac|macOS|watchOS|tvOS)\b/.test(next)) return next;
   return next.replace(/^([a-z])/, (match) => match.toUpperCase());
 }
 

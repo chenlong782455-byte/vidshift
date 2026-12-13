@@ -98,6 +98,7 @@ main > .container {
   padding-inline: 0;
 }
 .prose-stack { min-width: 0; max-width: 100%; }
+html { color-scheme: dark; }
 .ss-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .compare-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 15px; }
 .compare-table th, .compare-table td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -148,9 +149,11 @@ a { color: var(--secondary); }
 .nav .links a.header-cta:visited,
 .nav .links a.nav-keep:link,
 .nav .links a.nav-keep:visited {
-  background: #e6c229 !important;
+  background-color: #e6c229 !important;
+  background-image: none !important;
   color: #1a1208 !important;
   -webkit-text-fill-color: #1a1208 !important;
+  forced-color-adjust: none;
   font-weight: 700;
   border-radius: 999px; padding: 10px 18px; min-height: 44px;
   display: inline-flex; align-items: center; text-decoration: none;
@@ -377,6 +380,7 @@ section.below h2 { font-size: 28px; margin: 0 0 10px; text-wrap: balance; }
 section.below p { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; text-wrap: pretty; }
 section.below ul { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; padding-left: 22px; }
 section.below li { margin-bottom: 6px; }
+.page-updated { color: var(--text-dim); font-size: 14px; margin: var(--space-section) 0 0; }
 section.below table { border-collapse: collapse; font-size: 15px; margin: 8px 0 16px; }
 section.below th, section.below td { border: 1px solid var(--line); padding: 8px 14px; text-align: left; }
 section.below th { color: var(--text); background: var(--surface); }
