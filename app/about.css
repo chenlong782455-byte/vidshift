@@ -60,22 +60,7 @@ main > .about-hero {
   margin: 22px 0 0;
 }
 
-.about-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
-  background: var(--accent, #e6c229);
-  color: var(--accent-ink, #1a1208);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.about-btn:hover {
-  filter: brightness(1.06);
-}
+/* Fill, ink and corner radius come from the shared primary button. */
 
 .about-link {
   color: var(--accent, #e6c229);
