@@ -47,6 +47,11 @@ export default function HomePage({ content }: NativeRouteProps) {
                   ))}
                 </ol>
               )}
+              {section.id === "convert-another-file" ? (
+                <p>
+                  <a href="#converter">Convert another file</a>
+                </p>
+              ) : null}
             </section>
           ))}
           {(content.faq ?? []).length > 0 ? (
@@ -64,6 +69,9 @@ export default function HomePage({ content }: NativeRouteProps) {
               </dl>
             </section>
           ) : null}
+          <p className="page-updated">
+            Last updated <time dateTime="2026-12-13">2026-12-13</time>
+          </p>
         </div>
       </main>
       <SiteFooter config={siteConfig} />

@@ -95,6 +95,69 @@
       "id": "home-close",
       "title": "Convert the file now",
       "body": "Choose the MOV or WebM on this page and take the MP4."
+    },
+    {
+      "id": "convert-iphone-mov-to-mp4",
+      "title": "Convert on this page",
+      "body": "Use this page to convert iphone mov to mp4: in the browser, turn an iPhone MOV into an MP4 with H.264 video and AAC audio. The file is not uploaded. The converter is already at the top of this page. Choose the clip, play the preview, then download the MP4."
+    },
+    {
+      "id": "why-iphone-mov-wont-open",
+      "title": "Why an iPhone MOV will not open",
+      "body": "An iPhone often records a MOV that uses HEVC (H.265) for the picture. A Windows PC, an older phone, or a web page that only plays H.264 then shows a black frame, no picture, or a file the player refuses. The container is MOV, so renaming it to .mp4 does not change the picture codec. Converting to H.264 video and AAC audio in an MP4 is what the other device can open."
+    },
+    {
+      "id": "three-steps-to-mp4",
+      "title": "Three steps to an MP4",
+      "body": "Three steps, on this page: choose the iPhone MOV, convert it in the browser, then download the MP4.",
+      "steps": [
+        {
+          "title": "Choose the iPhone MOV",
+          "body": "Pick the file from the phone or from the folder you copied it into. It stays on this device."
+        },
+        {
+          "title": "Convert in the browser",
+          "body": "The page turns that MOV into an MP4 with H.264 video and AAC audio. Nothing is uploaded."
+        },
+        {
+          "title": "Download the MP4",
+          "body": "Save the file the page offers. The original MOV is still on your device."
+        }
+      ]
+    },
+    {
+      "id": "play-before-you-send",
+      "title": "Play it before you send it",
+      "body": "The preview on this page should show a picture and play the sound. Then open the downloaded MP4 on the phone or computer you will send it to, in that device's own player, before you delete the original."
+    },
+    {
+      "id": "not-an-upload-tool",
+      "title": "Not an upload or watermark tool",
+      "body": "Some converters ask you to upload the clip and stamp a watermark on the download. This page does neither. The MOV is read in your browser, and the MP4 you download is the file itself, not a branded copy."
+    },
+    {
+      "id": "iphone-mov-questions",
+      "title": "Questions about iPhone MOV",
+      "body": "Three things people ask before they convert iPhone MOV to MP4 on this page.",
+      "items": [
+        {
+          "title": "Will the sound come across?",
+          "body": "When the MOV has an audio track the browser can read, the MP4 carries it as AAC. If the preview is silent, the source likely had no readable track."
+        },
+        {
+          "title": "Does the file leave this device?",
+          "body": "No. The conversion runs in the browser. The MOV is not uploaded."
+        },
+        {
+          "title": "Can I convert another clip the same way?",
+          "body": "Yes. One file at a time on the free page. Choose the next MOV after this download finishes."
+        }
+      ]
+    },
+    {
+      "id": "convert-another-file",
+      "title": "Convert another file",
+      "body": "The same converter is still at the top of this page. Choose the next iPhone MOV and take another MP4."
     }
   ],
   "faq": [
@@ -128,6 +191,8 @@
         "url": "https://cliptomp4.app/",
         "name": "Vidshift — Free MOV and WebM to MP4",
         "description": "Vidshift at cliptomp4.app turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload. This site is not vidshift.io.",
+        "dateModified": "2026-12-13",
+        "datePublished": "2026-08-01",
         "isPartOf": {
           "@id": "https://cliptomp4.app/#website"
         },
