@@ -258,10 +258,15 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     : errorKind === "cancelled" ? "cancelled"
     : "conversion-failed";
 
+  const openPicker = () => {
+    inputRef.current?.click();
+  };
+
   const dropzone = (
     <div
       className={`drop${dragOver ? " is-over" : ""}`}
       data-dropzone="true"
+      onClick={openPicker}
       onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
       onDragLeave={() => setDragOver(false)}
       onDrop={(e) => {
@@ -270,7 +275,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         accept(Array.from(e.dataTransfer.files));
       }}
     >
-      <div>
+      <div aria-hidden="true">
         <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
           <path
             d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
@@ -283,7 +288,14 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         </svg>
         <strong>{t.toolDrop}</strong>
       </div>
-      <button className="btn-quiet2" type="button" onClick={() => inputRef.current?.click()}>{t.toolChoose}</button>
+      <button
+        className="btn-choose"
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          openPicker();
+        }}
+      >{t.toolChoose}</button>
       <input
         ref={inputRef}
         type="file"
