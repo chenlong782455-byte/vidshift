@@ -1,8 +1,8 @@
 {
   "title": "Vidshift — Free MOV and WebM to MP4",
-  "description": "Vidshift turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload, then check it on the target device.",
+  "description": "Vidshift at cliptomp4.app turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload. This site is not vidshift.io.",
   "h1": "Vidshift: free MOV and WebM to MP4",
-  "heroText": "Vidshift turns the video that will not play into an MP4 with H.264 video and AAC audio, in your browser, so the file never leaves your device. One file is free, with no sign-up and no watermark.",
+  "heroText": "Vidshift at cliptomp4.app converts one local MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. The file never leaves your device. One file is free, with no sign-up and no watermark. This site is not vidshift.io.",
   "ctas": [
     {
       "label": "Convert a video",
@@ -20,6 +20,17 @@
       "id": "converter",
       "title": "Start with the file",
       "body": "Choose the file that will not play. Vidshift returns a preview you can play, then a download of the MP4."
+    },
+    {
+      "id": "what-vidshift-is",
+      "title": "What Vidshift is",
+      "body": "Vidshift at cliptomp4.app converts one local MOV or WebM file to an MP4 with H.264 video and AAC audio in your browser. The file is not uploaded. One file is free, with no account and no watermark. This site is independent and is not vidshift.io.",
+      "items": [
+        {
+          "title": "A check you can run",
+          "body": "On the [convert video page](/convert-video-to-mp4/), the sample is the Big Buck Bunny trailer by Blender Foundation (peach.blender.org, CC-BY 3.0). Convert it, play the preview, then open the downloaded MP4 on the device you will send it to."
+        }
+      ]
     },
     {
       "id": "supported-inputs",
@@ -88,6 +99,14 @@
   ],
   "faq": [
     {
+      "question": "What is Vidshift?",
+      "answer": "Vidshift at cliptomp4.app converts one local MOV or WebM file to an MP4 with H.264 video and AAC audio in your browser. The file is not uploaded. One file is free, with no account and no watermark. It is an independent site and is not vidshift.io."
+    },
+    {
+      "question": "How can I check a conversion without my own file?",
+      "answer": "On the convert video page, the sample is the Big Buck Bunny trailer by Blender Foundation (peach.blender.org, CC-BY 3.0). Convert that clip, play the preview, then open the downloaded MP4 on the device you will send it to."
+    },
+    {
       "question": "Why is the MP4 silent?",
       "answer": "A silent file usually means the source had no audio track, or the track could not be read. The preview on this page plays the AAC audio when a track was converted. If the preview is silent too, the source likely had none."
     },
@@ -108,7 +127,7 @@
         "@id": "https://cliptomp4.app/#webpage",
         "url": "https://cliptomp4.app/",
         "name": "Vidshift — Free MOV and WebM to MP4",
-        "description": "Vidshift turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser.",
+        "description": "Vidshift at cliptomp4.app turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload. This site is not vidshift.io.",
         "isPartOf": {
           "@id": "https://cliptomp4.app/#website"
         },
@@ -152,6 +171,22 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What is Vidshift?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vidshift at cliptomp4.app converts one local MOV or WebM file to an MP4 with H.264 video and AAC audio in your browser. The file is not uploaded. One file is free, with no account and no watermark. It is an independent site and is not vidshift.io."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check a conversion without my own file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the convert video page, the sample is the Big Buck Bunny trailer by Blender Foundation (peach.blender.org, CC-BY 3.0). Convert that clip, play the preview, then open the downloaded MP4 on the device you will send it to."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why is the MP4 silent?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -163,7 +198,7 @@
             "name": "Do I need an account to convert one file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. One file converts without sign-in. Sign in is only for a paid plan that queues more than one file."
+              "text": "No. One file converts without an account. A paid plan that queues more than one file is listed on the pricing page, and checkout is not open yet."
             }
           },
           {
@@ -171,7 +206,7 @@
             "name": "Is Vidshift the same as VidShift.io?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Vidshift is an independent site run by its owner. See who runs Vidshift on the about page. It is not affiliated with VidShift.io or any other converter named on these pages."
+              "text": "No. Vidshift is an independent site run by its owner. See who runs Vidshift at /about/. It is not affiliated with VidShift.io or any other converter named on these pages."
             }
           }
         ]
