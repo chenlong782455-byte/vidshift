@@ -181,19 +181,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setDownloadStarted(false);
   };
 
-  const saveMp4 = (r: Result) => {
-    if (!r.url) return;
-    // Same-document temporary anchor: the blob stays on this page, no navigation.
-    const a = document.createElement("a");
-    a.href = r.url;
-    a.download = r.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setDownloadStarted(true);
-    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes, source: "download" });
-  };
-
   const loadSample = async () => {
     setError(null);
     setErrorKind(null);
@@ -258,57 +245,50 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     : errorKind === "cancelled" ? "cancelled"
     : "conversion-failed";
 
-  const openPicker = () => {
-    inputRef.current?.click();
+  const noteDownload = (r: Result) => {
+    setDownloadStarted(true);
+    track("export", { tool: "mov-to-mp4", bytes: r.bytes, name: r.name });
   };
 
   const dropzone = (
-    <div
-      className={`drop${dragOver ? " is-over" : ""}`}
-      data-dropzone="true"
-      onClick={openPicker}
-      onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-      onDragLeave={() => setDragOver(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setDragOver(false);
-        accept(Array.from(e.dataTransfer.files));
-      }}
-    >
-      <div aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
-          <path
-            d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <strong>{t.toolDrop}</strong>
-      </div>
-      <button
-        className="btn-choose"
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          openPicker();
-        }}
-      >{t.toolChoose}</button>
-      <input
-        ref={inputRef}
-        type="file"
-        accept={ACCEPT}
-        multiple
-        className="visually-hidden-input"
-        data-tool-input="source"
-        aria-label={t.toolChoose}
-        tabIndex={-1}
-        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
-      />
-    </div>
-  );
+	    <label
+	      className={`drop${dragOver ? " is-over" : ""}`}
+	      data-dropzone="true"
+	      onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+	      onDragLeave={() => setDragOver(false)}
+	      onDrop={(e) => {
+	        e.preventDefault();
+	        setDragOver(false);
+	        accept(Array.from(e.dataTransfer.files));
+	      }}
+	    >
+	      <span className="drop-copy">
+	        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="drop-icon">
+	          <path
+	            d="M12 16V5m0 0l-4.5 4.5M12 5l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+	            fill="none"
+	            stroke="currentColor"
+	            strokeWidth="1.8"
+	            strokeLinecap="round"
+	            strokeLinejoin="round"
+	          />
+	        </svg>
+	        <strong>{t.toolDrop}</strong>
+	        <span>{t.toolDropHint}</span>
+	      </span>
+	      <span className="btn-choose">{t.toolChoose}</span>
+	      <input
+	        ref={inputRef}
+	        type="file"
+	        accept={ACCEPT}
+	        multiple
+	        className="drop-file-input"
+	        data-tool-input="source"
+	        aria-label={t.toolChoose}
+	        onChange={(e) => { accept(Array.from(e.target.files ?? [])); }}
+	      />
+	    </label>
+	  );
 
   return (
     <PaywallMoments>
@@ -407,19 +387,18 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
                   <p className="check">{t.toolReady}</p>
                 </div>
-                <button
-                  type="button"
+                <a
                   className="btn-dl"
+                  href={r.url}
+                  download={r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`}
                   data-tool-output
-                  onClick={(event) => {
-                    event.preventDefault();
-                    saveMp4(r);
-                  }}
+                  data-shipsite-export="mp4"
+                  onClick={() => noteDownload(r)}
                 >
                   {t.toolDownload}
-                </button>
+                </a>
                 {downloadStarted ? (
-                  <span className="download-started" role="status">Download started</span>
+                  <span className="download-started" role="status">{t.toolDownloadStarted}</span>
                 ) : null}
               </div>
               <div className="preview">

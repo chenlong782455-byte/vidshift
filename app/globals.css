@@ -105,12 +105,65 @@ html { color-scheme: dark; }
 a { color: var(--secondary); }
 :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 
-.visually-hidden-input {
-  position: absolute !important;
-  width: 1px; height: 1px;
+/* One file input covers the whole drop zone, including "Drop your video here"
+   and the yellow Choose file control, so a tap opens the picker natively
+   (mobile Safari ignores a scripted click). Opacity stays above zero so click
+   maps count the tap. Copy and the painted button sit underneath and do not
+   take the hit, so Clarity does not record a dead click on the text. */
+.drop-file-input {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border: 0;
+  opacity: 0.011;
+  cursor: pointer;
+  font-size: 16px;
+}
+.drop .drop-copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.download-started {
+  display: block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+a.btn-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.btn-dl:hover { background: #ffe56a; color: var(--accent-ink); }
+.sr-dl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
 }
 .skip-link {
   position: absolute; left: -9999px; top: 0;
@@ -280,6 +333,7 @@ a { color: var(--secondary); }
   display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch;
 }
 .drop {
+  position: relative;
   border: 2px dashed var(--line); border-radius: var(--radius); background: var(--background);
   padding: 36px 28px; text-align: center; cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -343,13 +397,13 @@ a.btn-primary { text-decoration: none; }
 /* Choose file is the drop zone's primary path: solid ticket yellow, dark ink,
    larger than the quiet style so it reads as the next step. */
 .drop .btn-choose {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: 12px 28px; border-radius: var(--radius);
-  background: #e6c229; color: #1a1208; -webkit-text-fill-color: #1a1208;
-  border: none; cursor: pointer;
-  font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px;
-  text-decoration: none; position: relative; z-index: 1;
-}
+				  display: inline-flex; align-items: center; justify-content: center;
+				  min-height: 52px; padding: 12px 28px; border-radius: var(--radius);
+				  background: #e6c229; color: #1a1208; -webkit-text-fill-color: #1a1208;
+				  border: none; cursor: pointer;
+				  font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px;
+				  text-decoration: none; position: relative; z-index: 1; pointer-events: none;
+					}
 .drop .btn-choose:hover { background: #ffe56a; color: #1a1208; }
 .drop .btn-choose:active { background: #c9a51c; color: #1a1208; }
 .link-clear {

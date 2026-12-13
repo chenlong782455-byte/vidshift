@@ -13,6 +13,7 @@ export function PlanCta({ planId, name, price }: { planId: string; name: string;
       className="tier-cta is-coming"
       data-product={planId}
       onClick={() => {
+        track("checkout_started", { tier: planId, moment: "page", destination: "not_open" });
         track("checkout_start", { tier: planId, moment: "page", destination: "not_open" });
       }}
     >

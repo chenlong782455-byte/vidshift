@@ -202,23 +202,29 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 
 function recordCheckoutStart(moment: string, offer: PaywallOffer) {
   track("upgrade_clicked", { moment, tier: offer.tierId });
+  track("checkout_started", { moment, tier: offer.tierId, destination: "not_open" });
   track("checkout_start", { moment, tier: offer.tierId, destination: "not_open" });
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // Free-first: payment keys are not connected. Record the open so the drop
+  // between buy and payment is visible, but never open /api/pay and never
+  // carry data-shipsite-checkout (that control waits for live keys).
+  const [opened, setOpened] = useState(false);
   return (
     <>
       <button
         type="button"
         {...ctaMarks(moment, offer, marks)}
         style={look.button}
-        onClick={(event) => {
-          event.preventDefault();
+        onClick={() => {
           recordCheckoutStart(moment, offer);
+          setOpened(true);
         }}
       >
         {offer.button}
       </button>
+      {opened ? <p role="status" style={look.terms}>Checkout is not open yet. Your click was counted.</p> : null}
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -310,9 +316,8 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
         <button
           type="button"
           {...ctaMarks("wait", offer, marks)}
-          style={{ ...look.link, background: "transparent", border: 0, padding: 0, cursor: "pointer", font: "inherit" }}
-          onClick={(event) => {
-            event.preventDefault();
+          style={look.link}
+          onClick={() => {
             recordCheckoutStart("wait", offer);
           }}
         >
