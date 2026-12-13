@@ -18,6 +18,7 @@ const en = {
   toolWorkingBatch: "Converting %n videos",
   toolOutputPromise: "Your converted MP4 will appear here, with a player and a download button.",
   toolDownload: "Download MP4",
+  toolDownloadStarted: "Download started",
   toolPlay: "Play",
   toolPause: "Pause",
   toolSeek: "Seek",
