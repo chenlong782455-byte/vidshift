@@ -35,6 +35,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { track } from "@/lib/events";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -199,10 +200,25 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
+function recordCheckoutStart(moment: string, offer: PaywallOffer) {
+  track("upgrade_clicked", { moment, tier: offer.tierId });
+  track("checkout_start", { moment, tier: offer.tierId, destination: "not_open" });
+}
+
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <button
+        type="button"
+        {...ctaMarks(moment, offer, marks)}
+        style={look.button}
+        onClick={(event) => {
+          event.preventDefault();
+          recordCheckoutStart(moment, offer);
+        }}
+      >
+        {offer.button}
+      </button>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -291,7 +307,17 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <button
+          type="button"
+          {...ctaMarks("wait", offer, marks)}
+          style={{ ...look.link, background: "transparent", border: 0, padding: 0, cursor: "pointer", font: "inherit" }}
+          onClick={(event) => {
+            event.preventDefault();
+            recordCheckoutStart("wait", offer);
+          }}
+        >
+          {offer.button}
+        </button>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );

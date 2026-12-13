@@ -68,6 +68,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const [elapsed, setElapsed] = useState(0);
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
+  const [downloadStarted, setDownloadStarted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -84,6 +85,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setErrorKind(null);
     results.forEach((r) => URL.revokeObjectURL(r.url));
     setResults([]);
+    setDownloadStarted(false);
     const accepted: File[] = [];
     let unsupported: string | null = null;
     for (const file of picked) {
@@ -111,6 +113,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setPhase("working");
     setError(null);
     setResults([]);
+    setDownloadStarted(false);
     setElapsed(0);
     setPlaying(false);
     const started = Date.now();
@@ -175,6 +178,20 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setPlaying(false);
     setPlayTime(0);
     setDuration(0);
+    setDownloadStarted(false);
+  };
+
+  const saveMp4 = (r: Result) => {
+    if (!r.url) return;
+    // Same-document temporary anchor: the blob stays on this page, no navigation.
+    const a = document.createElement("a");
+    a.href = r.url;
+    a.download = r.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setDownloadStarted(true);
+    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes, source: "download" });
   };
 
   const loadSample = async () => {
@@ -378,19 +395,20 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   <p className="swap"><s>{r.sourceName} · {fmtBytes(r.sourceBytes)}</s> → {fmtBytes(r.bytes)}</p>
                   <p className="check">{t.toolReady}</p>
                 </div>
-                <a
+                <button
+                  type="button"
                   className="btn-dl"
-                  href={r.url}
-                  download={r.name}
-                  onClick={() => {
-                    // A second export row when the visitor actually takes the file.
-                    // The first was written when the file became ready, so a
-                    // download that never fires this click is still recorded.
-                    track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+                  data-tool-output
+                  onClick={(event) => {
+                    event.preventDefault();
+                    saveMp4(r);
                   }}
                 >
                   {t.toolDownload}
-                </a>
+                </button>
+                {downloadStarted ? (
+                  <span className="download-started" role="status">Download started</span>
+                ) : null}
               </div>
               <div className="preview">
                 <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
@@ -413,6 +431,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               </div>
             </div>
           ))}
+          <div className="result-offer">
           <OfferCard
             moment="result"
             offer={offer}
@@ -420,6 +439,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
             workaround={t.paywallResultWorkaround}
           />
+          </div>
           {reviewSent ? (
             <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
           ) : (
