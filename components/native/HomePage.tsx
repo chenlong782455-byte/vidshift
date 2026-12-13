@@ -49,7 +49,7 @@ export default function HomePage({ content }: NativeRouteProps) {
               )}
               {section.id === "convert-another-file" ? (
                 <p>
-                  <a href="#converter">再转一个文件</a>
+                  <a href="#converter">Convert another file</a>
                 </p>
               ) : null}
             </section>
