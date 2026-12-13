@@ -340,6 +340,18 @@ a.btn-primary { text-decoration: none; }
   cursor: pointer; font: inherit; font-size: 15px; text-decoration: none;
 }
 .btn-quiet2:hover { border-color: var(--secondary); }
+/* Choose file is the drop zone's primary path: solid ticket yellow, dark ink,
+   larger than the quiet style so it reads as the next step. */
+.drop .btn-choose {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 28px; border-radius: var(--radius);
+  background: #e6c229; color: #1a1208; -webkit-text-fill-color: #1a1208;
+  border: none; cursor: pointer;
+  font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px;
+  text-decoration: none; position: relative; z-index: 1;
+}
+.drop .btn-choose:hover { background: #ffe56a; color: #1a1208; }
+.drop .btn-choose:active { background: #c9a51c; color: #1a1208; }
 .link-clear {
   background: none; border: none; color: var(--text-dim); text-decoration: underline;
   cursor: pointer; font: inherit; font-size: 15px; padding: 12px 8px; min-height: 44px;
