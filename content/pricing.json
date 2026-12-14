@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "For one clip. $0. One video at a time, with no account and no card. Nothing to cancel."
+          "body": "For one clip. One video at a time, with no account and no card. Nothing to cancel."
         },
         {
           "title": "Regular",
-          "body": "For a folder of clips. $9.90 a month. Conversion stays on your device, with no upload."
+          "body": "For a folder of clips. Conversion stays on your device, with no upload."
         },
         {
           "title": "Studio",
-          "body": "For a full camera roll. $19.99 a month. Conversion stays on your device, built for a long sitting."
+          "body": "For a full camera roll. Conversion stays on your device, built for a long sitting."
         }
       ]
     },
@@ -94,7 +94,7 @@
         },
         {
           "title": "Does a plan renew on its own?",
-          "body": "A monthly plan renews each month. A yearly plan renews once a year. Cancel before the renewal date and the next charge is not made."
+          "body": "A monthly plan renews each month. Cancel before the renewal date and the next charge is not made."
         },
         {
           "title": "Is there a free trial?",

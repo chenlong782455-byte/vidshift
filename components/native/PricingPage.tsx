@@ -38,7 +38,6 @@ const BLURBS: Record<string, string> = {
 
 export default function PricingPage({ content }: NativeRouteProps) {
   const proof = useWeekResults();
-  const [annual, setAnnual] = useState(false);
   // The funnel's price_view: the pricing page has rendered its tier prices.
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
   return (
@@ -62,36 +61,20 @@ export default function PricingPage({ content }: NativeRouteProps) {
           </section>
 
           <section className="tier-grid-wrap">
-            <div className="billing-toggle" role="group" aria-label="Billing period">
-              <button type="button" className={annual ? "" : "is-on"} aria-pressed={!annual} onClick={() => setAnnual(false)}>
-                Monthly
-              </button>
-              <button type="button" className={annual ? "is-on" : ""} aria-pressed={annual} onClick={() => setAnnual(true)}>
-                Yearly
-              </button>
-            </div>
             <div className="tier-grid" role="list">
               {PLAN_ORDER.map((id) => {
                 const p = PLANS[id];
                 const paid = p.monthly > 0;
-                const cents = annual && paid ? p.annual : p.monthly;
-                const planId = paid && annual ? `${id}-annual` : id;
-                const term = !paid ? "/mo — free forever" : annual ? "/year, billed yearly" : "/month, billed monthly";
+                const cents = p.monthly;
+                const planId = id;
                 return (
                   <article key={id} className={`tier-card${id === "regular" ? " is-recommended" : ""}`} data-plan={id} role="listitem">
                     <h2>{p.name}</h2>
                     {id === "regular" ? <span className="tier-flag">Most picked</span> : null}
                     <p className="price-line">
-                      <strong>{paid ? money(cents) : "$0"}</strong>
-                      <span className="price-term">{term}</span>
+                      <strong>{money(cents)}</strong>
+                      <span className="price-term">/month</span>
                     </p>
-                    {paid && annual ? (
-                      <p className="price-save">
-                        {id === "studio"
-                          ? "One charge of $199.90 covers the year."
-                          : "One charge of $99 covers the year."}
-                      </p>
-                    ) : null}
                     <p className="refund-line" data-refund-terms={id}>
                       {paid
                         ? "Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused."
@@ -108,7 +91,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       {paid ? null : <li>No account needed</li>}
                     </ul>
                     {paid ? (
-                      <PlanCta planId={planId} name={`Get ${p.name}`} price={money(cents)} />
+                      <PlanCta planId={planId} name={`Get ${p.name}`} />
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter
@@ -152,12 +135,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <td>500 MB</td>
                       <td>2 GB</td>
                       <td>4 GB</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Price</th>
-                      <td>$0</td>
-                      <td>$9.90/month</td>
-                      <td>$19.99/month</td>
                     </tr>
                     <tr>
                       <th scope="row">Cancel and refund</th>
