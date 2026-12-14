@@ -32,6 +32,16 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
                   ))}
                 </ol>
               ) : null}
+              {s.items ? (
+                <ul className="point-list">
+                  {s.items.map((it, i) => (
+                    <li key={i}>
+                      <strong>{it.title}</strong>
+                      <CopyProse text={it.body} className="point-body" />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </section>
           ))}
           {(content.faq ?? []).length > 0 ? (

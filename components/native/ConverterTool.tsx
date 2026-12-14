@@ -302,7 +302,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 	          />
 	        </svg>
 	        <strong>{t.toolDrop}</strong>
-	        <span>{t.toolDropHint}</span>
 	      </span>
 	      <span className="btn-choose">{t.toolChoose}</span>
 	      <input
@@ -500,7 +499,9 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         )}
       </div>
 
-      <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
+      {phase === "done" && (
+        <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
+      )}
     </section>
     </PaywallMoments>
   );

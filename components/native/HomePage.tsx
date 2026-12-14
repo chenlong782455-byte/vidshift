@@ -25,9 +25,7 @@ export default function HomePage({ content }: NativeRouteProps) {
             />
             <figcaption>Where most conversions happen: your own machine, after midnight, while you get on with something else.</figcaption>
           </figure>
-          {content.sections
-          .filter((section) => section.id !== "convert-another-file")
-          .map((section) => (
+          {content.sections.map((section) => (
             <section className="below" key={section.id} id={section.id}>
               <h2>{section.title}</h2>
               <CopyProse text={section.body} />
@@ -66,13 +64,6 @@ export default function HomePage({ content }: NativeRouteProps) {
               </dl>
             </section>
           ) : null}
-          <section id="convert-another-file" className="below">
-            <h2>Convert another file</h2>
-            <p>The same converter is still at the top of this page. Choose the next iPhone MOV and take another MP4.</p>
-            <p>
-              <a href="#converter">Convert another file</a>
-            </p>
-          </section>
           <p className="page-updated">
             Last updated <time dateTime="2026-12-13">2026-12-13</time>
           </p>
