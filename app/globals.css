@@ -47,20 +47,21 @@
   --radius-control: var(--radius-control);
 }
 
-/* ==== Vidshift design system — from the approved home comp ==== */
+/* ==== Vidshift design system — film gate, approved home comp ==== */
 :root {
-  --background: #1b2430;
-  --surface: #2a3648;
-  --surface-2: #334258;
-  --surface-alt: #243042;
-  --text: #f3efe6;
-  --text-dim: #c5cdd8;
-  --text-muted: #c5cdd8;
-  --accent: #f2d14b;
+  --background: #14110c;
+  --surface: #221c14;
+  --surface-2: #2c241a;
+  --surface-alt: #1c1711;
+  --text: #f4efe4;
+  --text-dim: #c9c0b0;
+  --text-muted: #c9c0b0;
+  --accent: #e6c229;
   --on-accent: #1a1208;
   --accent-ink: var(--on-accent);
-  --secondary: #9ad7cf;
-  --line: #4a5c74;
+  --secondary: #d4c7a8;
+  --line: #8f8678;
+  --track: #3a3228;
   --radius: 10px;
   --radius-control: 10px;
   --ok: #7cc98f;
@@ -78,14 +79,14 @@
 html {
   background: var(--background);
   color: var(--text);
-  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-family: "Source Sans 3", "Atkinson Hyperlegible", system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
 body { min-height: 100vh; margin: 0; }
 * { box-sizing: border-box; }
-h1, h2, h3 { font-family: Outfit, "Atkinson Hyperlegible", sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3 { font-family: Outfit, sans-serif; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .container { box-sizing: border-box; width: 100%; min-width: 0; }
 /* The kit paints a direct child of main full-bleed, so the page wrapper
@@ -667,4 +668,159 @@ section.below td { color: var(--text-dim); }
   margin: 12px 0 0;
   font-size: 0.86rem;
   color: var(--ink-soft);
+}
+
+/* Film gate — the tool is the ticket window */
+.gate-title {
+  font-family: Outfit, sans-serif;
+  font-weight: 650;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 8px 0 18px;
+  text-wrap: balance;
+}
+.film-gate.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.gate-window {
+  position: relative;
+  height: 88px;
+  border-radius: 8px;
+  background: #0e0c09;
+  overflow: hidden;
+  margin: 0 0 16px;
+}
+.playhead {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--accent);
+  left: 18%;
+}
+.playhead.is-live { animation: playhead-sweep 2.4s linear infinite; }
+.playhead i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+}
+.playhead i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+}
+@keyframes playhead-sweep {
+  from { left: 8%; }
+  to { left: 88%; }
+}
+.gate-sprockets {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #2a241c 0 10px, transparent 10px 28px);
+  opacity: 0.55;
+  mask-image: linear-gradient(#000, transparent 28%, transparent 72%, #000);
+}
+.gate-window.is-done .playhead { left: 72%; animation: none; }
+.player { opacity: 0; transform: translateY(8px); }
+.player.is-ready { opacity: 1; transform: none; transition: opacity .4s, transform .4s; }
+.bar i,
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .playhead.is-live { animation: none; }
+  .player { opacity: 1; transform: none; transition: none; }
+}
+.bench { max-width: 760px; margin: 0 auto 28px; }
+.tool-title, .gate-title { color: var(--text); }
+.site-header .header-cta { color: #1a1208; background: #e6c229; }
+.site-header .header-cta:hover { color: #1a1208; background: #f0d24a; }
+.site-header .links a { color: var(--text); }
+.film-gate .drop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+.film-gate .drop.is-over { border-color: var(--accent); background: #2a2418; }
+.film-gate .drop-copy { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.film-gate .drop-copy strong { font-size: 16px; font-weight: 600; }
+.film-gate .btn-choose {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+}
+.film-gate .row2 { margin-top: 14px; }
+.film-gate .btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+.film-gate .btn-primary[aria-disabled="true"] { opacity: 0.45; }
+.film-gate .hint { text-align: center; }
+.film-gate .bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.film-gate .bar i,
+.film-gate .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.film-gate .preview-media { width: 100%; border-radius: 8px; background: #000; aspect-ratio: 16/9; }
+.film-gate .btn-dl {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.film-gate .seek {
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+  border: 1px solid var(--line);
+}
+.film-gate .seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sample-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.proof-count strong { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .playhead.is-live { animation: none; }
+}
+@media (max-width: 700px) {
+  .film-gate.card { padding: 14px; }
+  .gate-title { font-size: 28px; margin-bottom: 12px; }
+  .film-gate .drop { flex-direction: column; align-items: stretch; }
+  .film-gate .btn-choose { justify-content: center; }
 }

@@ -194,6 +194,12 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const wasm = await assembledWasm(request, env, ctx);
     if (wasm) return wasm;
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/pay/")) {
+      const { handlePay } = await import("./backend/payments.mjs");
+      const paid = await handlePay(request, env, ctx);
+      if (paid) return paid;
+    }
     const api = await handleApi(request, env);
     const response = api ?? await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

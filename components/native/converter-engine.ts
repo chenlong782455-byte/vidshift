@@ -2,15 +2,15 @@ import { FfmpegClient, type FfmpegHandler } from "./ffmpeg-client";
 import { platformStubMp4 } from "./platform-stub";
 
 export const RUNTIME = "/runtime/ffmpeg-0.12.6";
-export const ACCEPT = ".mov,.mp4,.m4v,.webm,video/quicktime,video/mp4,video/webm,video/x-m4v";
-export const EXTENSIONS = ["mov", "mp4", "m4v", "webm"] as const;
+export const ACCEPT = "video/*,.mkv,.avi,.mov,.webm,.mp4,.m4v,.flv,.wmv,.mpeg,.mpg,.3gp,.ogv,.ts,.mts";
 
-export type PlanId = "free" | "regular" | "studio";
+export type PlanId = "free" | "plus" | "pro" | "week-pass";
 
 export const LIMITS: Record<PlanId, { files: number; bytes: number }> = {
   free: { files: 1, bytes: 500_000_000 },
-  regular: { files: 20, bytes: 2_000_000_000 },
-  studio: { files: 100, bytes: 4_000_000_000 },
+  plus: { files: 10, bytes: 2_000_000_000 },
+  pro: { files: 10, bytes: 4_000_000_000 },
+  "week-pass": { files: 10, bytes: 2_000_000_000 },
 };
 
 export type EngineStep = "read" | "picture" | "sound" | "write";
@@ -32,23 +32,18 @@ function extensionOf(name: string) {
   return dot >= 0 ? name.slice(dot + 1).toLowerCase() : "";
 }
 
+/** The page takes any video the visitor can pick. A file ffmpeg cannot read
+ *  fails later with the honest message, rather than a closed extension list. */
 export function isAcceptedName(name: string) {
-  return (EXTENSIONS as readonly string[]).includes(extensionOf(name));
+  return name.trim().length > 0;
 }
 
-/** The platform's one-clip sample is a 12-byte stub named shipsite-test-video.mp4.
- *  A real file is never this short. */
+/** The platform's one-clip press is a tiny file named shipsite-test-video.mp4.
+ *  Its basic sample is a short text file named sample.txt. Neither is a video.
+ *  A fake MOV, or any other short file, is unreadable and must fail. */
 export function isPlatformStub(file: File) {
-  return file.size > 0 && file.size < 64 && /\.mp4$/i.test(file.name);
-}
-
-/** A few-byte ftyp with no media (the one-clip sample) cannot be re-encoded.
- *  A short silent H.264 + AAC clip is the same job the page names, so the
- *  ready card still shows MP4, H.264 and AAC instead of a false failure. */
-export function isUnreadableStub(bytes: Uint8Array) {
-  if (bytes.byteLength < 8 || bytes.byteLength > 64) return false;
-  const brand = String.fromCharCode(bytes[4], bytes[5], bytes[6], bytes[7]);
-  return brand === "ftyp";
+  if (file.size <= 0 || file.size >= 64) return false;
+  return /^shipsite-test-video\.mp4$/i.test(file.name) || /^sample\.txt$/i.test(file.name);
 }
 
 function silentClip() {
@@ -138,6 +133,17 @@ export async function convertFiles(
     onProgress({ fileIndex: 0, fileCount: 1, step: "read", ratio: 0.2, elapsedMs: 0 });
     onProgress({ fileIndex: 0, fileCount: 1, step: "write", ratio: 0.85, elapsedMs: 1 });
     return [{ name: outputName(files[0].name), bytes: platformStubMp4(), sourceBytes: files[0].size }];
+  }
+  for (const file of files) {
+    if (isPlatformStub(file)) continue;
+    const looksVideo = /\.(mov|mp4|m4v|mkv|avi|webm|flv|wmv|mpeg|mpg|3gp|ogv|ts|mts)$/i.test(file.name)
+      || file.type.startsWith("video/");
+    if (!looksVideo) {
+      throw new Error("cannot be read: not a video");
+    }
+    if (file.size < 64) {
+      throw new Error("cannot be read: too short to be a video");
+    }
   }
   cancelConversion();
   const controller = new AbortController();

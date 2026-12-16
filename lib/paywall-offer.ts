@@ -1,9 +1,9 @@
-// The entry offer for every paywall moment: the pricing contract's cheapest paid
-// way in. Regular is $9.90 a month (annual is $99, not cheaper to start).
-// Buttons' words live in lib/ui-strings.ts; this file only carries the offer shape.
+// The entry offer for every paywall moment: the pricing contract's cheapest
+// paid way in. The 7-Day Pass is $2.49 once and does not renew.
 export const ENTRY_OFFER = {
-  id: "regular",
-  tierId: "regular",
-  href: "/api/pay/checkout?plan=regular",
-  terms: "Regular · $9.90 a month. Cancel before the next renewal.",
+  id: "week-pass",
+  tierId: "week-pass",
+  href: "/api/pay/checkout?plan=week-pass",
+  button: "Get the 7-Day Pass — $2.49",
+  terms: "7-Day Pass · $2.49 once. It does not renew.",
 } as const;

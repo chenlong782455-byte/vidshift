@@ -1,8 +1,8 @@
 {
   "title": "Vidshift: free MP4 converter, no upload",
   "description": "Vidshift is a free MP4 converter that turns MOV, MKV, AVI, and WebM into a playable MP4 in your browser. No upload, no account, no watermark.",
-  "h1": "Free MP4 converter",
-  "heroText": "Drop a MOV, MKV, AVI, or WebM file and get a playable MP4 back on this device. Nothing is uploaded, no account is needed, and the file carries no watermark. Free covers one file up to 512 MB. A paid plan skips the wait and takes a larger file.",
+  "h1": "Vidshift, a free MP4 converter",
+  "heroText": "Drop a MOV, MKV, AVI, or WebM file and get a playable MP4 back on this device. Nothing is uploaded, no account is needed, and the file carries no watermark. Free covers one file up to 500 MB, five times a month. A paid plan skips the wait and takes a larger file.",
   "ctas": [
     {
       "label": "Convert a video",
@@ -52,7 +52,7 @@
             "cells": [
               "Free",
               "1 file at a time",
-              "512 MB",
+              "500 MB",
               "This browser, with a wait"
             ],
             "status": "working",

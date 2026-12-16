@@ -200,31 +200,19 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function recordCheckoutStart(moment: string, offer: PaywallOffer) {
-  track("upgrade_clicked", { moment, tier: offer.tierId });
-  track("checkout_started", { moment, tier: offer.tierId, destination: "not_open" });
-  track("checkout_start", { moment, tier: offer.tierId, destination: "not_open" });
-}
-
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  // Free-first: payment keys are not connected. Record the open so the drop
-  // between buy and payment is visible, but never open /api/pay and never
-  // carry data-shipsite-checkout (that control waits for live keys).
-  const [opened, setOpened] = useState(false);
+  // The click is the link, so the browser leaves at once. The Worker returns
+  // a plain page when checkout is not connected; it never invents a card form.
   return (
     <>
-      <button
-        type="button"
+      <a
+        href={offer.href}
         {...ctaMarks(moment, offer, marks)}
+        data-shipsite-checkout=""
         style={look.button}
-        onClick={() => {
-          recordCheckoutStart(moment, offer);
-          setOpened(true);
-        }}
       >
         {offer.button}
-      </button>
-      {opened ? <p role="status" style={look.terms}>Checkout is not open yet. Your click was counted.</p> : null}
+      </a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -313,16 +301,14 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <button
-          type="button"
+        <a
+          href={offer.href}
           {...ctaMarks("wait", offer, marks)}
+          data-shipsite-checkout=""
           style={look.link}
-          onClick={() => {
-            recordCheckoutStart("wait", offer);
-          }}
         >
           {offer.button}
-        </button>
+        </a>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );

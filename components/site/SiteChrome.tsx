@@ -8,8 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 import FunnelTag from "@/components/site/FunnelTag";
-// Free-first launch: no sign-in configured yet — AccountArea (which calls
-// /api/auth/config) is not rendered until the Google client is bound.
+import { AccountArea } from "@/components/AccountArea";
 
 function current(path: string | undefined, href: string) {
   if (!path) return undefined;
@@ -66,6 +65,7 @@ export function SiteHeader({
             >
               Convert now
             </a>
+            <AccountArea />
             <button
               className="menu-toggle"
               aria-expanded={open}
@@ -90,6 +90,7 @@ export function SiteHeader({
         <Link href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
+        <AccountArea layout="list" />
         </div>
       </div>
     </header>

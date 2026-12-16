@@ -1,4 +1,5 @@
 import { handlePay } from "./payments.mjs";
+import { handleAuth, readSession } from "./auth.mjs";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -20,19 +21,15 @@ export async function handleApi(request, env) {
     return json({ ok: true });
   }
 
-  if (path === "/api/auth/config" && request.method === "GET") {
-    // Free-first launch: sign-in is not configured yet. The page's AccountArea
-    // reads sign_in_ready and shows the signed-out state.
-    return json({ sign_in_ready: false });
+  if (path.startsWith("/api/auth/")) {
+    const auth = await handleAuth(request, env, url);
+    if (auth) return auth;
   }
 
   if (path.startsWith("/api/pay/")) {
-    const paid = await handlePay(request, env, url);
-    if (paid) return paid;
-  }
-
-  if (path.startsWith("/api/a")) {
-    return json({ error: "not_open", reason: "free_first" }, 404);
+    // worker.mjs already answers /api/pay/. Returning null here avoids a second
+    // Stripe call on the same request.
+    return null;
   }
 
   if ((path === "/api/_site/contact" || path === "/api/contact") && request.method === "POST") {

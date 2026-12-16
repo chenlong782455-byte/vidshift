@@ -681,9 +681,8 @@
     "privacyNote": "The file never leaves the browser."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Convert a MOV, MKV, AVI, or WebM file into a playable MP4 in the visitor's browser, with no upload."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Convert a MOV, MKV, AVI, or WebM file into a playable MP4 in the visitor's browser, with no upload."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "ad3064830f6511873bf345078e2293445c8715ee76113e928c3a64c14edd07e9",
   "assetPlan": [

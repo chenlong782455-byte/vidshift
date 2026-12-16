@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/outfit": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.2.9",
     "@opennextjs/cloudflare": "1.20.16",
     "fflate": "0.8.3",
     "next": "16.4.5",

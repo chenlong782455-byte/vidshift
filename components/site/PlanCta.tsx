@@ -1,23 +1,34 @@
-"use client";
+import type { CSSProperties } from "react";
 
-import { track } from "@/lib/events";
-
-// Free-first launch: payment keys are not connected yet, so a paid plan has
-// nothing to buy today. The control names the plan and says it is not open;
-// clicking it records checkout_start and stays on this closed state. It
-// carries no checkout attribute and never calls /api/pay/checkout.
-export function PlanCta({ planId, name }: { planId: string; name: string; price?: string }) {
+// A named paid plan goes straight to that plan's checkout. The click is the
+// link, so the browser leaves at once. The Worker answers with a plain page
+// when payment keys are not on it yet.
+export function PlanCta({
+  planId,
+  name,
+  price,
+  offerId,
+  moment = "page",
+}: {
+  planId: string;
+  name: string;
+  price?: string;
+  offerId?: string;
+  moment?: string;
+}) {
+  const label = price ? `${name} — ${price}` : name;
   return (
-    <button
-      type="button"
-      className="tier-cta is-coming"
+    <a
+      className="tier-cta"
+      href={`/api/pay/checkout?plan=${planId}`}
+      data-shipsite-checkout=""
       data-product={planId}
-      onClick={() => {
-        track("checkout_started", { tier: planId, moment: "page", destination: "not_open" });
-        track("checkout_start", { tier: planId, moment: "page", destination: "not_open" });
-      }}
+      data-shipsite-cta=""
+      data-shipsite-moment={moment}
+      data-shipsite-offer={offerId ?? planId}
+      style={{ textDecoration: "none" } as CSSProperties}
     >
-      {name} — Not open yet
-    </button>
+      {label}
+    </a>
   );
 }

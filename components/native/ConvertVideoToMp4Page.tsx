@@ -13,7 +13,7 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="page">
-          <h1 className="tool-title">{content.h1}</h1>
+          <h1 className="gate-title">{content.h1}</h1>
           <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
             <ConverterTool t={t} />
           </section>

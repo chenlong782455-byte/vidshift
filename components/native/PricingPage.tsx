@@ -5,9 +5,10 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
-import { PLANS, PLAN_ORDER, money, formatBytes } from "@/lib/plans";
+import { PLANS, ANNUAL_OF, money, formatBytes, type PlanId } from "@/lib/plans";
 import { PlanCta } from "@/components/site/PlanCta";
 import { track } from "@/lib/events";
+import { ShipsitePlanAction } from "@/components/ShipsitePlanAction";
 
 type Proof = { results: number | null };
 
@@ -21,7 +22,6 @@ function useWeekResults(): Proof {
         if (!live || !body) return;
         const block = body.blocks?.results;
         const count = Number.isInteger(block?.count) ? block.count : body.results;
-        // Only a count the endpoint itself computed. Never invent a zero when the route fails.
         if (Number.isInteger(count) && count >= 0) setResults(count);
       })
       .catch(() => {});
@@ -32,14 +32,39 @@ function useWeekResults(): Proof {
 
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
-  regular: "A folder of clips in one sitting, with files four times larger.",
-  studio: "The whole camera roll in one sitting — the biggest files, the longest lists.",
+  plus: "Thirty conversions a month, files up to 2 GB, up to 10 in a batch.",
+  pro: "Eighty conversions a month and files up to 4 GB, for heavier weeks.",
+  "week-pass": "Ten conversions and files up to 2 GB, for one busy week.",
 };
+
+const REFUND =
+  "Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused.";
+
+const CARD_ORDER: PlanId[] = ["free", "plus", "pro", "week-pass"];
+
+function priceLine(id: PlanId, period: "month" | "year") {
+  if (id === "free") return { amount: "$0", note: "forever", billed: null as string | null };
+  if (id === "week-pass") return { amount: money(PLANS["week-pass"].priceCents), note: "once", billed: "Does not renew." };
+  const monthly = PLANS[id];
+  const annualId = ANNUAL_OF[id];
+  if (period === "year" && annualId) {
+    const annual = PLANS[annualId];
+    const perMonth = Math.round(annual.priceCents / 12);
+    const saved = monthly.priceCents * 12 - annual.priceCents;
+    return {
+      amount: money(perMonth),
+      note: "/mo",
+      billed: `Billed ${money(annual.priceCents)} a year. Save ${money(saved)} versus monthly.`,
+    };
+  }
+  return { amount: money(monthly.priceCents), note: "/mo", billed: "Billed monthly. Cancel before the next renewal." };
+}
 
 export default function PricingPage({ content }: NativeRouteProps) {
   const proof = useWeekResults();
-  // The funnel's price_view: the pricing page has rendered its tier prices.
+  const [period, setPeriod] = useState<"month" | "year">("year");
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
+
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -60,38 +85,54 @@ export default function PricingPage({ content }: NativeRouteProps) {
             <p className="proof-note">No reviews are shown until someone who converted opts in to share one. Nothing here is invented.</p>
           </section>
 
-          <section className="tier-grid-wrap">
+          <section className="tier-grid-wrap ss-plans-wrap">
+            <div className="billing-toggle" role="radiogroup" aria-label="Billing period">
+              <label className={period === "month" ? "is-on" : ""}>
+                <input type="radio" name="ss-billing" value="month" checked={period === "month"} onChange={() => setPeriod("month")} />
+                Monthly
+              </label>
+              <label className={period === "year" ? "is-on" : ""}>
+                <input type="radio" name="ss-billing" value="year" checked={period === "year"} onChange={() => setPeriod("year")} />
+                Yearly
+              </label>
+            </div>
             <div className="tier-grid" role="list">
-              {PLAN_ORDER.map((id) => {
+              {CARD_ORDER.map((id) => {
                 const p = PLANS[id];
-                const paid = p.monthly > 0;
-                const cents = p.monthly;
-                const planId = id;
+                const paid = p.priceCents > 0;
+                const shown = id === "plus" || id === "pro"
+                  ? (period === "year" ? ANNUAL_OF[id]! : id)
+                  : id;
+                const line = priceLine(id, period);
+                const recommended = id === "pro";
                 return (
-                  <article key={id} className={`tier-card${id === "regular" ? " is-recommended" : ""}`} data-plan={id} role="listitem">
+                  <article key={id} className={`tier-card${recommended ? " is-recommended" : ""}`} data-plan={shown} data-shipsite-plan={shown} role="listitem">
                     <h2>{p.name}</h2>
-                    {id === "regular" ? <span className="tier-flag">Most picked</span> : null}
+                    {recommended ? <span className="tier-flag">Most picked</span> : null}
                     <p className="price-line">
-                      <strong>{money(cents)}</strong>
-                      <span className="price-term">/month</span>
+                      <strong>{line.amount}</strong>
+                      <span className="price-term">{line.note}</span>
                     </p>
-                    <p className="refund-line" data-refund-terms={id}>
-                      {paid
-                        ? "Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused."
-                        : "Free stays free. No card, no account, nothing to cancel or refund."}
+                    {line.billed ? <p className="price-billed">{line.billed}</p> : null}
+                    <p className="refund-line" data-refund-terms={shown}>
+                      {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
                     </p>
                     <p className="tier-blurb">{BLURBS[id]}</p>
                     <ul className="tier-list">
                       <li>
-                        <strong>{p.files}</strong> video{p.files === 1 ? "" : "s"} per queue
+                        <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
                       </li>
                       <li>
-                        Up to <strong>{formatBytes(p.size)}</strong> per file
+                        Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
                       </li>
-                      {paid ? null : <li>No account needed</li>}
+                      <li>
+                        {p.conversionsPerMonth === null ? "No monthly cap" : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
+                      </li>
                     </ul>
                     {paid ? (
-                      <PlanCta planId={planId} name={`Get ${p.name}`} />
+                      <ShipsitePlanAction>
+                        <PlanCta planId={shown} name={`Get ${p.name}`} price={line.amount} />
+                      </ShipsitePlanAction>
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter
@@ -112,38 +153,55 @@ export default function PricingPage({ content }: NativeRouteProps) {
               <CopyProse text={s.body} />
               {s.id === "comparison" ? (
                 <div className="ss-scroll">
-                <table className="compare-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">What you get</th>
-                      {PLAN_ORDER.map((id) => (
-                        <th scope="col" key={id}>
-                          {PLANS[id].name}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Videos per queue</th>
-                      <td>1</td>
-                      <td>20</td>
-                      <td>100</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Largest file</th>
-                      <td>500 MB</td>
-                      <td>2 GB</td>
-                      <td>4 GB</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Cancel and refund</th>
-                      <td>Nothing to cancel</td>
-                      <td>Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused.</td>
-                      <td>Cancel before the next renewal. Full refund within 14 days if that charge's allowance was unused.</td>
-                    </tr>
-                  </tbody>
-                </table>
+                  <table className="compare-table">
+                    <caption>Checked against the pricing contract on 16 December 2026.</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">What you get</th>
+                        <th scope="col">Free</th>
+                        <th scope="col">Plus</th>
+                        <th scope="col">Pro</th>
+                        <th scope="col">7-Day Pass</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Price</th>
+                        <td>$0</td>
+                        <td>$5.49 / month, or $46.08 / year</td>
+                        <td>$9.99 / month, or $79.99 / year</td>
+                        <td>$2.49 once</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Conversions a month</th>
+                        <td>5</td>
+                        <td>30</td>
+                        <td>80</td>
+                        <td>10 in 7 days</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Largest file</th>
+                        <td>500 MB</td>
+                        <td>2 GB</td>
+                        <td>4 GB</td>
+                        <td>2 GB</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Videos per queue</th>
+                        <td>1</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>10</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Cancel and refund</th>
+                        <td>Nothing to cancel</td>
+                        <td>{REFUND}</td>
+                        <td>{REFUND}</td>
+                        <td>Does not renew. Full refund within 14 days if unused.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               ) : null}
               {s.items ? (

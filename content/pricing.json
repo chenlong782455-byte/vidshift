@@ -26,7 +26,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "One file at a time, up to 512 MB, converted in this browser. No account, no watermark, and a wait while it runs. $0."
+          "body": "One file at a time, up to 500 MB, five times a month, converted in this browser. No account, no watermark, and a wait while it runs. $0."
         },
         {
           "title": "Plus",
@@ -103,7 +103,7 @@
           {
             "cells": [
               "Largest file",
-              "512 MB",
+              "500 MB",
               "2 GB",
               "4 GB"
             ],
