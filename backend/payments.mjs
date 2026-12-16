@@ -18,6 +18,13 @@ function html(body, status = 200) {
   });
 }
 
+function wantsHtml(request) {
+  if (request.headers.get("sec-fetch-mode") === "navigate") return true;
+  if (request.headers.get("x-requested-with") === "fetch") return false;
+  const accept = request.headers.get("accept") || "";
+  return accept.includes("text/html") && !accept.includes("application/json");
+}
+
 function originOf(request) {
   const url = new URL(request.url);
   return `${url.protocol}//${url.host}`;
@@ -223,6 +230,10 @@ export async function handlePay(request, env) {
         "line_items[0][quantity]": "1",
         success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/pricing/`,
+        // The account enables Managed Payments by default, which refuses a
+        // session unless every product has a tax code. Vidshift sells a
+        // digital conversion, not a taxed marketplace listing.
+        "managed_payments[enabled]": "false",
         client_reference_id: buyerSub,
         customer_email: buyerEmail,
         "metadata[shipsite_project_id]": projectId(env),
@@ -242,14 +253,20 @@ export async function handlePay(request, env) {
       }),
     });
     if (!created.data?.url) {
-      return html(page("Checkout could not start", "The payment provider did not open a checkout page. Nothing was charged."), 502);
+      const detail = "The payment provider did not open a checkout page. Nothing was charged.";
+      if (wantsHtml(request)) return html(page("Checkout could not start", detail), 502);
+      return json({ error: "checkout_failed", message: detail }, 502);
     }
     await recordEvent(env, "checkout_started", {
       tier,
       amount_usd: TIER_PRICE_CENTS[tier] / 100,
       user_sub: buyerSub,
     });
-    return new Response(null, { status: 303, headers: { Location: created.data.url } });
+    // A click follows the hosted page. The page's own fetch keeps the JSON url.
+    if (wantsHtml(request)) {
+      return new Response(null, { status: 303, headers: { Location: created.data.url, "cache-control": "no-store" } });
+    }
+    return json({ url: created.data.url, plan: tier });
   }
   if (path === "/api/pay/return" && request.method === "GET") {
     const sessionId = url.searchParams.get("session_id") || "";
