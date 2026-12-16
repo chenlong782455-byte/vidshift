@@ -19,6 +19,7 @@ const en = {
   toolOutputPromise: "Your converted MP4 will appear here, with a player and a download button.",
   toolDownload: "Download MP4",
   toolDownloadStarted: "Download started",
+  toolDownloadReady: "download ready",
   toolSignInToDownload: "Sign in to download",
   toolSignInHint: "Sign in with your account before the file is saved.",
   toolPlay: "Play",

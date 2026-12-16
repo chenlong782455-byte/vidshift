@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConverterTool } from "@/components/native/ConverterTool";
 import { CopyProse, CopyInline } from "@/components/CopyProse";
+import { SectionTable } from "@/components/native/section-table";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 export default function HomePage({ content }: NativeRouteProps) {
@@ -47,6 +48,7 @@ export default function HomePage({ content }: NativeRouteProps) {
                   ))}
                 </ol>
               )}
+              <SectionTable table={section.table} />
             </section>
           ))}
           {(content.faq ?? []).length > 0 ? (

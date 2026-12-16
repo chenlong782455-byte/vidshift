@@ -145,6 +145,10 @@ const look: Record<string, CSSProperties> = {
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
 
+function signInHref(next: string): string {
+  return `/api/auth/google/start?next=${encodeURIComponent(next || "/")}`;
+}
+
 /** The name a signed-in visitor is shown by: their name, else their email before the @. */
 export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
@@ -161,9 +165,11 @@ function Avatar({ user }: { user: AccountUser }) {
   );
 }
 
-/** The header's account area: Sign in, then the avatar and the account menu, from the visitor's account. */
+/** The header's account area: sign in, the plan, and sign out. */
 export function AccountArea(props: AccountAreaProps) {
-  return <AccountAreaView {...props} account={useAccount()} />;
+  const account = useAccount();
+  if (account.status === "loading") return null;
+  return <AccountAreaView account={account} {...props} />;
 }
 
 /** The account area for a given account (what AccountArea renders; a page that already holds the account may use it). */
@@ -188,9 +194,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {ready ? (
+          <a href={signInHref(here)} data-shipsite-sign-in="google" style={look.signIn}>{words.signIn}</a>
+        ) : (
+          <span style={{ ...look.signIn, ...look.disabled }} aria-disabled="true">{words.comingSoon}</span>
+        )}
       </div>
     );
   }

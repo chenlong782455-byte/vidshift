@@ -33,7 +33,7 @@ function useWeekResults(): Proof {
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
   plus: "Thirty conversions a month, files up to 2 GB, up to 10 in a batch.",
-  pro: "Eighty conversions a month and files up to 4 GB, for heavier weeks.",
+  pro: "One hundred conversions a month and files up to 4 GB, for heavier weeks.",
   "week-pass": "Ten conversions and files up to 2 GB, for one busy week.",
 };
 
@@ -130,9 +130,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       </li>
                     </ul>
                     {paid ? (
-                      <ShipsitePlanAction>
-                        <PlanCta planId={shown} name={`Get ${p.name}`} price={line.amount} />
-                      </ShipsitePlanAction>
+                      <PlanCta planId={shown} name={`Get ${p.name}`} price={line.amount} />
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter

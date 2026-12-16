@@ -65,7 +65,7 @@ export function SiteHeader({
             >
               Convert now
             </a>
-            <AccountArea />
+            <AccountArea className="account-slot" />
             <button
               className="menu-toggle"
               aria-expanded={open}

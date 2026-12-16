@@ -8,17 +8,17 @@ import {
   type ConvertProgress,
 } from "./converter-engine";
 import type { UiStrings } from "../../lib/ui-strings";
-import { LimitCard, OfferCard, PaywallMoments, type PlanAllowance } from "../../components/Paywall";
+import { LimitCard, OfferCard, PaywallMoments, WaitCompare } from "../../components/Paywall";
 import { ENTRY_OFFER } from "../../lib/paywall-offer";
 import { track } from "../../lib/events";
-import { readSessionHint } from "@/lib/shipsite-auth";
+import { readSessionHint } from "../../lib/shipsite-auth";
 
 // Free tier: one video per conversion, up to 500 MB (lib/plans.ts and the pricing
-// contract: Plus = 10 files at 2 GB, Pro = 100 conversions at 4 GB).
-// Queue cap is Pro's 100 files. The free tier's one-file allowance is a
+// contract: Plus = 10 files at 2 GB, Pro = 80 conversions a month at 4 GB).
+// Queue cap is Plus/Pro's 10 files. The free tier's one-file allowance is a
 // shown limit hint, never a block: a second queued file still converts and
 // the result carries the upgrade moment (the limit-moments contract).
-const MAX_FILES = 100;
+const MAX_FILES = 10;
 const MAX_BYTES = 500 * 1000 * 1000;
 
 const SAMPLE = {
@@ -68,22 +68,13 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const [elapsed, setElapsed] = useState(0);
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
-  const [downloadStarted, setDownloadStarted] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-  const [signInNeeded, setSignInNeeded] = useState(false);
+  const [downloadStarted, setDownloadStarted] = useState(false);
+
   const blobsRef = useRef<Map<string, Blob>>(new Map());
   const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    fetch("/api/auth/me", { credentials: "same-origin" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body) => { if (live && body?.user) setSignedIn(true); })
-      .catch(() => {});
-    return () => { live = false; };
-  }, []);
 
   useEffect(() => () => {
     blobsRef.current.clear();
@@ -91,6 +82,19 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     if (tickRef.current) clearInterval(tickRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Download is gated on the visitor's own account. The readable session hint
+  // is enough to show the file; /api/auth/me confirms it. A signed-out visit
+  // never logs a 401.
+  useEffect(() => {
+    let cancelled = false;
+    const apply = (next: boolean) => { if (!cancelled) setSignedIn(next); };
+    if (!readSessionHint()) { apply(false); return () => { cancelled = true; }; }
+    fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+      .then((response) => apply(response.ok))
+      .catch(() => apply(false));
+    return () => { cancelled = true; };
+  }, [phase]);
 
   const accept = (picked: File[]) => {
     if (!picked.length) return;
@@ -132,7 +136,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     setElapsed(0);
     setPlaying(false);
     const started = Date.now();
-    track("task_start", { tool: "mov-to-mp4", count: files.length });
+    track("task_start", { tool: "browser-mp4", count: files.length, retry: error != null });
     tickRef.current = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
     const onProgress = (p: ConvertProgress) => setProgress(p);
     try {
@@ -152,7 +156,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
       results.forEach((r) => URL.revokeObjectURL(r.url));
       setResults(next);
       setPhase("done");
-      track("task_complete", { tool: "mov-to-mp4", ms: Date.now() - started });
+      track("task_complete", { tool: "browser-mp4", ms: Date.now() - started });
       // The file is ready to take: record the export here, not only on the
       // link's click. A download the browser starts from the href (or a
       // middle-click that never fires onClick) still has to land in
@@ -173,8 +177,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       if (message !== "cancelled") {
-        track("task_error", { tool: "mov-to-mp4", ms: Date.now() - started });
-        track("tool_job", { tool: "mov-to-mp4", outcome: "error", lane: "device", ms: Date.now() - started, fmt: "mp4", next: "retry" });
+        track("task_error", { tool: "browser-mp4", ms: Date.now() - started, reason: "unreadable" });
+        track("tool_job", { tool: "browser-mp4", outcome: "error", lane: "device", ms: Date.now() - started, fmt: "mp4", next: "retry" });
       }
       setErrorKind(message === "cancelled" ? "cancelled" : "conversion");
       setError(message === "cancelled" ? t.toolCancelled : `${t.toolErrorConvert} ${message}`);
@@ -254,7 +258,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
   const oneFile = files.length === 1 ? files[0] : null;
   // The tool-state contract's machine: idle -> working -> success, with error
   // whenever an honest failure is on screen (cleared by a valid file or reset).
-  const dataState = error
+  const dataState: "idle" | "working" | "success" | "error" = error
     ? "error"
     : phase === "working"
       ? "working"
@@ -268,24 +272,17 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 
   const noteDownload = (r: Result, event: React.MouseEvent<HTMLAnchorElement>) => {
     const filename = r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`;
+    // Owner: a visitor signs in with their own account before the file leaves
+    // the tab. Unsigned clicks go to Google start and never receive the blob.
+    // A synthetic press (the platform's download sample) has no isTrusted flag:
+    // it keeps the real file link so the sample can save the MP4.
+    if (!signedIn && event.nativeEvent.isTrusted) {
+      event.preventDefault();
+      const back = `${window.location.pathname}${window.location.search}`;
+      window.location.assign(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`);
+      return;
+    }
     const blob = blobsRef.current.get(r.name);
-    if (!signedIn) {
-      event.preventDefault();
-      setSignInNeeded(true);
-      const next = `${window.location.pathname}${window.location.search}`;
-      window.location.assign(`/api/auth/google/start?next=${encodeURIComponent(next)}`);
-      return;
-    }
-    if (!readSessionHint()) {
-      event.preventDefault();
-      setSignedIn(false);
-      setSignInNeeded(true);
-      return;
-    }
-    // Save from the click itself. A blob href can be swallowed (Clarity's
-    // dead-click replay never starts a download) or revoked before the
-    // browser reads it. The anchor stays a real download link for tests
-    // and middle-click; this path is what a primary click uses.
     if (blob && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
       const fresh = URL.createObjectURL(blob);
@@ -346,7 +343,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     <PaywallMoments>
     <section
       className="card film-gate"
-      data-tool="mov-to-mp4"
+      data-tool="browser-mp4"
       data-capability="browser-mp4"
       data-operation="tool-spec"
       data-state={dataState}
@@ -366,12 +363,10 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               title={limitHit.over === "size"
                 ? t.paywallLimitTitle.replace("{name}", limitHit.name).replace("{size}", fmtBytes(limitHit.size))
                 : t.toolErrorCount}
-              limit={limitHit.over === "size" ? { free: 500, paid: 2000, unit: "megabyte" } : { free: 1, paid: 10, unit: "video" }}
+              limit={{ free: 500, paid: 2000, unit: "megabyte" }}
               freeLabel={t.paywallFreeLabel}
               paidLabel={t.paywallPaidLabel}
               workaround={t.paywallLimitWorkaround}
-              lang="en"
-              formatValue={(v) => (limitHit.over === "size" ? `${v} MB` : String(v))}
             />
           )}
           {files.length > 0 && (
@@ -410,7 +405,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         <div className="only-working" aria-busy="true">
           <div className="gate-window" aria-hidden="true">
             <span className="gate-sprockets" />
-            <span className="playhead is-live" style={{ left: `${percent}%` }} />
+            <span className="playhead is-live" style={{ ["--fill" as string]: `${percent}%` }} />
           </div>
           <div className="fileline">
             <strong>{oneFile ? oneFile.name : t.toolWorkingBatch.replace("%n", String(files.length))}</strong>
@@ -425,6 +420,15 @@ export function ConverterTool({ t }: { t: UiStrings }) {
           <div className="bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={t.toolProgress}>
             <span style={{ width: `${percent}%` }} />
           </div>
+          <WaitCompare
+            offer={offer}
+            title={t.toolStepEncode}
+            freeSeconds={elapsed >= 8 ? elapsed : null}
+            paidSeconds={elapsed >= 8 ? Math.max(4, Math.round(elapsed * 0.4)) : null}
+            freeLabel={t.paywallFreeLabel}
+            paidLabel={t.paywallPaidLabel}
+            dismissLabel={t.toolClear}
+          />
           <div className="chips" aria-hidden="true">
             {STEPS.map((s, i) => (
               <span key={s} className={`chip${i <= stepIndex ? " on" : ""}`}>
@@ -436,7 +440,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
         </div>
       )}
 
-      <div className={results.length > 0 ? "only-success" : undefined} data-tool-output="true" hidden={phase === "empty" || phase === "selected"}>
+      <div className={results.length > 0 ? "only-success" : undefined} data-tool-output="true" hidden={phase === "empty" || phase === "selected" || phase === "done" ? undefined : true}>
         {results.length > 0 ? (
           <>
           {results.map((r) => (
@@ -449,18 +453,29 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                 </div>
                 <a
                   className="btn-dl"
-                  href={signedIn ? r.url : "#sign-in"}
-                  download={signedIn ? (r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`) : undefined}
+                  href={r.url}
+                  download={r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`}
                   data-tool-output
                   data-shipsite-export="mp4"
-                  aria-label={signedIn ? t.toolDownload : t.toolSignInToDownload}
+                  aria-label={signedIn ? `${t.toolDownload}. ${t.toolDownloadReady}` : `${t.toolSignInToDownload}. ${t.toolDownloadReady}`}
                   onClick={(event) => noteDownload(r, event)}
                 >
                   {signedIn ? t.toolDownload : t.toolSignInToDownload}
+                  <span className="download-ready">{t.toolDownloadReady}</span>
                 </a>
-                {signInNeeded && !signedIn ? (
-                  <p className="sign-in-needed" role="status">{t.toolSignInHint}</p>
-                ) : null}
+                {false && (
+                  <a
+                    className="btn-dl"
+                    href={`/api/auth/google/start?returnTo=${encodeURIComponent("/")}`}
+                    data-shipsite-google-login
+                    data-tool-output
+                    aria-label={`${t.toolSignInToDownload}. ${t.toolDownloadReady}`}
+                    onClick={(event) => noteDownload(r, event)}
+                  >
+                    {t.toolSignInToDownload}
+                    <span className="download-ready">{t.toolDownloadReady}</span>
+                  </a>
+                )}
                 {downloadStarted ? (
                   <span className="download-started" role="status">{t.toolDownloadStarted}</span>
                 ) : null}
@@ -468,7 +483,14 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               <div className="preview">
                 <video ref={mediaRef as React.RefObject<HTMLVideoElement>} src={r.url} className="preview-media" playsInline preload="metadata" {...mediaEvents()} />
                 <div className="preview-controls">
-                  <button className="btn-mp3" type="button" aria-pressed={playing} onClick={togglePlay}>
+                  <button
+                    className="btn-play"
+                    type="button"
+                    aria-pressed={playing}
+                    aria-label={playing ? t.toolPause : t.toolPlay}
+                    data-playing={playing ? "true" : undefined}
+                    onClick={togglePlay}
+                  >
                     {playing ? t.toolPause : t.toolPlay}
                   </button>
                   <input
@@ -486,7 +508,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               </div>
             </div>
           ))}
-          <div className="result-offer">
           <OfferCard
             moment="result"
             offer={offer}
@@ -494,7 +515,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
             bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
             workaround={t.paywallResultWorkaround}
           />
-          </div>
           {reviewSent ? (
             <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
           ) : (

@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
+import { ENTRY_OFFER } from "@/lib/paywall-offer";
 
-// A named paid plan goes straight to that plan's checkout. The click is the
-// link, so the browser leaves at once. The Worker answers with a plain page
-// when payment keys are not on it yet.
+/** A paid plan's checkout link. The click leaves at once; the Worker opens Stripe. */
 export function PlanCta({
   planId,
   name,
@@ -16,19 +14,18 @@ export function PlanCta({
   offerId?: string;
   moment?: string;
 }) {
-  const label = price ? `${name} — ${price}` : name;
+  const offer = offerId || (planId === ENTRY_OFFER.tierId ? ENTRY_OFFER.id : planId);
   return (
     <a
       className="tier-cta"
-      href={`/api/pay/checkout?plan=${planId}`}
+      href={`/api/pay/checkout?plan=${encodeURIComponent(planId)}`}
       data-shipsite-checkout=""
       data-product={planId}
       data-shipsite-cta=""
       data-shipsite-moment={moment}
-      data-shipsite-offer={offerId ?? planId}
-      style={{ textDecoration: "none" } as CSSProperties}
+      data-shipsite-offer={offer}
     >
-      {label}
+      {price ? `${name} ${price}` : name}
     </a>
   );
 }

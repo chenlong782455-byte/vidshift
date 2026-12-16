@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConverterTool } from "@/components/native/ConverterTool";
 import { CopyProse } from "@/components/CopyProse";
+import { SectionTable } from "@/components/native/section-table";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 
@@ -42,6 +43,7 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
                   ))}
                 </ul>
               ) : null}
+              <SectionTable table={s.table} />
             </section>
           ))}
           {(content.faq ?? []).length > 0 ? (
