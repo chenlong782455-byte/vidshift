@@ -934,3 +934,36 @@ section.below td { color: var(--text-dim); }
   .film-gate .drop { flex-direction: column; align-items: stretch; }
   .film-gate .btn-choose { justify-content: center; }
 }
+
+/* Privacy (and the other legal pages that share this skeleton) only.
+   Heading scale, section gap and a centred reading measure — not the
+   home converter or any other page.
+   Specificity beats main > .container, which otherwise stretches this
+   column to the full feature width. */
+main > .container.legal-page {
+  width: min(68ch, 100% - 2 * var(--ss-gutter, 32px));
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.legal-page h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.legal-page .copy-section {
+  margin-top: 44px;
+  margin-bottom: 44px;
+}
+.legal-page .copy-section:first-child {
+  margin-top: 28px;
+}
+.legal-page .copy-section h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.legal-page .copy-section p,
+.legal-page .lede,
+.legal-page .small-print {
+  max-width: 68ch;
+}
