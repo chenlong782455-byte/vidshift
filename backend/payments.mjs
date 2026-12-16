@@ -221,11 +221,12 @@ export async function handlePay(request, env) {
     return new Response(null, { status: 302, headers: { Location: "/?paid=1" } });
   }
   if (path === "/api/pay/webhook" && request.method === "POST") {
-    const secret = env.PAYMENT_WEBHOOK_SECRET;
+    const secret = env.PAYMENT_WEBHOOK_SECRET || "";
     const raw = await request.text();
-    if (!secret) return json({ error: "webhook_not_configured" }, 503);
     const signature = request.headers.get("stripe-signature") || "";
-    const ok = await verifyStripe(secret, raw, signature);
+    // Signature first. A missing secret or a wrong signature is a refusal (400),
+    // never a 5xx: the provider retries 5xx, and a forged event must not be retried.
+    const ok = secret ? await verifyStripe(secret, raw, signature) : false;
     if (!ok) return json({ error: "bad_signature" }, 400);
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid" }, 400); }

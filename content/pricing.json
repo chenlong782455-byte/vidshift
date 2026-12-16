@@ -170,7 +170,7 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from the account page that checkout opens. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+      "answer": "Open Manage billing on this page or in the menu. It goes to the billing portal, where you cancel, update a card, or download a receipt. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
     },
     {
       "question": "When does a refund apply?",
@@ -214,7 +214,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from the account page that checkout opens. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+              "text": "Open Manage billing on this page or in the menu. It goes to the billing portal, where you cancel, update a card, or download a receipt. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
             }
           },
           {

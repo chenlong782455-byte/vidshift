@@ -9,6 +9,19 @@ import { PLANS, ANNUAL_OF, money, formatBytes, type PlanId } from "@/lib/plans";
 import { track } from "@/lib/events";
 import { ShipsitePlanAction } from "@/components/ShipsitePlanAction";
 
+function CheckoutLink({ plan, label, className }: { plan: string; label: string; className?: string }) {
+  return (
+    <a
+      className={className ? `tier-cta ${className}` : "tier-cta"}
+      href={`/api/pay/checkout?plan=${plan}`}
+      data-shipsite-checkout=""
+      data-product={plan}
+    >
+      {label}
+    </a>
+  );
+}
+
 type Proof = { results: number | null };
 
 function useWeekResults(): Proof {
@@ -99,50 +112,72 @@ export default function PricingPage({ content }: NativeRouteProps) {
               {CARD_ORDER.map((id) => {
                 const p = PLANS[id];
                 const paid = p.priceCents > 0;
-                const shown = id === "plus" || id === "pro"
-                  ? (period === "year" ? ANNUAL_OF[id]! : id)
-                  : id;
-                const line = priceLine(id, period);
-                const recommended = id === "pro";
-                return (
-                  <article key={id} className={`tier-card${recommended ? " is-recommended" : ""}`} data-plan={shown} data-shipsite-plan={shown} role="listitem">
-                    <h2>{p.name}</h2>
-                    {recommended ? <span className="tier-flag">Most picked</span> : null}
-                    <p className="price-line">
-                      <strong>{line.amount}</strong>
-                      <span className="price-term">{line.note}</span>
-                    </p>
-                    {line.billed ? <p className="price-billed">{line.billed}</p> : null}
-                    <p className="refund-line" data-refund-terms={shown}>
-                      {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
-                    </p>
-                    <p className="tier-blurb">{BLURBS[id]}</p>
-                    <ul className="tier-list">
-                      <li>
-                        <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
-                      </li>
-                      <li>
-                        Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
-                      </li>
-                      <li>
-                        {p.conversionsPerMonth === null ? "No monthly cap" : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
-                      </li>
-                    </ul>
-                    {paid ? (
-                      <span className="tier-cta" aria-disabled="true">Coming soon</span>
-                    ) : (
-                      <a className="tier-cta is-secondary" href="/#converter">
-                        Use the free converter
-                      </a>
-                    )}
-                  </article>
-                );
+                const periods: Array<"month" | "year"> = id === "plus" || id === "pro" ? ["month", "year"] : ["month"];
+                return periods.map((cardPeriod) => {
+                  const shown = cardPeriod === "year" ? ANNUAL_OF[id]! : id;
+                  const line = priceLine(id, cardPeriod);
+                  const recommended = id === "pro";
+                  const hidden = cardPeriod !== period;
+                  return (
+                    <article
+                      key={shown}
+                      className={`tier-card${recommended ? " is-recommended" : ""}`}
+                      data-plan={shown}
+                      data-shipsite-plan={shown}
+                      data-billing={cardPeriod}
+                      hidden={hidden}
+                      role="listitem"
+                    >
+                      <h2>{p.name}</h2>
+                      {recommended ? <span className="tier-flag">Most picked</span> : null}
+                      <p className="price-line">
+                        <strong>{line.amount}</strong>
+                        <span className="price-term">{line.note}</span>
+                      </p>
+                      {line.billed ? <p className="price-billed">{line.billed}</p> : null}
+                      <p className="refund-line" data-refund-terms={shown}>
+                        {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
+                      </p>
+                      <p className="tier-blurb">{BLURBS[id]}</p>
+                      <ul className="tier-list">
+                        <li>
+                          <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
+                        </li>
+                        <li>
+                          Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
+                        </li>
+                        <li>
+                          {p.conversionsPerMonth === null ? "No monthly cap" : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
+                        </li>
+                      </ul>
+                      {paid ? (
+                        <ShipsitePlanAction>
+                          <CheckoutLink
+                            plan={shown}
+                            label={id === "week-pass" ? "Get 7-Day Pass" : `Get ${p.name}`}
+                          />
+                        </ShipsitePlanAction>
+                      ) : (
+                        <a className="tier-cta is-secondary" href="/#converter">
+                          Use the free converter
+                        </a>
+                      )}
+                    </article>
+                  );
+                });
               })}
             </div>
             <p className="price-smallprint">
               Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. Cancel and refund terms sit beside each price and on the terms page.
             </p>
           </section>
+
+          <p className="price-smallprint">
+            <a href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage billing
+            </a>
+            {" "}opens the billing portal, where you cancel a subscription, update a card, or download a receipt. Cancelling stops the next charge; the period already paid keeps running.
+          </p>
 
           {content.sections.map((s) => (
             <section key={s.id} id={s.id} className="copy-section">
