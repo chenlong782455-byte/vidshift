@@ -13,19 +13,11 @@ export default function HomePage({ content }: NativeRouteProps) {
       <SiteHeader config={siteConfig} />
       <main>
         <div className="page">
-          <h1 className="gate-title">{content.h1}</h1>
           <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
+            <h1 className="gate-title">{content.h1}</h1>
             <ConverterTool t={t} />
           </section>
           <CopyProse text={content.heroText} className="lede" />
-          <figure className="hero-figure">
-            <img
-              src="/images/hero-late-desk.png"
-              alt="Late at night, someone waits while their laptop converts a video, the screen glowing in a dark room"
-              loading="lazy"
-            />
-            <figcaption>Where most conversions happen: your own machine, after midnight, while you get on with something else.</figcaption>
-          </figure>
           {content.sections.map((section) => (
             <section className="below" key={section.id} id={section.id}>
               <h2>{section.title}</h2>

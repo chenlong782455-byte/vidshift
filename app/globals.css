@@ -770,6 +770,13 @@ section.below td { color: var(--text-dim); }
   margin: 8px 0 18px;
   text-wrap: balance;
 }
+.bench .gate-title {
+  font-size: 28px;
+  line-height: 1.2;
+  text-align: left;
+  margin: 0;
+  max-width: 36ch;
+}
 .film-gate.card {
   background: var(--surface);
   border: 1px solid var(--line);
