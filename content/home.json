@@ -59,9 +59,7 @@
             "recordKey": "limit-free",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -74,14 +72,12 @@
             "recordKey": "limit-plus",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
               "Pro",
-              "80 a month",
+              "100 a month",
               "4 GB",
               "Priority processing"
             ],
@@ -89,9 +85,7 @@
             "recordKey": "limit-pro",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -104,12 +98,10 @@
             "recordKey": "limit-week",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           }
         ],
-        "lastCheckedAt": "2026-12-16"
+        "lastCheckedAt": null
       }
     },
     {
@@ -181,7 +173,7 @@
             "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
           }
         ],
-        "lastCheckedAt": "2026-12-16"
+        "lastCheckedAt": null
       }
     },
     {

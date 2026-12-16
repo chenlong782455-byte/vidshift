@@ -165,10 +165,22 @@ function Avatar({ user }: { user: AccountUser }) {
   );
 }
 
+function GuestAccess({ here, words, layout, className }: { here: string; words: AccountAreaLabels; layout: "menu" | "list"; className?: string }) {
+  return (
+    <div className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+      <a href={signInHref(here)} data-shipsite-google-login data-shipsite-sign-in="google" style={look.signIn}>{words.signIn}</a>
+      <a href="/api/pay/restore" data-shipsite-restore-purchase style={look.item}>Restore purchase</a>
+    </div>
+  );
+}
+
 /** The header's account area: sign in, the plan, and sign out. */
 export function AccountArea(props: AccountAreaProps) {
   const account = useAccount();
-  if (account.status === "loading") return null;
+  const words = { ...ENGLISH, ...props.labels };
+  if (account.status === "loading") {
+    return <GuestAccess here="/" words={words} layout={props.layout ?? "menu"} className={props.className} />;
+  }
   return <AccountAreaView account={account} {...props} />;
 }
 
@@ -191,16 +203,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    const ready = account.status === "signed-out" && account.signInReady;
-    return (
-      <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {ready ? (
-          <a href={signInHref(here)} data-shipsite-sign-in="google" style={look.signIn}>{words.signIn}</a>
-        ) : (
-          <span style={{ ...look.signIn, ...look.disabled }} aria-disabled="true">{words.comingSoon}</span>
-        )}
-      </div>
-    );
+    return <GuestAccess here={here} words={words} layout={layout} className={className} />;
   }
 
   const { user, plan, subscription } = account;
@@ -211,6 +214,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      <a href="/api/pay/restore" data-shipsite-restore-purchase style={look.item}>Restore purchase</a>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

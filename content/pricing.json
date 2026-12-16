@@ -1,5 +1,5 @@
 {
-  "title": "Vidshift pricing: skip the wait, convert larger files",
+  "title": "Vidshift mp4 converter plans: skip the wait, convert larger files",
   "description": "Vidshift pricing for people who convert often. Plus and Pro skip the free wait and take larger files. Cancel any monthly or yearly plan anytime.",
   "h1": "Vidshift pricing",
   "heroText": "These plans are for people who convert more than one video, or who cannot wait for the free job to finish. The free converter on the home page still does the job with no account.",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Plus",
-          "body": "No waiting on your device: 30 conversions a month, files up to 2 GB, and batch conversion of up to 10 files, ahead of the free queue. $5.49 a month, or $3.84 a month billed $46.08 yearly (save 30%)."
+          "body": "No waiting on your device: 30 conversions a month, files up to 2 GB, and batch conversion of up to 10 files, ahead of the free queue. $5.49 a month. Yearly is $46.08 for the year, which is $3.84 a month against the regular monthly price (save 30%). There is no cheaper introductory year."
         },
         {
           "title": "Pro",
-          "body": "The same shorter wait, for heavier weeks: 100 conversions a month and files up to 4 GB, with the same batch of up to 10. $9.99 a month, or $6.67 a month billed $79.99 yearly (save 33%)."
+          "body": "The heavier-week plan. $9.99 a month. Yearly is $79.99 for the year, which is $6.67 a month against the regular monthly price (save 33%). There is no cheaper introductory year. File size and the monthly conversion count are in the comparison table only."
         },
         {
           "title": "7-Day Pass",
@@ -63,9 +63,7 @@
             "recordKey": "cmp-price",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -78,24 +76,20 @@
             "recordKey": "cmp-year",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
               "Conversions",
               "1 file at a time",
               "30 a month",
-              "80 a month"
+              "100 a month"
             ],
             "status": "working",
             "recordKey": "cmp-count",
             "evidenceRefs": [
               "ev_389"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://cloudconvert.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -108,9 +102,7 @@
             "recordKey": "cmp-size",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -123,9 +115,7 @@
             "recordKey": "cmp-batch",
             "evidenceRefs": [
               "ev_400"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://ilovemp4.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -138,9 +128,7 @@
             "recordKey": "cmp-speed",
             "evidenceRefs": [
               "ev_389"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://cloudconvert.com/pricing"
+            ]
           },
           {
             "cells": [
@@ -153,12 +141,9 @@
             "recordKey": "cmp-mark",
             "evidenceRefs": [
               "ev_087"
-            ],
-            "observedAt": "2026-12-16",
-            "sourceUrl": "https://www.freeconvert.com/video-converter"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-16"
+        ]
       }
     },
     {
@@ -170,7 +155,7 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Open Manage billing on this page or in the menu. It goes to the billing portal, where you cancel, update a card, or download a receipt. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+      "answer": "A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
     },
     {
       "question": "When does a refund apply?",
@@ -182,7 +167,7 @@
     },
     {
       "question": "What does the yearly plan charge?",
-      "answer": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+      "answer": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Those yearly amounts are the actual first year, not a cheaper introductory year. The saving versus the regular monthly price is labeled on each yearly plan. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
     }
   ],
   "schema": {
@@ -214,7 +199,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open Manage billing on this page or in the menu. It goes to the billing portal, where you cancel, update a card, or download a receipt. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+              "text": "A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
             }
           },
           {
@@ -238,7 +223,7 @@
             "name": "What does the yearly plan charge?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+              "text": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Those yearly amounts are the actual first year, not a cheaper introductory year. The saving versus the regular monthly price is labeled on each yearly plan. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
             }
           }
         ]

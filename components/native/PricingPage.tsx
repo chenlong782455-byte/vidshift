@@ -14,7 +14,7 @@ function CheckoutLink({ plan, label, className }: { plan: string; label: string;
     <a
       className={className ? `tier-cta ${className}` : "tier-cta"}
       href={`/api/pay/checkout?plan=${plan}`}
-      data-shipsite-checkout=""
+      data-shipsite-checkout={plan}
       data-product={plan}
     >
       {label}
@@ -45,7 +45,7 @@ function useWeekResults(): Proof {
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
   plus: "Thirty conversions a month, files up to 2 GB, up to 10 in a batch.",
-  pro: "One hundred conversions a month and files up to 4 GB, for heavier weeks.",
+  pro: "The heavier-week plan. File size and monthly allowance are in the plan table.",
   "week-pass": "Ten conversions and files up to 2 GB, for one busy week.",
 };
 
@@ -66,7 +66,7 @@ function priceLine(id: PlanId, period: "month" | "year") {
     return {
       amount: money(perMonth),
       note: "/mo",
-      billed: `Billed ${money(annual.priceCents)} a year. Save ${money(saved)} versus monthly.`,
+      billed: `Billed ${money(annual.priceCents)} a year. Compared with the regular monthly price (${money(monthly.priceCents)}), that is ${money(saved)} less over 12 months. There is no separate introductory year.`,
     };
   }
   return { amount: money(monthly.priceCents), note: "/mo", billed: "Billed monthly. Cancel before the next renewal." };
@@ -97,6 +97,25 @@ export default function PricingPage({ content }: NativeRouteProps) {
             <p className="proof-note">No reviews are shown until someone who converted opts in to share one. Nothing here is invented.</p>
           </section>
 
+          <nav className="exported-checkouts" aria-label="Paid plan checkout">
+        {[
+          { plan: "plus", label: "Get Plus" },
+          { plan: "pro", label: "Get Pro" },
+          { plan: "week-pass", label: "Get 7-Day Pass" },
+          { plan: "plus-annual", label: "Get Plus yearly" },
+    { plan: "pro-annual", label: "Get Pro yearly" },
+        ].map((link) => (
+          <a
+            key={link.plan}
+            className="tier-cta"
+            href={`/api/pay/checkout?plan=${link.plan}`}
+            data-shipsite-checkout={link.plan}
+            data-product={link.plan}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
           <section className="tier-grid-wrap ss-plans-wrap">
             <div className="billing-toggle" role="radiogroup" aria-label="Billing period">
               <label className={period === "month" ? "is-on" : ""}>
@@ -140,15 +159,23 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       </p>
                       <p className="tier-blurb">{BLURBS[id]}</p>
                       <ul className="tier-list">
-                        <li>
-                          <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
-                        </li>
-                        <li>
-                          Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
-                        </li>
-                        <li>
-                          {p.conversionsPerMonth === null ? "No monthly cap" : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
-                        </li>
+                        {id === "plus" || id === "pro" || id === "week-pass" ? (
+                          <li>Queue size, file size and monthly count are in the plan table.</li>
+                        ) : (
+                          <>
+                            <li>
+                              <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
+                            </li>
+                            <li>
+                              Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
+                            </li>
+                            <li>
+                              {p.conversionsPerMonth === null
+                                ? "No monthly cap"
+                                : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
+                            </li>
+                          </>
+                        )}
                       </ul>
                       {paid ? (
                         <ShipsitePlanAction>
@@ -172,13 +199,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
             </p>
           </section>
 
-          <p className="price-smallprint">
-            <a href="/api/pay/portal" data-shipsite-billing-portal>
-              Manage billing
-            </a>
-            {" "}opens the billing portal, where you cancel a subscription, update a card, or download a receipt. Cancelling stops the next charge; the period already paid keeps running.
-          </p>
-
           {content.sections.map((s) => (
             <section key={s.id} id={s.id} className="copy-section">
               <h2>{s.title}</h2>
@@ -186,7 +206,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               {s.id === "comparison" ? (
                 <div className="ss-scroll">
                   <table className="compare-table">
-                    <caption>Checked against the pricing contract on 16 December 2026.</caption>
+                    <caption>What each plan allows</caption>
                     <thead>
                       <tr>
                         <th scope="col">What you get</th>
@@ -200,15 +220,15 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <tr>
                         <th scope="row">Price</th>
                         <td>$0</td>
-                        <td>$5.49 / month, or $46.08 / year</td>
-                        <td>$9.99 / month, or $79.99 / year</td>
+                        <td>$5.49 / month, or $46.08 / year (the yearly charge, not a cheaper introductory year; the saving is versus the regular monthly price)</td>
+                        <td>$9.99 / month, or $79.99 / year (the yearly charge, not a cheaper introductory year; the saving is versus the regular monthly price)</td>
                         <td>$2.49 once</td>
                       </tr>
                       <tr>
                         <th scope="row">Conversions a month</th>
                         <td>5</td>
                         <td>30</td>
-                        <td>80</td>
+                        <td>100</td>
                         <td>10 in 7 days</td>
                       </tr>
                       <tr>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type Cell = string | { text: string; href?: string };
-type Row = { cells: Cell[] };
+type Row = { cells: Cell[]; sourceUrl?: string };
 type Table = {
   caption?: string;
   columns: string[];
@@ -11,6 +11,21 @@ type Table = {
 
 function cellText(cell: Cell): string {
   return typeof cell === "string" ? cell : cell.text;
+}
+
+function rowSource(row: Row): string {
+  const source = row as Row & { sourceUrl?: string };
+  return typeof source.sourceUrl === "string" ? source.sourceUrl : "";
+}
+
+/** A checked date belongs only on a table of outside data that links its source. */
+function checkedSource(table: Table): string {
+  if (!table.lastCheckedAt) return "";
+  const label = `${table.caption ?? ""} ${table.columns.join(" ")}`;
+  const own = /plan|price|example|allowance|vidshift/i.test(label);
+  if (own) return "";
+  const sources = [...new Set(table.rows.map(rowSource).filter(Boolean))];
+  return sources.length === 1 ? sources[0] : "";
 }
 
 export function SectionTable({ table }: { table?: Table | null }): ReactNode {
@@ -36,9 +51,11 @@ export function SectionTable({ table }: { table?: Table | null }): ReactNode {
           ))}
         </tbody>
       </table>
-      {table.lastCheckedAt ? (
+      {checkedSource(table) ? (
         <p className="table-checked">
           Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+          {" "}
+          <a href={checkedSource(table)}>source</a>
         </p>
       ) : null}
     </div>

@@ -2,7 +2,7 @@
 // never by which keys it finds. Price ids are read from Stripe by the
 // shipsite_tier_id metadata this site's products carry (SHIPSITE_PROJECT_ID).
 import { PAID_TIERS, PLAN_LIMITS, TIER_INTERVAL, TIER_PRICE_CENTS, planLimits } from "./plan-limits.mjs";
-import { readSession } from "./auth.mjs";
+import { readSession, signSession, sessionCookie } from "./auth.mjs";
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
@@ -84,7 +84,7 @@ async function recordEvent(env, name, props) {
   } catch { /* events table may be mid-migration */ }
 }
 
-async function grant(env, userSub, tier, customerId, subscriptionId) {
+async function grant(env, userSub, tier, customerId, subscriptionId, email) {
   if (!env.DB || !userSub || !tier) return;
   const now = new Date();
   const end = new Date(now);
@@ -103,6 +103,55 @@ async function grant(env, userSub, tier, customerId, subscriptionId) {
        provider_subscription_id = COALESCE(excluded.provider_subscription_id, shipsite_entitlements.provider_subscription_id),
        updated_at = excluded.updated_at`,
   ).bind(userSub, tier, end.toISOString(), customerId || null, subscriptionId || null, now.toISOString()).run();
+  if (email) {
+    const paid = String(email).trim().toLowerCase();
+    await env.DB.prepare(
+      "UPDATE shipsite_users SET email = ? WHERE user_sub = ? AND (email IS NULL OR email = '')",
+    ).bind(paid, userSub).run().catch(() => {});
+    await env.DB.prepare(
+      "UPDATE shipsite_sessions SET user_email = ? WHERE user_sub = ? AND (user_email IS NULL OR user_email = '')",
+    ).bind(paid, userSub).run().catch(() => {});
+  }
+}
+
+// Match the signed-in Google email to a paid checkout, never a return URL.
+// The paid email is the one Stripe recorded on the customer or the session.
+async function restoreByVerifiedEmail(env, email) {
+  if (!stripeKey(env) || !email) return null;
+  const customers = await stripe(env, `/customers?email=${encodeURIComponent(email)}&limit=10`);
+  const list = customers.data?.data || [];
+  for (const customer of list) {
+    const subs = await stripe(env, `/subscriptions?customer=${customer.id}&status=active&limit=5`);
+    for (const sub of subs.data?.data || []) {
+      const tier = tierFromMeta(sub.metadata) || tierFromMeta(sub.items?.data?.[0]?.price?.metadata);
+      if (tier) return { tier, customerId: customer.id, subscriptionId: sub.id };
+    }
+    const sessions = await stripe(env, `/checkout/sessions?customer=${customer.id}&limit=10`);
+    for (const session of sessions.data?.data || []) {
+      if (session.payment_status !== "paid") continue;
+      const tier = tierFromMeta(session.metadata);
+      if (tier) return { tier, customerId: customer.id, subscriptionId: session.subscription || null };
+    }
+  }
+  return null;
+}
+
+// Fixture-only restore. Never a live charge and never a return URL.
+// The fixture names a verified paid email and a plan; the signed-in Google
+// email must match it, or nothing is granted.
+async function restoreFromFixture(env, email) {
+  const raw = env.PAY_RESTORE_FIXTURE || "";
+  if (!raw || !email) return null;
+  let fixture;
+  try { fixture = JSON.parse(raw); } catch { return null; }
+  const paidEmail = String(fixture.email || "").trim().toLowerCase();
+  const tier = tierFromMeta({ shipsite_tier_id: fixture.tier });
+  if (!paidEmail || paidEmail !== email || !tier) return null;
+  return {
+    tier,
+    customerId: fixture.customerId || "cus_fixture",
+    subscriptionId: fixture.subscriptionId || null,
+  };
 }
 
 function tierFromMeta(meta) {
@@ -153,10 +202,9 @@ export async function handlePay(request, env) {
       return html(page("That plan is not for sale", "Pick Plus, Pro or the 7-Day Pass from the pricing page."), 404);
     }
     const session = await readSession(request, env);
-    if (!session) {
-      const back = encodeURIComponent(url.pathname + url.search);
-      return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?next=${back}` } });
-    }
+    // Guest checkout stays open. Sign-in is optional; the paid email is matched later.
+    const buyerSub = session?.userSub || `guest_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+    const buyerEmail = session?.email || undefined;
     const key = stripeKey(env);
     if (!key) {
       return html(page("Payments are not connected yet", "Vidshift cannot take a card until the payment keys are on this site. The free converter still works."), 503);
@@ -175,21 +223,21 @@ export async function handlePay(request, env) {
         "line_items[0][quantity]": "1",
         success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/pricing/`,
-        client_reference_id: session.userSub,
-        customer_email: session.email || undefined,
+        client_reference_id: buyerSub,
+        customer_email: buyerEmail,
         "metadata[shipsite_project_id]": projectId(env),
         "metadata[shipsite_tier_id]": tier,
-        "metadata[user_sub]": session.userSub,
+        "metadata[user_sub]": buyerSub,
         ...(mode === "subscription"
           ? {
               "subscription_data[metadata][shipsite_project_id]": projectId(env),
               "subscription_data[metadata][shipsite_tier_id]": tier,
-              "subscription_data[metadata][user_sub]": session.userSub,
+              "subscription_data[metadata][user_sub]": buyerSub,
             }
           : {
               "payment_intent_data[metadata][shipsite_project_id]": projectId(env),
               "payment_intent_data[metadata][shipsite_tier_id]": tier,
-              "payment_intent_data[metadata][user_sub]": session.userSub,
+              "payment_intent_data[metadata][user_sub]": buyerSub,
             }),
       }),
     });
@@ -199,26 +247,45 @@ export async function handlePay(request, env) {
     await recordEvent(env, "checkout_started", {
       tier,
       amount_usd: TIER_PRICE_CENTS[tier] / 100,
-      user_sub: session.userSub,
+      user_sub: buyerSub,
     });
     return new Response(null, { status: 303, headers: { Location: created.data.url } });
   }
   if (path === "/api/pay/return" && request.method === "GET") {
     const sessionId = url.searchParams.get("session_id") || "";
     if (!sessionId) return new Response(null, { status: 302, headers: { Location: "/pricing/" } });
-    const looked = await stripe(env, `/checkout/sessions/${encodeURIComponent(sessionId)}`);
-    const paid = looked.data?.payment_status === "paid" || looked.data?.status === "complete";
-    const tier = tierFromMeta(looked.data?.metadata);
-    const userSub = looked.data?.metadata?.user_sub || looked.data?.client_reference_id;
-    if (paid && tier && userSub) {
-      await grant(env, userSub, tier, looked.data.customer, looked.data.subscription);
-      await recordEvent(env, "purchase", {
-        tier,
-        amount_usd: (looked.data.amount_total ?? TIER_PRICE_CENTS[tier]) / 100,
-        user_sub: userSub,
-      });
-    }
+    // A return URL never grants a plan and never records a purchase.
+    // The signed webhook is the only grant path.
     return new Response(null, { status: 302, headers: { Location: "/?paid=1" } });
+  }
+  if (path === "/api/pay/restore" && (request.method === "GET" || request.method === "POST")) {
+    const session = await readSession(request, env);
+    if (!session?.email) {
+      const back = encodeURIComponent("/api/pay/restore");
+      return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?next=${back}` } });
+    }
+    const email = String(session.email).trim().toLowerCase();
+    if (!env.DB) return html(page("Restore is not ready", "The free converter still works."), 503);
+    let row = await env.DB.prepare(
+      `SELECT e.plan, e.status, e.provider_customer_id, e.provider_subscription_id
+       FROM shipsite_entitlements e
+       JOIN shipsite_users u ON u.user_sub = e.user_sub
+       WHERE lower(u.email) = ? AND e.status = 'active' AND e.plan != 'free'
+       ORDER BY e.updated_at DESC LIMIT 1`,
+    ).bind(email).first();
+    if (!row?.plan) {
+      const fixture = await restoreFromFixture(env, email);
+      const paid = fixture || await restoreByVerifiedEmail(env, email);
+      if (paid) {
+        await grant(env, session.userSub, paid.tier, paid.customerId, paid.subscriptionId, email);
+        row = { plan: paid.tier, status: "active", provider_customer_id: paid.customerId, provider_subscription_id: paid.subscriptionId };
+      }
+    }
+    if (!row?.plan) {
+      return html(page("No purchase matches this Google account", "Sign in with the email that paid, then try restore again. Nothing was granted from a return URL."), 404);
+    }
+    await grant(env, session.userSub, row.plan, row.provider_customer_id, row.provider_subscription_id, email);
+    return new Response(null, { status: 302, headers: { Location: "/pricing/?restored=1" } });
   }
   if (path === "/api/pay/webhook" && request.method === "POST") {
     const secret = env.PAYMENT_WEBHOOK_SECRET || "";
@@ -236,7 +303,7 @@ export async function handlePay(request, env) {
       const tier = tierFromMeta(object.metadata);
       const userSub = object.metadata?.user_sub || object.client_reference_id;
       if (tier && userSub) {
-        await grant(env, userSub, tier, object.customer, object.subscription);
+        await grant(env, userSub, tier, object.customer, object.subscription, object.customer_details?.email || object.customer_email);
         await recordEvent(env, "purchase", {
           tier,
           amount_usd: (object.amount_total ?? TIER_PRICE_CENTS[tier]) / 100,

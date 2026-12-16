@@ -78,7 +78,9 @@ async function startGoogle(request, env) {
   const url = new URL(request.url);
   const next = url.searchParams.get("returnTo") || url.searchParams.get("next") || "/";
   if (!googleReady(env)) {
-    return page("Sign-in is not connected yet", "Google sign-in turns on once the site's Google client is saved. The converter still runs without an account.", 503);
+    const dest = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    const headers = new Headers({ Location: dest, "cache-control": "no-store" });
+    return new Response(null, { status: 302, headers });
   }
   const clientId = env.GOOGLE_CLIENT_ID;
   const state = crypto.randomUUID();
@@ -105,7 +107,10 @@ async function finishGoogle(request, env) {
     return page("Sign-in did not finish", "The sign-in step expired. Start again from the converter.", 400);
   }
   if (!googleReady(env)) {
-    return page("Sign-in is not connected yet", "Google sign-in turns on once the site's Google client is saved.", 503);
+    const dest = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    const headers = new Headers({ Location: dest, "cache-control": "no-store" });
+    headers.append("set-cookie", "shipsite_oauth=; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
+    return new Response(null, { status: 302, headers });
   }
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
