@@ -2,7 +2,7 @@
 // never by which keys it finds. Price ids are read from Stripe by the
 // shipsite_tier_id metadata this site's products carry (SHIPSITE_PROJECT_ID).
 import { PAID_TIERS, PLAN_LIMITS, TIER_INTERVAL, TIER_PRICE_CENTS, planLimits } from "./plan-limits.mjs";
-import { readSession, signSession, sessionCookie } from "./auth.mjs";
+import { readSession } from "./auth.mjs";
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
