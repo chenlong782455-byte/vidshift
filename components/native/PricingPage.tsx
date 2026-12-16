@@ -6,7 +6,6 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, ANNUAL_OF, money, formatBytes, type PlanId } from "@/lib/plans";
-import { PlanCta } from "@/components/site/PlanCta";
 import { track } from "@/lib/events";
 import { ShipsitePlanAction } from "@/components/ShipsitePlanAction";
 
@@ -130,7 +129,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       </li>
                     </ul>
                     {paid ? (
-                      <PlanCta planId={shown} name={`Get ${p.name}`} price={line.amount} />
+                      <span className="tier-cta" aria-disabled="true">Coming soon</span>
                     ) : (
                       <a className="tier-cta is-secondary" href="/#converter">
                         Use the free converter

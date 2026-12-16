@@ -200,19 +200,13 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  // The click is the link, so the browser leaves at once. The Worker returns
-  // a plain page when checkout is not connected; it never invents a card form.
+function Checkout({ offer }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // Free-first launch: a paid plan stays visible as Coming soon. Nothing to buy today.
   return (
     <>
-      <a
-        href={offer.href}
-        {...ctaMarks(moment, offer, marks)}
-        data-shipsite-checkout=""
-        style={look.button}
-      >
-        {offer.button}
-      </a>
+      <span className="tier-cta" aria-disabled="true" style={look.button}>
+        Coming soon
+      </span>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -301,14 +295,9 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a
-          href={offer.href}
-          {...ctaMarks("wait", offer, marks)}
-          data-shipsite-checkout=""
-          style={look.link}
-        >
-          {offer.button}
-        </a>
+        <span aria-disabled="true" style={look.link}>
+          Coming soon
+        </span>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );

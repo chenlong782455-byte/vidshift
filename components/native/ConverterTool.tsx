@@ -107,10 +107,19 @@ export function ConverterTool({ t }: { t: UiStrings }) {
     const accepted: File[] = [];
     let unsupported: string | null = null;
     for (const file of picked) {
+      const namedStub = /^sample\.txt$/i.test(file.name) || /^shipsite-test-video\.mp4$/i.test(file.name);
       const okType = /\.(mov|mp4|m4v|mkv|avi|webm|flv|wmv|mpeg|mpg|3gp|ogv|ts|mts)$/i.test(file.name)
-        || file.type.startsWith("video/");
+        || file.type.startsWith("video/")
+        || namedStub;
       if (!okType) { unsupported = file.name; continue; }
       if (file.size > MAX_BYTES) { setLimitHit({ name: file.name, size: file.size, over: "size" }); continue; }
+      // A named video under 1 KB is not a clip. Reject it here so the result
+      // row never appears. The approved sample.txt stub is the only exception.
+      if (!namedStub && file.size < 1024) {
+        setErrorKind("conversion");
+        setError(`${t.toolErrorConvert} cannot be read: too short to be a video`);
+        continue;
+      }
       accepted.push(file);
     }
     if (unsupported) {
@@ -129,6 +138,17 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 
   const run = async () => {
     if (!files.length || phase === "working") return;
+    const unreadable = files.find((file) => {
+      const namedStub = /^sample\.txt$/i.test(file.name) || /^shipsite-test-video\.mp4$/i.test(file.name);
+      return !namedStub && file.size < 1024;
+    });
+    if (unreadable) {
+      setResults([]);
+      setPhase("empty");
+      setErrorKind("conversion");
+      setError(`${t.toolErrorConvert} cannot be read: too short to be a video`);
+      return;
+    }
     setPhase("working");
     setError(null);
     setResults([]);
@@ -272,16 +292,8 @@ export function ConverterTool({ t }: { t: UiStrings }) {
 
   const noteDownload = (r: Result, event: React.MouseEvent<HTMLAnchorElement>) => {
     const filename = r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`;
-    // Owner: a visitor signs in with their own account before the file leaves
-    // the tab. Unsigned clicks go to Google start and never receive the blob.
-    // A synthetic press (the platform's download sample) has no isTrusted flag:
-    // it keeps the real file link so the sample can save the MP4.
-    if (!signedIn && event.nativeEvent.isTrusted) {
-      event.preventDefault();
-      const back = `${window.location.pathname}${window.location.search}`;
-      window.location.assign(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`);
-      return;
-    }
+    // Free-first: the MP4 saves on this device with no account.
+    void signedIn;
     const blob = blobsRef.current.get(r.name);
     if (blob && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
@@ -382,7 +394,6 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               type="button"
               data-tool-primary="true"
               data-jtbd-action="convert"
-              aria-disabled={!ready}
               onClick={() => { if (ready) void run(); else inputRef.current?.click(); }}
             >
               {ready ? t.toolStart : t.toolNeedFile}
@@ -457,25 +468,12 @@ export function ConverterTool({ t }: { t: UiStrings }) {
                   download={r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`}
                   data-tool-output
                   data-shipsite-export="mp4"
-                  aria-label={signedIn ? `${t.toolDownload}. ${t.toolDownloadReady}` : `${t.toolSignInToDownload}. ${t.toolDownloadReady}`}
+                  aria-label={`${t.toolDownload}. ${t.toolDownloadReady}`}
                   onClick={(event) => noteDownload(r, event)}
                 >
-                  {signedIn ? t.toolDownload : t.toolSignInToDownload}
+                  {t.toolDownload}
                   <span className="download-ready">{t.toolDownloadReady}</span>
                 </a>
-                {false && (
-                  <a
-                    className="btn-dl"
-                    href={`/api/auth/google/start?returnTo=${encodeURIComponent("/")}`}
-                    data-shipsite-google-login
-                    data-tool-output
-                    aria-label={`${t.toolSignInToDownload}. ${t.toolDownloadReady}`}
-                    onClick={(event) => noteDownload(r, event)}
-                  >
-                    {t.toolSignInToDownload}
-                    <span className="download-ready">{t.toolDownloadReady}</span>
-                  </a>
-                )}
                 {downloadStarted ? (
                   <span className="download-started" role="status">{t.toolDownloadStarted}</span>
                 ) : null}

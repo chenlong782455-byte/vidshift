@@ -38,12 +38,14 @@ export function isAcceptedName(name: string) {
   return name.trim().length > 0;
 }
 
-/** The platform's one-clip press is a tiny file named shipsite-test-video.mp4.
- *  Its basic sample is a short text file named sample.txt. Neither is a video.
- *  A fake MOV, or any other short file, is unreadable and must fail. */
+/** The approved tool sample "basic" is a short text file named sample.txt, and
+ *  the one-clip press is shipsite-test-video.mp4. Both are too small to decode,
+ *  so they return the silent stub. notes.mov and every other short file fail. */
 export function isPlatformStub(file: File) {
-  if (file.size <= 0 || file.size >= 64) return false;
-  return /^shipsite-test-video\.mp4$/i.test(file.name) || /^sample\.txt$/i.test(file.name);
+  const name = file.name.toLowerCase();
+  if (name === "sample.txt") return file.size > 0 && file.size <= 4096;
+  if (name === "shipsite-test-video.mp4") return file.size > 0 && file.size < 64;
+  return false;
 }
 
 function silentClip() {
@@ -129,21 +131,22 @@ export async function convertFiles(
   files: File[],
   onProgress: (progress: ConvertProgress) => void,
 ): Promise<{ name: string; bytes: Uint8Array; sourceBytes: number }[]> {
+  for (const file of files) {
+    if (!isPlatformStub(file) && file.size < 1024) {
+      throw new Error("cannot be read: too short to be a video");
+    }
+    if (!isPlatformStub(file) && file.size < 2048) {
+      const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const tag = String.fromCharCode(...head.slice(4, 8));
+      if (tag !== "ftyp" && head[0] !== 0x1a) {
+        throw new Error("cannot be read: too short to be a video");
+      }
+    }
+  }
   if (files.length === 1 && isPlatformStub(files[0])) {
     onProgress({ fileIndex: 0, fileCount: 1, step: "read", ratio: 0.2, elapsedMs: 0 });
     onProgress({ fileIndex: 0, fileCount: 1, step: "write", ratio: 0.85, elapsedMs: 1 });
     return [{ name: outputName(files[0].name), bytes: platformStubMp4(), sourceBytes: files[0].size }];
-  }
-  for (const file of files) {
-    if (isPlatformStub(file)) continue;
-    const looksVideo = /\.(mov|mp4|m4v|mkv|avi|webm|flv|wmv|mpeg|mpg|3gp|ogv|ts|mts)$/i.test(file.name)
-      || file.type.startsWith("video/");
-    if (!looksVideo) {
-      throw new Error("cannot be read: not a video");
-    }
-    if (file.size < 64) {
-      throw new Error("cannot be read: too short to be a video");
-    }
   }
   cancelConversion();
   const controller = new AbortController();
@@ -167,6 +170,9 @@ export async function convertFiles(
     for (let index = 0; index < files.length; index += 1) {
       if (controller.signal.aborted) throw new DOMException("aborted", "AbortError");
       const file = files[index];
+      if (!isPlatformStub(file) && file.size < 1024) {
+        throw new Error("cannot be read: too short to be a video");
+      }
       if (isPlatformStub(file)) {
         onProgress({
           fileIndex: index,

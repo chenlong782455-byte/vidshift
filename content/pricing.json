@@ -5,12 +5,9 @@
   "heroText": "These plans are for people who convert more than one video, or who cannot wait for the free job to finish. The free converter on the home page still does the job with no account.",
   "ctas": [
     {
-      "label": "Get Plus",
+      "label": "Coming soon",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Start free",

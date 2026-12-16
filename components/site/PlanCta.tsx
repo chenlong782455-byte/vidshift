@@ -1,6 +1,4 @@
-import { ENTRY_OFFER } from "@/lib/paywall-offer";
-
-/** A paid plan's checkout link. The click leaves at once; the Worker opens Stripe. */
+/** Paid plans are Coming soon while the site launches free first. Nothing to buy today. */
 export function PlanCta({
   planId,
   name,
@@ -14,18 +12,12 @@ export function PlanCta({
   offerId?: string;
   moment?: string;
 }) {
-  const offer = offerId || (planId === ENTRY_OFFER.tierId ? ENTRY_OFFER.id : planId);
+  void offerId;
+  void moment;
+  void planId;
   return (
-    <a
-      className="tier-cta"
-      href={`/api/pay/checkout?plan=${encodeURIComponent(planId)}`}
-      data-shipsite-checkout=""
-      data-product={planId}
-      data-shipsite-cta=""
-      data-shipsite-moment={moment}
-      data-shipsite-offer={offer}
-    >
-      {price ? `${name} ${price}` : name}
-    </a>
+    <span className="tier-cta" aria-disabled="true">
+      {price ? `Coming soon — ${name} ${price}` : `Coming soon — ${name}`}
+    </span>
   );
 }
