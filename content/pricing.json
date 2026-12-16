@@ -1,17 +1,20 @@
 {
-  "title": "Vidshift pricing — Regular and Studio plans",
-  "description": "Vidshift pricing for people who convert MOV and WebM folders. Regular and Studio are monthly plans, and each card can show the yearly total.",
+  "title": "Vidshift pricing: skip the wait, convert larger files",
+  "description": "Vidshift pricing for people who convert often. Plus and Pro skip the free wait and take larger files. Cancel any monthly or yearly plan anytime.",
   "h1": "Vidshift pricing",
-  "heroText": "These plans are for people who convert whole folders of MOV and WebM files, not a single clip. The large figure on each card is the monthly price. Batch size and the largest file live in the comparison.",
+  "heroText": "These plans are for people who convert more than one video, or who cannot wait for the free job to finish. The free converter on the home page still does the job with no account.",
   "ctas": [
     {
-      "label": "Start with Regular",
-      "href": "/pricing/#plans",
-      "primary": true
+      "label": "Get Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
     },
     {
-      "label": "Compare the plans",
-      "href": "/pricing/#comparison",
+      "label": "Start free",
+      "href": "/",
       "primary": false
     }
   ],
@@ -19,88 +22,230 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The card names the plan and who it is for. Queue size and the largest file sit in the comparison.",
+      "body": "Pick the plan that matches how many videos you convert and how large they are. Switch the billing view for the yearly price.",
       "items": [
         {
           "title": "Free",
-          "body": "For one clip. One video at a time, with no account and no card. Nothing to cancel."
+          "body": "One file at a time, up to 512 MB, converted in this browser. No account, no watermark, and a wait while it runs. $0."
         },
         {
-          "title": "Regular",
-          "body": "For a folder of clips. Conversion stays on your device, with no upload."
+          "title": "Plus",
+          "body": "No waiting on your device: 30 conversions a month, files up to 2 GB, and batch conversion of up to 10 files, ahead of the free queue. $5.49 a month, or $3.84 a month billed $46.08 yearly (save 30%)."
         },
         {
-          "title": "Studio",
-          "body": "For a full camera roll. Conversion stays on your device, built for a long sitting."
+          "title": "Pro",
+          "body": "The same shorter wait, for heavier weeks: 80 conversions a month and files up to 4 GB, with the same batch of up to 10. $9.99 a month, or $6.67 a month billed $79.99 yearly (save 33%)."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "For one busy week: 10 conversions, files up to 2 GB, and batch conversion of up to 10 files, for 7 days. $2.49 once. It does not renew."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "The comparison lists the queue and file size for each plan. Prices stay on the cards.",
+      "title": "What changes between plans",
+      "body": "The rows below are the only differences. Everything else the converter does is the same on every plan.",
       "table": {
         "caption": "Plan differences",
         "columns": [
-          "What you get",
           "Free",
-          "Regular",
-          "Studio"
+          "Plus",
+          "Pro",
+          "7-Day Pass"
         ],
         "rows": [
           {
             "cells": [
-              "Files per batch",
-              "1",
-              "20",
-              "100"
+              "Price",
+              "$0",
+              "$5.49 a month",
+              "$9.99 a month"
             ],
             "status": "working",
-            "recordKey": "batch-size",
-            "observedAt": "2026-12-02"
+            "recordKey": "cmp-price",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "—",
+              "$46.08 a year",
+              "$79.99 a year"
+            ],
+            "status": "working",
+            "recordKey": "cmp-year",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Conversions",
+              "1 file at a time",
+              "30 a month",
+              "80 a month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-count",
+            "evidenceRefs": [
+              "ev_389"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://cloudconvert.com/pricing"
           },
           {
             "cells": [
               "Largest file",
-              "One video",
-              "2048 MB",
-              "4096 MB"
+              "512 MB",
+              "2 GB",
+              "4 GB"
             ],
             "status": "working",
-            "recordKey": "file-ceiling",
-            "observedAt": "2026-12-02"
+            "recordKey": "cmp-size",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Batch conversion",
+              "No",
+              "Up to 10 files",
+              "Up to 10 files"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Processing",
+              "In this browser, with a wait",
+              "Priority, no wait",
+              "Priority, no wait"
+            ],
+            "status": "working",
+            "recordKey": "cmp-speed",
+            "evidenceRefs": [
+              "ev_389"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://cloudconvert.com/pricing"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "None",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "cmp-mark",
+            "evidenceRefs": [
+              "ev_087"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://www.freeconvert.com/video-converter"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-16"
       }
-    },
-    {
-      "id": "trust",
-      "title": "Checkout",
-      "body": "Secure checkout. Cancel anytime. Refund terms are in the questions below."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "These answers cover billing only.",
-      "items": [
-        {
-          "title": "Can I cancel anytime?",
-          "body": "Yes. Cancel from your account before the next renewal and nothing further is charged. What you already paid for stays until that period ends. There is no cancellation fee."
-        },
-        {
-          "title": "When is a charge refunded?",
-          "body": "A period already used is not refunded, except where the law requires it. A fault that blocks a paid feature is refunded in proportion. Ask through the [contact form](/contact/)."
-        },
-        {
-          "title": "Does a plan renew on its own?",
-          "body": "A monthly plan renews each month. Cancel before the renewal date and the next charge is not made."
-        },
-        {
-          "title": "Is there a free trial?",
-          "body": "No. The converter itself is free for one video at a time. Paid plans are for people who need a longer sitting."
-        }
-      ]
+      "body": "Three answers cover paying, stopping, and getting money back."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from the account page that checkout opens. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+    },
+    {
+      "question": "When does a refund apply?",
+      "answer": "The [refund page](/refund/) states who qualifies, how to ask, and how long it takes. Write through the form on the [contact page](/contact/) and name the plan and the date. The hosted checkout states any tax."
+    },
+    {
+      "question": "Do unused conversions roll over?",
+      "answer": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. The 7-Day Pass ends with its 7 days, and unused conversions end with it."
+    },
+    {
+      "question": "What does the yearly plan charge?",
+      "answer": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cliptomp4.app/pricing/#webpage",
+        "url": "https://cliptomp4.app/pricing/",
+        "name": "Vidshift pricing",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        },
+        "publisher": {
+          "@id": "https://cliptomp4.app/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cliptomp4.app/#organization",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from the account page that checkout opens. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does a refund apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The refund page states who qualifies, how to ask, and how long it takes. Write through the form on the contact page and name the plan and the date. The hosted checkout states any tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused conversions roll over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. The 7-Day Pass ends with its 7 days, and unused conversions end with it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the yearly plan charge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

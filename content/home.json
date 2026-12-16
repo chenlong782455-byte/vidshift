@@ -1,8 +1,8 @@
 {
-  "title": "Vidshift — Free MOV and WebM to MP4",
-  "description": "Vidshift at cliptomp4.app turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload. This site is not vidshift.io.",
-  "h1": "Vidshift: free MOV and WebM to MP4",
-  "heroText": "Vidshift at cliptomp4.app converts one local MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. The file never leaves your device. One file is free, with no sign-up and no watermark. This site is not vidshift.io.",
+  "title": "Vidshift: free MP4 converter, no upload",
+  "description": "Vidshift is a free MP4 converter that turns MOV, MKV, AVI, and WebM into a playable MP4 in your browser. No upload, no account, no watermark.",
+  "h1": "Free MP4 converter",
+  "heroText": "Drop a MOV, MKV, AVI, or WebM file and get a playable MP4 back on this device. Nothing is uploaded, no account is needed, and the file carries no watermark. Free covers one file up to 512 MB. A paid plan skips the wait and takes a larger file.",
   "ctas": [
     {
       "label": "Convert a video",
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See batch plans",
+      "label": "See plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,82 +18,238 @@
   "sections": [
     {
       "id": "converter",
-      "title": "Start with the file",
-      "body": "Choose the file that will not play. Vidshift returns a preview you can play, then a download of the MP4."
-    },
-    {
-      "id": "what-vidshift-is",
-      "title": "What Vidshift is",
-      "body": "The sentence under the title is the whole product. This block is the check you can run without your own file.",
+      "title": "What you get back",
+      "body": "The converter reads one video on this device and hands back one MP4 you can play. You keep the original.",
       "items": [
         {
-          "title": "A check you can run",
-          "body": "On the [convert video page](/convert-video-to-mp4/), the sample is the Big Buck Bunny trailer by Blender Foundation (peach.blender.org, CC-BY 3.0). Convert it, play the preview, then open the downloaded MP4 on the device you will send it to."
-        }
-      ]
-    },
-    {
-      "id": "supported-inputs",
-      "title": "What you can convert",
-      "body": "A MOV file from a phone or camera, and a WebM from a screen recording, are the two inputs. Both come back as one MP4. Why an iPhone MOV will not open, and the three steps, are on the [convert video page](/convert-video-to-mp4/).",
-      "items": [
-        {
-          "title": "Accepted",
-          "body": "MOV and WebM. AVI, MKV, and other containers are refused."
+          "title": "A file that plays",
+          "body": "The result is an MP4 with picture and sound, ready to open in the player you already use."
         },
         {
-          "title": "Left out",
-          "body": "A file that is already an MP4, and a file with no video track, is left as it is. The refusal reasons are on the [convert video page](/convert-video-to-mp4/)."
+          "title": "Your file stays here",
+          "body": "Conversion runs in this browser. The video is not sent to a server, and Vidshift does not keep a copy."
+        },
+        {
+          "title": "No mark on the picture",
+          "body": "The finished MP4 has no watermark and no added logo."
         }
       ]
     },
     {
-      "id": "verify-playback",
-      "title": "Check the target device",
-      "body": "A finished download is not the same as a clip the other person can open. Play the preview, then open the MP4 on the target device before you send it. Why H.264 and AAC are the pairing, and what that does not prove, is on the [convert video page](/convert-video-to-mp4/)."
+      "id": "limits",
+      "title": "Free and paid limits",
+      "body": "Free finishes the job on this device, without a promise of speed. Paid plans buy a shorter wait and a larger file.",
+      "table": {
+        "caption": "What each plan allows",
+        "columns": [
+          "Plan",
+          "Conversions",
+          "Largest file",
+          "Where it runs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "1 file at a time",
+              "512 MB",
+              "This browser, with a wait"
+            ],
+            "status": "working",
+            "recordKey": "limit-free",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Plus",
+              "30 a month",
+              "2 GB",
+              "Priority processing"
+            ],
+            "status": "working",
+            "recordKey": "limit-plus",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "Pro",
+              "80 a month",
+              "4 GB",
+              "Priority processing"
+            ],
+            "status": "working",
+            "recordKey": "limit-pro",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          },
+          {
+            "cells": [
+              "7-Day Pass",
+              "10 in 7 days",
+              "2 GB",
+              "Priority processing"
+            ],
+            "status": "working",
+            "recordKey": "limit-week",
+            "evidenceRefs": [
+              "ev_400"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ilovemp4.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
     },
     {
-      "id": "example-and-limits",
-      "title": "One file, then a batch",
-      "body": "A second file, or one past the free size, waits for a paid plan. The queue and the ceiling are on [pricing](/pricing/).",
+      "id": "formats",
+      "title": "Files this MP4 converter reads",
+      "body": "Four containers come in. One container goes out. The [container formats guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) names MP4, AVI, and WebM as separate wrappers around the picture and sound.",
+      "table": {
+        "caption": "Accepted input and the result",
+        "columns": [
+          "You bring",
+          "Common source",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MOV",
+              "A phone or camera recording",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mov",
+            "evidenceRefs": [
+              "ev_449"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+          },
+          {
+            "cells": [
+              "MKV",
+              "A downloaded film file",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mkv",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "AVI",
+              "An older Windows recording",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-avi",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "WebM",
+              "A browser or web download",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-webm",
+            "evidenceRefs": [
+              "ev_449"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "batch",
+      "title": "Several files at once",
+      "body": "Batch conversion is a paid feature. One signed-in conversion can take up to 10 files, each inside that plan's size limit, and each comes back as its own MP4.",
       "items": [
         {
-          "title": "When one file is not enough",
-          "body": "A set of clips, or a file past that size, is a [batch plan](/pricing/) job. Paid queues start now instead of sitting in the free queue."
+          "title": "Free stays one file",
+          "body": "The free converter takes a single video. A second file waits until the first MP4 is ready."
+        },
+        {
+          "title": "Paid takes a stack",
+          "body": "Plus, Pro, and the 7-Day Pass accept up to 10 files in one go, processed ahead of the free queue."
         }
       ]
     },
     {
-      "id": "home-close",
-      "title": "Convert the file now",
-      "body": "Choose the MOV or WebM on this page and take the MP4."
+      "id": "when-it-fails",
+      "title": "When a file will not convert",
+      "body": "Most failures are the file, not the page. These are the ones worth checking before you try again.",
+      "items": [
+        {
+          "title": "Copy-protected video",
+          "body": "A file locked by the store or app that made it cannot be read here, and it is not unlocked."
+        },
+        {
+          "title": "A damaged download",
+          "body": "If the original will not play on this device, the converter has nothing complete to read."
+        },
+        {
+          "title": "Over the size for this plan",
+          "body": "A file past the limit for the plan you are on is refused before conversion starts."
+        }
+      ]
     },
     {
-      "id": "convert-iphone-mov-to-mp4",
-      "title": "iPhone MOV to MP4",
-      "body": "An iPhone MOV that will not open on another phone is converted the same way, in the browser. The full walkthrough — why HEVC will not play, the three steps, and the questions people ask first — is on the [convert video page](/convert-video-to-mp4/#how-it-runs)."
+      "id": "try-again",
+      "title": "Convert the next file",
+      "body": "The converter is at the top of this page.",
+      "steps": [
+        {
+          "title": "Convert a video",
+          "body": "Bring the next MOV, MKV, AVI, or WebM and take the MP4."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What is Vidshift?",
-      "answer": "The sentence under the title is the product. Who runs it, and that this site is not vidshift.io, is on [who runs Vidshift](/about/)."
+      "question": "Does the MP4 play on a phone and on a computer?",
+      "answer": "The result uses the MP4 container with H.264 picture and AAC sound, the combination MDN lists as the safe choice for broad playback. Open it in the player already on the device. A player that refuses every MP4 will refuse this one too."
     },
     {
-      "question": "How can I check a conversion without my own file?",
-      "answer": "Use the sample named under What Vidshift is, on the [convert video page](/convert-video-to-mp4/)."
+      "question": "Is the sound kept?",
+      "answer": "Yes, when the original has an audio track the converter can read. A silent video stays silent. Extra audio tracks beyond the first are not copied."
     },
     {
-      "question": "Why is the MP4 silent?",
-      "answer": "A silent file usually means the source had no audio track, or the track could not be read. The preview on this page plays the AAC audio when a track was converted. If the preview is silent too, the source likely had none."
+      "question": "Will this remove a watermark that is already in the video?",
+      "answer": "No. Vidshift adds no watermark of its own, and it does not paint over, crop, or erase a mark that was already in the picture."
     },
     {
-      "question": "Do I need an account to convert one file?",
-      "answer": "No. One file converts without an account. A paid plan that queues more than one file is listed on the pricing page, and checkout is not open yet."
+      "question": "Can I use this on a phone?",
+      "answer": "Yes, in a current mobile browser. A long or large file is heavy work for a phone, so a desktop browser finishes the same file with less strain."
     },
     {
-      "question": "Is Vidshift the same as VidShift.io?",
-      "answer": "No. Vidshift is an independent site run by its owner. See [who runs Vidshift](/about/). It is not affiliated with VidShift.io or any other converter named on these pages."
+      "question": "Do you keep my video?",
+      "answer": "No. The file is read in this browser for the conversion and is not stored by Vidshift. Close the tab and nothing of the video remains on our side."
     }
   ],
   "schema": {
@@ -103,15 +259,13 @@
         "@type": "WebPage",
         "@id": "https://cliptomp4.app/#webpage",
         "url": "https://cliptomp4.app/",
-        "name": "Vidshift — Free MOV and WebM to MP4",
-        "description": "Turn a MOV or WebM into an MP4 in your browser. The lead under the title says what you get.",
-        "dateModified": "2026-12-13",
-        "datePublished": "2026-08-01",
+        "name": "Vidshift: free MP4 converter, no upload",
+        "description": "Vidshift is a free MP4 converter that turns MOV, MKV, AVI, and WebM into a playable MP4 in your browser.",
         "isPartOf": {
           "@id": "https://cliptomp4.app/#website"
         },
         "publisher": {
-          "@id": "https://cliptomp4.app/#org"
+          "@id": "https://cliptomp4.app/#organization"
         }
       },
       {
@@ -120,12 +274,12 @@
         "name": "Vidshift",
         "url": "https://cliptomp4.app/",
         "publisher": {
-          "@id": "https://cliptomp4.app/#org"
+          "@id": "https://cliptomp4.app/#organization"
         }
       },
       {
         "@type": "Organization",
-        "@id": "https://cliptomp4.app/#org",
+        "@id": "https://cliptomp4.app/#organization",
         "name": "Vidshift",
         "url": "https://cliptomp4.app/"
       },
@@ -133,59 +287,55 @@
         "@type": "SoftwareApplication",
         "name": "Vidshift",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "url": "https://cliptomp4.app/",
-        "description": "The lead under the title says what the converter returns.",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "publisher": {
-          "@id": "https://cliptomp4.app/#org"
-        }
+        "description": "Converts MOV, MKV, AVI, and WebM into a playable MP4 in the browser, with no upload."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is Vidshift?",
+            "name": "Does the MP4 play on a phone and on a computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The sentence under the title is the product. Who runs it, and that this site is not vidshift.io, is on the about page."
+              "text": "The result uses the MP4 container with H.264 picture and AAC sound, the combination MDN lists as the safe choice for broad playback. Open it in the player already on the device. A player that refuses every MP4 will refuse this one too."
             }
           },
           {
             "@type": "Question",
-            "name": "How can I check a conversion without my own file?",
+            "name": "Is the sound kept?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the sample named under What Vidshift is, on the convert video page."
+              "text": "Yes, when the original has an audio track the converter can read. A silent video stays silent. Extra audio tracks beyond the first are not copied."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is the MP4 silent?",
+            "name": "Will this remove a watermark that is already in the video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A silent file usually means the source had no audio track, or the track could not be read. The preview on this page plays the AAC audio when a track was converted. If the preview is silent too, the source likely had none."
+              "text": "No. Vidshift adds no watermark of its own, and it does not paint over, crop, or erase a mark that was already in the picture."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account to convert one file?",
+            "name": "Can I use this on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. One file converts without an account. A paid plan that queues more than one file is listed on the pricing page, and checkout is not open yet."
+              "text": "Yes, in a current mobile browser. A long or large file is heavy work for a phone, so a desktop browser finishes the same file with less strain."
             }
           },
           {
             "@type": "Question",
-            "name": "Is Vidshift the same as VidShift.io?",
+            "name": "Do you keep my video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Vidshift is an independent site run by its owner. See who runs Vidshift at /about/. It is not affiliated with VidShift.io or any other converter named on these pages."
+              "text": "No. The file is read in this browser for the conversion and is not stored by Vidshift. Close the tab and nothing of the video remains on our side."
             }
           }
         ]

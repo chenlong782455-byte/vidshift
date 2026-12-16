@@ -1,45 +1,68 @@
 {
-  "title": "Cookie Policy — Vidshift",
-  "description": "Vidshift sets only a strictly necessary sign-in session cookie. Aggregate counts use no cookies and store nothing on your device.",
-  "h1": "Cookie Policy",
-  "heroText": "Vidshift sets one cookie, and only after you sign in. There is no advertising cookie and no analytics cookie. Last updated 9 December 2026. How counts are kept is also in the [privacy policy](/privacy/).",
+  "title": "Vidshift cookie policy",
+  "description": "Vidshift cookie policy: cookies used for sign-in and checkout, why a conversion does not need one, and how to block them in your browser.",
+  "h1": "Cookies on Vidshift",
+  "heroText": "It is an independent site run by its owner. Effective 16 December 2026, this page lists the cookies Vidshift may set and how to refuse them.",
   "ctas": [
     {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
+      "label": "Ask about a cookie",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Open the converter",
+      "href": "/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-is-set",
-      "title": "What is set",
-      "body": "A strictly necessary session cookie keeps you signed in so a paid plan can be recognised. It is not used to track you across other sites, and the free converter does not need it.",
+      "title": "Cookies that may be set",
+      "body": "The free converter does not need a cookie to hold your video. A cookie is used only to keep a sign-in or a checkout in progress.",
       "items": [
         {
-          "title": "Session cookie",
-          "body": "Set when you sign in. It holds the session, not your video and not a marketing id. It ends when the session ends or you sign out."
+          "title": "Session",
+          "body": "After you sign in, a strictly necessary cookie remembers that session so each page does not ask again."
         },
         {
-          "title": "Nothing else",
-          "body": "No functional cookie, no advertising cookie, and no third-party cookie. No consent banner is required for a strictly necessary session cookie."
+          "title": "Checkout",
+          "body": "Stripe may set cookies on its own checkout pages while you pay. Those cookies are Stripe's, not a Vidshift ad tag."
+        },
+        {
+          "title": "No ads",
+          "body": "Vidshift does not set advertising cookies and does not sell a cookie identifier."
         }
       ]
     },
     {
-      "id": "counts",
-      "title": "Counts without cookies",
-      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier, and no storage on your device.",
+      "id": "your-choice",
+      "title": "Your choice",
+      "body": "Block or delete cookies in your browser if you prefer. Blocking a strictly necessary cookie can stop sign-in and checkout.",
       "items": [
         {
-          "title": "Not linked to you",
-          "body": "Individual counts are not linked to each other or to an account. Browsers that send Do Not Track or Global Privacy Control are not counted."
+          "title": "If sign-in fails",
+          "body": "Allow cookies for this site and try the page again. If it still fails, use the [contact form](/contact/) and name your browser."
         },
         {
-          "title": "If that changes",
-          "body": "If analytics or advertising cookies are ever introduced, the privacy policy will be updated first and consent collected before they are set."
+          "title": "Related pages",
+          "body": "Records are described in the [privacy policy](/privacy/). The tool is the [free MP4 converter](/)."
+        },
+        {
+          "title": "When they matter",
+          "body": "Checkout cookies matter only if you buy from [pricing](/pricing/). A visit that never pays can ignore them."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does clearing cookies delete my plan?",
+      "answer": "No. Clearing cookies signs you out. The plan record stays until you cancel it or ask for deletion under the privacy policy."
+    },
+    {
+      "question": "Will checkout work if cookies are blocked?",
+      "answer": "Checkout will not finish while cookies for this site are blocked. Sign-in will fail for the same reason."
     }
   ],
   "schema": {
@@ -47,8 +70,16 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Cookie Policy — Vidshift",
+        "@id": "https://cliptomp4.app/cookies/#webpage",
         "url": "https://cliptomp4.app/cookies/",
+        "name": "Vidshift cookie policy",
+        "description": "Vidshift cookie policy: cookies used for sign-in and checkout, why a conversion does not need one, and how to block them in your browser.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Vidshift",
@@ -56,19 +87,24 @@
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "FAQPage",
+        "@id": "https://cliptomp4.app/cookies/#faq",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://cliptomp4.app/"
+            "@type": "Question",
+            "name": "Does clearing cookies delete my plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Clearing cookies signs you out. The plan record stays until you cancel it or ask for deletion under the privacy policy."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookies",
-            "item": "https://cliptomp4.app/cookies/"
+            "@type": "Question",
+            "name": "Will checkout work if cookies are blocked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout will not finish while cookies for this site are blocked. Sign-in will fail for the same reason."
+            }
           }
         ]
       }

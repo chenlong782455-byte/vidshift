@@ -1,19 +1,22 @@
 // Stripe checkout, webhook, plan and portal for Vidshift.
-// Tiers match the pricing contract: regular 990/month, regular-annual 9900/year,
-// studio 1999/month, studio-annual 19990/year. No intro price.
+// Tiers match the pricing contract: plus 549/month, plus-annual 4608/year,
+// pro 999/month, pro-annual 7999/year, week-pass 249 once. No intro price.
 // SHIPSITE_PROJECT_ID is a Worker var; never a literal fallback.
+// Old buyers of regular / studio keep those plan names in entitlements.
 
 const TIERS = {
-  regular: { id: "regular", name: "Regular", amountCents: 990, interval: "month", plan: "regular", price: "price_1UlqYCFFhX6zCE3H3Bw0RpLy" },
-  "regular-annual": { id: "regular-annual", name: "Regular yearly", amountCents: 9900, interval: "year", plan: "regular", price: "price_1UlqYCFFhX6zCE3H3nzlpLWF" },
-  studio: { id: "studio", name: "Studio", amountCents: 1999, interval: "month", plan: "studio", price: "price_1UlqYCFFhX6zCE3HJlC8YT3j" },
-  "studio-annual": { id: "studio-annual", name: "Studio yearly", amountCents: 19990, interval: "year", plan: "studio", price: "price_1UlqYCFFhX6zCE3HpOEFIbO9" },
+  plus: { id: "plus", name: "Plus", amountCents: 549, interval: "month", plan: "plus", mode: "subscription" },
+  "plus-annual": { id: "plus-annual", name: "Plus yearly", amountCents: 4608, interval: "year", plan: "plus", mode: "subscription" },
+  pro: { id: "pro", name: "Pro", amountCents: 999, interval: "month", plan: "pro", mode: "subscription" },
+  "pro-annual": { id: "pro-annual", name: "Pro yearly", amountCents: 7999, interval: "year", plan: "pro", mode: "subscription" },
+  "week-pass": { id: "week-pass", name: "7-Day Pass", amountCents: 249, interval: null, plan: "week-pass", mode: "payment" },
 };
 
 const LIMITS = {
-  free: { files: 1, size: 500_000_000 },
-  regular: { files: 20, size: 2_000_000_000 },
-  studio: { files: 100, size: 4_000_000_000 },
+  free: { files: 1, size: 512 * 1024 * 1024, conversions: 1 },
+  plus: { files: 10, size: 2 * 1024 * 1024 * 1024, conversions: 30 },
+  pro: { files: 10, size: 4 * 1024 * 1024 * 1024, conversions: 80 },
+  "week-pass": { files: 10, size: 2 * 1024 * 1024 * 1024, conversions: 10 },
 };
 
 function json(body, status = 200, extra = {}) {

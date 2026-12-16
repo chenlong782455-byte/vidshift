@@ -1,379 +1,439 @@
 {
-  "title": "Vidshift — Convert MOV and WebM to MP4",
-  "description": "Convert MOV and WebM to an MP4 with H.264 video and AAC audio in your browser. No upload, no sign-up, and a playable preview before you download.",
+  "title": "MP4 converter",
+  "description": "Convert a common video to a playable MP4 in your browser. No upload, no account, no watermark.",
   "brandName": "Vidshift",
   "domain": "cliptomp4.app",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Vidshift — Free MOV and WebM to MP4",
-      "description": "Vidshift at cliptomp4.app turns a MOV or WebM into an MP4 with H.264 video and AAC audio in your browser. One file is free, with no upload. This site is not vidshift.io.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Convert",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "46cf5768e9f434cd350ff899085e252e5b743d4e432263d99d604fd505f81a8f",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:1915583d49da011952e9abb81c0d8c6e49e75551e6dca8c9a4b7ba3ef5c11a4c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/convert-video-to-mp4/",
-      "contentKey": "convert-video-to-mp4",
-      "title": "Convert video to MP4 — Vidshift",
-      "description": "Convert a video to MP4 in your browser. Vidshift returns H.264 video and an AAC audio track, with a preview you can play before you save the file.",
-      "index": false,
-      "canonical": "/convert-video-to-mp4/",
-      "navLabel": "Convert video",
-      "role": "tool",
-      "routeArchetype": "tool",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/convert-video-to-mp4/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "37439690545c7a93db846cd749d09da0dd9acf62e8c5397bc6141d6f859dea15",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "retry",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "convert",
-        "verify_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:6eca96ba731c3431ec2bf6425098429dbfde3c8505e928dd8720685be11b9cf9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Vidshift pricing — Regular and Studio plans",
-      "description": "Vidshift pricing for people who convert MOV and WebM folders. Regular and Studio are monthly plans, with a yearly view on the same card.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "667817e69aa16646b89f34ebf8b2771c35b0ae4c9f73a88d881f3fbbf18a4b87",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:2981db11457dbcf85fb1dab1e14cfb0be3c28e4f893622a2f5a48994ddb0ee6c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "title": "About Vidshift — who runs this converter",
-      "description": "Vidshift is an independent site run by its owner. It converts MOV and WebM to an MP4 in your browser and does not edit, host, or store the file.",
-      "index": false,
-      "canonical": "/about/",
-      "navLabel": "About",
-      "role": "about",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/about/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "592927842e3d030df10b0656cc8485390096b279da6762b814454b446a0a3619",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:ac3c5f641eb28f03f0fafba561e3953c75ee92263e632fd59b11098999bb3371",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Vidshift",
-      "description": "Vidshift privacy policy: the video stays in the browser, an account email if you sign in, a payment reference at Stripe, and cookieless aggregate counts.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "8a879b349bdcc5ef44d5024458f29eeb47c7b3f039ddee9323f7c8c3766e60e7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4fcb4f3e6f1910fa88c83f90fd71502774d95e5a6f50b69623b1fb5059f01bd5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Vidshift",
-      "description": "Write to Vidshift through the form on this page about a wrong result, a missing feature, a paid plan, or a deletion request.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "3584effed8530b12b276206597245dde627a149a599a49419fbd0c23f4293f9c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:9074decbf358e4422b8ee67fdf8b16a69d5a1418fb88f089e330972f4dcc4307",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use — Vidshift",
-      "description": "Terms of use for Vidshift: lawful use, files you have the right to convert, as-is results, and how a paid plan is billed, cancelled, and refunded.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "9173298e7f2d2912dff0ea429213ff49b616ee0c413b7b61abf6353798976b96",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:5ad03454245f649999a49f8f47e51596686c1e3195f2c4e03e0280131fad5c29",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Vidshift",
-      "description": "Vidshift sets only a strictly necessary sign-in session cookie. Aggregate counts use no cookies and store nothing on your device.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Policy — Vidshift",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "1bb783b6822b2883042947e4dd106dba2a78a3a94c5afb64ee1a316d73bce69c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:17962af71f7aa8d654acd513b02243ad158d0a2790011cf3f172effb5d532cb3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Vidshift — Refund policy",
-      "description": "Ask Vidshift about a paid charge through the contact form. The page says what a message should carry and what it will not do.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Vidshift — Refund policy",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "781bfe08a14c8802deb3de64669cfca64284ea879346f346df83552922847cf5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4328681c79d49521369ac20a3ec1f027467d51a4305a450767a7ac2cc7a1a05f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-12"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vidshift: free MP4 converter, no upload",
+    "description": "Vidshift is a free MP4 converter that turns MOV, MKV, AVI, and WebM into a playable MP4 in your browser. No upload, no account, no watermark.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Convert",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d4d950ed9cc82924b3ad29ca9b08f99bc3be9599b91a3f4b247c5d8fee86bc9e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:927fa905eb66d21e910cf3c330df49468c09f5ff0ad410f1e1ad39d22eb55fbb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Vidshift pricing: skip the wait, convert larger files",
+    "description": "Vidshift pricing for people who convert often. Plus and Pro skip the free wait and take larger files. Cancel any monthly or yearly plan anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "466ab3c0cd234a65794a0486bd6bcec1a3001b8527ede1e1cf5af6958e00f808",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:1cdcd2c2b62d5efe11bb41cfb8e96838bdafbdc53bdcdce164dde41de1ba9840",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/convert-video-to-mp4/",
+    "contentKey": "convert-video-to-mp4",
+    "title": "Vidshift: convert video to MP4, free, no upload",
+    "description": "Convert video to MP4 in your browser. Vidshift turns MOV, MKV, AVI, and WebM into a playable MP4 with no upload and no watermark.",
+    "index": true,
+    "canonical": "/convert-video-to-mp4/",
+    "navLabel": "Convert video",
+    "role": "landing_variant",
+    "routeArchetype": "tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/convert-video-to-mp4/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "309a033775e424fc81e8fed1fcd5386f1cf4c0a8216726fd46c6b6c03970cc86",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "retry",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "convert",
+      "verify_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:cd4f059a962b8e37dcf647d4ba7be476637a7083c2e62c1657355e72ea834dc2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "Vidshift: about this MP4 converter",
+    "description": "Vidshift converts MOV, MKV, AVI, and WebM to a playable MP4 in your browser. An independent site, not affiliated with any brand it names.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c11c592ad3a4251971d62d75b64a0554553f0518fd267b2a5fc34bc642e42ee3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ec3a9c01c68fbae60b6660c15c4e35daaa02bb3c5c5dc042bc24a6c4518cfefd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Vidshift: contact",
+    "description": "Write to Vidshift about a conversion that looks wrong, a missing feature, a plan, or a deletion request. Use the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5d1998abf662dc8c201d8a029c284a69e2db789774cacc025d3ed85903f2f938",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:acc477ab02aac41f8fc577f08984e36fc2da7777abb27ae99d0d8360d02a3194",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Vidshift privacy policy",
+    "description": "Vidshift privacy policy: what a browser conversion leaves on your device, what a paid account records, and how to ask for a copy or deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:21888b8af1caef5acf21a8b7ea6f8bb6fbb3446567732e56e1df54482600fb86",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Vidshift terms of use",
+    "description": "Vidshift terms of use: browser conversion of your own MOV, MKV, AVI, or WebM into a playable file, plus where plan limits live.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:749e20e570f0e6f031b321d9c5117272b34814525aeda38174d9882fcaa0b5a1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Vidshift cookie policy",
+    "description": "Vidshift cookie policy: cookies used for sign-in and checkout, why a conversion does not need one, and how to block them in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f845e8b64145ad48d18edc1be7b51a0fea81cc2a60fd1c2cc20c9c2fe1f42857",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Vidshift refund policy",
+    "description": "Vidshift refund policy for Plus, Pro, and the 7-Day Pass. Cancelling stops the next renewal. A charge already taken is refunded only as this page states.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e05a3d0fc5db107c710154afceed752ac5ae7e24c35efd7e2c2157ce996d75c4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  }
+],
   "nav": [
-    {
-      "label": "Convert",
-      "href": "/"
-    },
-    {
-      "label": "Convert video",
-      "href": "/convert-video-to-mp4/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Convert",
+    "href": "/"
+  },
+  {
+    "label": "Convert video",
+    "href": "/convert-video-to-mp4/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#1b2430",
-    "surface": "#2a3648",
-    "text": "#f3efe6",
-    "accent": "#f2d14b",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#14110c",
+  "surface": "#221c14",
+  "text": "#f4efe4",
+  "accent": "#e6c229",
+  "font": "Source Sans 3, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "Converter card first, then one fact per band",
-    "navigationModel": "Mark and name on the left, links grouped, sign-in at the rig",
-    "heroComposition": "The frozen keyword headline and one sentence sit on a ticket",
-    "radiusFamily": "12px on the converter card, 8px on buttons and the playback",
-    "buttonGeometry": "48px flat rectangles, 8px corners, one yellow fill",
-    "surfaceTreatment": "Cards are one tone lighter than the slate ground, flat fill,",
-    "backgroundTexture": "none",
-    "dataDisplay": "A playback line of name, size change and codecs; plan limits",
-    "iconLanguage": "One upload mark in the drop and one play triangle on the pre",
-    "sectionSequence": [
-      "converter",
-      "supported-inputs",
-      "example-and-limits",
-      "verify-playback",
-      "home-close"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "playback line rises 8px into the card when ready",
-      "progress fill grows across the bar",
-      "Play and Pause swap in place"
-    ],
-    "typeScale": 1.25,
-    "headingWeight": 650,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#1b2430",
-      "surface": "#2a3648",
-      "text": "#f3efe6",
-      "accent": "#f2d14b",
-      "secondary": "#9ad7cf",
-      "gradient": {
-        "angle": 165,
-        "from": "#353933",
-        "to": "#5c5838"
-      },
-      "font": "Atkinson Hyperlegible, 'Segoe UI', sans-serif",
-      "headingFont": "Outfit, 'Segoe UI', sans-serif"
+  "layoutArchetype": "one title line, then one centred tool card filling the first",
+  "navigationModel": "mark left, links grouped, account right; one drawer on a pho",
+  "heroComposition": "one title and a film-gate card with a playhead on its top ed",
+  "radiusFamily": "12px card, 8px controls, inner radius is outer minus padding",
+  "buttonGeometry": "48px flat rectangle, 8px corners, one solid yellow button",
+  "surfaceTreatment": "surface one step lighter than the ground, flat, no shadow at",
+  "backgroundTexture": "none",
+  "dataDisplay": "format table with tabular figures; result carries a timecode",
+  "iconLanguage": "2px line marks inside controls only",
+  "sectionSequence": [
+    "tool",
+    "limits",
+    "formats",
+    "batch",
+    "failure",
+    "return"
+  ],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "playhead sweeps left to right while converting",
+    "result player fades and rises 8px when a timecode exists",
+    "reduced motion shows the player at once"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#14110c",
+    "surface": "#221c14",
+    "text": "#f4efe4",
+    "accent": "#e6c229",
+    "secondary": "#8f8678",
+    "gradient": {
+      "angle": 165,
+      "from": "#2d260f",
+      "to": "#534615"
     },
-    "variantDefaults": {
-      "hero": "one display line and one sentence, never a picture above the",
-      "tool": "one bounded card; after a file the result is a playback line",
-      "button": "48px yellow rectangle; not-ready keeps the yellow and fades;"
-    },
-    "aestheticDirection": "playback slip",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1.15,
-        "section": 1.3
-      },
-      "displayFloorBoost": 1.15,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.6,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.2, 0.7, 0.2, 1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "It plays on their phone.",
-      "lede": "Drop a MOV or WebM and get an H.264 and AAC MP4 you can preview before you send it."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "Source Sans 3, sans-serif",
+    "headingFont": "Outfit, sans-serif"
   },
+  "variantDefaults": {
+    "hero": "one tool title, no badge, no lede",
+    "tool": "film-gate card, playhead on the top edge",
+    "button": "48px solid ticket yellow; hover lifts the yellow, pressed de",
+    "playControl": "same yellow family as the primary; while playing its label a",
+    "progress": "one ink track with a solid yellow fill to the current percen",
+    "error": "plain sentence under the drop well naming the failed file an"
+  },
+  "aestheticDirection": "ticket-yellow playhead",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1.15,
+      "section": 1.25
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A file that plays, on this device.",
+    "lede": "Drop a MOV, MKV, AVI, or WebM and take a playable MP4 back, with nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one tool title, no lede, no picture",
+            "source": "converter",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "film-gate card: drop well full width, button under it, playh",
+            "source": "converter",
+            "capability": "browser-mp4"
+          },
+          {
+            "type": "prose",
+            "source": "limits",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "table",
+            "source": "formats",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "batch"
+          },
+          {
+            "type": "prose",
+            "source": "when-it-fails"
+          },
+          {
+            "type": "actions",
+            "source": "try-again",
+            "label": "Convert to MP4"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -382,45 +442,22 @@
         },
         {
           "type": "hero",
-          "variant": "one line and one sentence, left aligned, no picture",
-          "source": "converter",
-          "emphasis": "lead"
+          "variant": "one title, then the month and year switch",
+          "source": "plans"
         },
         {
-          "type": "tool",
-          "variant": "one card: drop, one button, playback line only after a file",
-          "source": "converter",
-          "capability": "convert-to-mp4",
-          "motion": "the playback line rises into the card when the file is ready"
+          "type": "cards",
+          "variant": "three plans side by side, recommended edged in yellow",
+          "source": "plans"
         },
         {
           "type": "table",
-          "source": "supported-inputs",
+          "source": "comparison",
           "mobilePresentation": "cards"
         },
         {
-          "type": "steps",
-          "source": "example-and-limits"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "media",
-              "source": "verify-playback",
-              "span": 5
-            },
-            {
-              "type": "prose",
-              "source": "verify-playback",
-              "span": 7
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one text link whose words are the tool verb, pointing at the",
-          "source": "home-close"
+          "type": "faq",
+          "source": "faq"
         },
         {
           "type": "footer"
@@ -428,567 +465,631 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/convert-video-to-mp4/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-you-get",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same converter card, preset to MP4 output",
-            "source": "what-you-get",
-            "capability": "convert-to-mp4"
-          },
-          {
-            "type": "prose",
-            "source": "how-it-runs"
-          },
-          {
-            "type": "prose",
-            "source": "when-it-fails"
-          },
-          {
-            "type": "actions",
-            "variant": "one link back to the tool on this page, using the tool verb",
-            "source": "when-it-fails"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one line, then the billing toggle",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "three plan cards side by side, Regular marked recommended",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "trust",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/sign-in/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-sign-in-is-for",
-            "emphasis": "lead"
-          },
-          {
-            "type": "actions",
-            "variant": "the sign-in control itself, one filled action",
-            "source": "what-sign-in-is-for"
-          },
-          {
-            "type": "prose",
-            "source": "account-and-billing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/about/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-it-does",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-it-does-not"
-          },
-          {
-            "type": "prose",
-            "source": "who-runs-it"
-          },
-          {
-            "type": "actions",
-            "variant": "one contact link in the same sentence as who runs it",
-            "source": "who-runs-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-to-include",
-            "emphasis": "lead"
-          },
-          {
-            "type": "actions",
-            "variant": "the working message form and its sent-or-not status line",
-            "source": "what-to-include"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "data-categories",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "processors"
-          },
-          {
-            "type": "prose",
-            "source": "cookies-note"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "as-is"
-          },
-          {
-            "type": "prose",
-            "source": "billing"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-is-set",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "counts"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-a-refund-covers",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-ask"
-          },
-          {
-            "type": "prose",
-            "source": "after-you-cancel"
-          },
-          {
-            "type": "prose",
-            "source": "what-this-page-cannot-do"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one line and one sentence, left aligned, no picture",
-            "source": "converter",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one card: drop, one button, playback line only after a file",
-            "source": "converter",
-            "capability": "convert-to-mp4",
-            "motion": "the playback line rises into the card when the file is ready"
-          },
-          {
-            "type": "table",
-            "source": "supported-inputs",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "steps",
-            "source": "example-and-limits"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "source": "verify-playback",
-                "span": 5
-              },
-              {
-                "type": "prose",
-                "source": "verify-playback",
-                "span": 7
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "one text link whose words are the tool verb, pointing at the",
-            "source": "home-close"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [],
-  "toolSpecs": [
-    {
-      "id": "convert-to-mp4",
-      "title": "Convert to MP4",
-      "jtbd": "Converts a video file the visitor chooses, including WebM and MOV, into an MP4 with H.264 video and AAC audio, entirely in the visitor's browser, and gives a playable preview and download of the converted file.",
-      "inputs": [
+  "/convert-video-to-mp4/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "source",
-          "kind": "file",
-          "label": "Video",
-          "required": true,
-          "typical": {
-            "kind": "video",
-            "profile": "a phone or screen recording, MOV or WebM, about one minute, under 200 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Playable MP4",
-        "description": "A playback line naming the new .mp4 file, H.264 video, AAC audio, measured size before and after, a playable preview, and a download of that file. The preview reports duration and frame size when know"
-      },
-      "acceptance": [
-        {
-          "id": "webm-or-mov-to-mp4",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "H.264"
-            },
-            {
-              "kind": "contains",
-              "value": "AAC"
-            },
-            {
-              "kind": "contains",
-              "value": "MP4"
-            },
-            {
-              "kind": "contains",
-              "value": "0:02"
-            },
-            {
-              "kind": "contains",
-              "value": "160"
-            }
-          ],
-          "files": {
-            "source": {
-              "name": "shipsite-test-video.mp4",
-              "mimeType": "video/mp4",
-              "base64": "AAAAGGZ0eXBpc29t"
-            }
-          },
-          "expectedState": "success"
+          "type": "nav"
         },
         {
-          "id": "no-file",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose a video"
-            }
-          ],
-          "files": {
-            "source": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "ffmpeg.wasm runs in the visitor's browser. The file is not uploaded."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Converts a video file the visitor chooses, including WebM and MOV, into an MP4 with H.264 video and AAC audio, entirely in the visitor's browser, and gives a playable preview and download of the converted file."
-    ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "4efc2e0ae0e7f9248fa6e67856b1945b090b642837805259ab3e7405f8cdad21",
-  "assetPlan": [
-    {
-      "path": "/images/playback-check.png",
-      "subject": "A family on a sofa watching a bright clip on a wall screen",
-      "purpose": "",
-      "alt": "A family seen from behind on a sofa, watching a bright video on a wall-mounted screen",
-      "source": "ai-image-generated",
-      "sourcePage": null,
-      "license": "ai-image-generated",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "verify-playback",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set at the column width under the playback heading, square-cropped to the sofa and screen, caption beneath in the small step",
-      "shape": "a wide frame cut to the sofa and the screen",
-      "caption": "The check that matters is whether the clip plays on the screen that failed before."
-    },
-    {
-      "path": "/images/entities/batch-size.svg",
-      "subject": "Files per batch",
-      "purpose": "",
-      "alt": "Files per batch",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "batch-size",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/file-ceiling.svg",
-      "subject": "Largest file",
-      "purpose": "",
-      "alt": "Largest file",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "file-ceiling",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#1b2430;--surface:#2a3648;--text:#f3efe6;--accent:#f2d14b;--secondary:#9ad7cf;--on-accent:#1a1208} html,body{background:var(--background);color:var(--text)} .ss-hero{background:var(--accent);color:var(--on-accent)} .ss-primary{background:var(--accent);color:var(--on-accent)} .ss-primary:disabled,.ss-primary[aria-disabled=true]{opacity:.45}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "convert-to-mp4"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/playback-check.png",
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Convert",
-      "links": [
-        {
-          "label": "Convert",
-          "href": "/"
+          "type": "hero",
+          "variant": "one tool title",
+          "source": "why-mp4"
         },
         {
-          "label": "Convert video",
-          "href": "/convert-video-to-mp4/"
+          "type": "tool",
+          "source": "why-mp4",
+          "capability": "browser-mp4"
         },
         {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "The site",
-      "links": [
-        {
-          "label": "About",
-          "href": "/about/"
+          "type": "steps",
+          "source": "steps"
         },
         {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Policies",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
+          "type": "prose",
+          "source": "which-files"
         },
         {
-          "label": "Terms",
-          "href": "/terms/"
+          "type": "prose",
+          "source": "check-playback"
         },
         {
-          "label": "Cookies",
-          "href": "/cookies/"
+          "type": "prose",
+          "source": "why-it-fails"
         },
         {
-          "label": "Refunds",
-          "href": "/refund/"
+          "type": "actions",
+          "source": "convert-now",
+          "label": "Convert to MP4"
+        },
+        {
+          "type": "footer"
         }
       ]
     }
-  ],
-  "footerNote": "Vidshift is an independent site run by its owner. It is not VidShift.io and is not affiliated with any converter named here. Files stay in your browser. Paid plans bill through the payment provider.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
   },
-  "analyticsTags": {
-    "ga4": "G-SY6R4EFD9S",
-    "clarity": "zpmklvu4r4",
-    "cloudflare": "8fa90289e0344bf293933835c5084262",
-    "gtm": "GTM-TSJKZK78",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "cliptomp4.app"
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "who-for"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "not-included"
+        },
+        {
+          "type": "prose",
+          "source": "who-runs-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one title",
+          "source": "write-about"
+        },
+        {
+          "type": "prose",
+          "source": "cannot-help",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one tool title, no lede, no picture",
+              "source": "converter",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "film-gate card: drop well full width, button under it, playh",
+              "source": "converter",
+              "capability": "browser-mp4"
+            },
+            {
+              "type": "prose",
+              "source": "limits",
+              "emphasis": "quiet"
+            },
+            {
+              "type": "table",
+              "source": "formats",
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "prose",
+              "source": "batch"
+            },
+            {
+              "type": "prose",
+              "source": "when-it-fails"
+            },
+            {
+              "type": "actions",
+              "source": "try-again",
+              "label": "Convert to MP4"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "browser-mp4",
+    "title": "Convert to MP4",
+    "jtbd": "Convert a MOV, MKV, AVI, or WebM file into a playable MP4 in the visitor's browser, with no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Video file",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Playable MP4",
+      "description": "A video/mp4 blob the page can play, plus a download."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "mp4"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "sample.txt",
+            "mimeType": "text/plain",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "unreadable",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "cannot be read"
+          },
+          {
+            "kind": "not-contains",
+            "value": "download ready"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "notes.mov",
+            "mimeType": "video/quicktime",
+            "base64": "bm90IGEgdmlkZW8="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The file never leaves the browser."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Convert a MOV, MKV, AVI, or WebM file into a playable MP4 in the visitor's browser, with no upload."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "ad3064830f6511873bf345078e2293445c8715ee76113e928c3a64c14edd07e9",
+  "assetPlan": [
+  {
+    "path": "/images/entities/limit-free.svg",
+    "subject": "Free",
+    "purpose": "",
+    "alt": "Free",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limit-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/limit-plus.svg",
+    "subject": "Plus",
+    "purpose": "",
+    "alt": "Plus",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limit-plus",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/limit-pro.svg",
+    "subject": "Pro",
+    "purpose": "",
+    "alt": "Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limit-pro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/limit-week.svg",
+    "subject": "7-Day Pass",
+    "purpose": "",
+    "alt": "7-Day Pass",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limit-week",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-mov.svg",
+    "subject": "MOV",
+    "purpose": "",
+    "alt": "MOV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-mov",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-mkv.svg",
+    "subject": "MKV",
+    "purpose": "",
+    "alt": "MKV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-mkv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-avi.svg",
+    "subject": "AVI",
+    "purpose": "",
+    "alt": "AVI",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-avi",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-webm.svg",
+    "subject": "WebM",
+    "purpose": "",
+    "alt": "WebM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-webm",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-year.svg",
+    "subject": "Yearly price",
+    "purpose": "",
+    "alt": "Yearly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-year",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-count.svg",
+    "subject": "Conversions",
+    "purpose": "",
+    "alt": "Conversions",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-count",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-size.svg",
+    "subject": "Largest file",
+    "purpose": "",
+    "alt": "Largest file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-batch.svg",
+    "subject": "Batch conversion",
+    "purpose": "",
+    "alt": "Batch conversion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-speed.svg",
+    "subject": "Processing",
+    "purpose": "",
+    "alt": "Processing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-mark.svg",
+    "subject": "Watermark",
+    "purpose": "",
+    "alt": "Watermark",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-mark",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cv-mov.svg",
+    "subject": "MOV",
+    "purpose": "",
+    "alt": "MOV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cv-mov",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cv-mkv.svg",
+    "subject": "MKV",
+    "purpose": "",
+    "alt": "MKV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cv-mkv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cv-avi.svg",
+    "subject": "AVI",
+    "purpose": "",
+    "alt": "AVI",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cv-avi",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cv-webm.svg",
+    "subject": "WebM",
+    "purpose": "",
+    "alt": "WebM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cv-webm",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#14110c;--surface:#221c14;--text:#f4efe4;--accent:#e6c229;--secondary:#8f8678;--on-accent:#1a1208;--line:#3a3228;--radius:10px}html,body{background:var(--background);color:var(--text)}button.ss-primary,button.play{background:var(--accent);color:var(--on-accent)}button.ss-primary:hover,button.play:hover{background:#f0d24a}button.ss-primary:active,button.play:active,button.play[data-playing]{background:#c9a81c}button.ss-primary:focus-visible,button.play:focus-visible{outline:2px solid #fff;outline-offset:3px}button.ss-primary[aria-disabled=true]{opacity:.45}.player{opacity:0;transform:translateY(8px)}.player.is-ready{opacity:1;transform:none;transition:opacity .4s,transform .4s}.bar span{display:block;height:100%;background:var(--accent)}@media (prefers-reduced-motion:reduce){.playhead{animation:none}.player{opacity:1;transform:none;transition:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "browser-mp4"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
+  "ogImage": "/images/hero-late-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Convert",
+        "href": "/"
+      },
+      {
+        "label": "Convert video",
+        "href": "/convert-video-to-mp4/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Vidshift is an independent converter. It is not vidshift.io and not an app-store product. Conversion runs on your device. Paid plans add larger files and batch, not a different engine."
 }

@@ -1,8 +1,8 @@
 {
-  "title": "Convert video to MP4 — Vidshift",
-  "description": "Convert a video to MP4 in your browser. Vidshift returns H.264 video and an AAC audio track, with a preview you can play before you save the file.",
+  "title": "Vidshift: convert video to MP4, free, no upload",
+  "description": "Convert video to MP4 in your browser. Vidshift turns MOV, MKV, AVI, and WebM into a playable MP4 with no upload and no watermark.",
   "h1": "Convert video to MP4",
-  "heroText": "Drop in a video and get an MP4 back. Vidshift reads the file you choose, including WebM and MOV, and returns H.264 video with an AAC audio track so a phone and a web page can play it. The conversion stays in your browser. One video needs no account. The same converter also sits on the [home page](/).",
+  "heroText": "A file that will not open is usually in the wrong container. Convert video to MP4 here and the result plays in the player already on this phone or computer. The work stays in this browser: nothing is uploaded, and the first conversion needs no account.",
   "ctas": [
     {
       "label": "Convert this video",
@@ -10,86 +10,192 @@
       "primary": true
     },
     {
-      "label": "See plan limits",
-      "href": "/pricing/",
+      "label": "Why a file will not play",
+      "href": "/convert-video-to-mp4/#why-it-fails",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get back",
-      "body": "The page shows a playable preview, then a download of the MP4 output. Play it on this device before you send it on.",
+      "id": "why-mp4",
+      "title": "Why the player says no",
+      "body": "Players care about the container, the wrapper around the picture and sound, more than about the filename. The [FFmpeg formats documentation](https://ffmpeg.org/ffmpeg-formats.html) groups MOV and MP4 as one mov/mp4 muxer and demuxer family, while Matroska and AVI are separate format sections, and a phone player often accepts only MP4.",
       "items": [
         {
-          "title": "Picture and sound",
-          "body": "Video is written as H.264. The audio track is written as AAC, the pair most phones and web players expect inside an MP4."
+          "title": "The name is not the format",
+          "body": "Renaming a file to end in .mp4 changes nothing the player reads. The wrapper inside has to be MP4."
         },
         {
-          "title": "Where the work happens",
-          "body": "Browser conversion on the machine you are using. Nothing is uploaded, so a long clip does not wait on a transfer first."
+          "title": "Phone players are picky",
+          "body": "A camera MOV or a downloaded MKV plays on the computer that made it and fails on the phone you sent it to."
         },
         {
-          "title": "A faster path when the browser has one",
-          "body": "Hardware encoding is used when this browser can encode H.264 that way. Otherwise the same MP4 is written in software on the same device."
+          "title": "One result, wide playback",
+          "body": "MP4 is the wrapper most phone players open. Play the file on this device before you send it on."
         }
       ]
     },
     {
-      "id": "how-it-runs",
-      "title": "Three moves",
-      "body": "The job is the same whether the source is a phone recording or a screen capture.",
+      "id": "steps",
+      "title": "Four steps to a playable file",
+      "body": "The converter on this page does the work. You only check the result.",
       "steps": [
         {
-          "title": "Choose the video",
-          "body": "Pick the file from the folder it already lives in. It stays there while the page reads it."
+          "title": "Bring the video",
+          "body": "Use a MOV, MKV, AVI, or WebM that already plays somewhere. A file that plays nowhere is damaged, and converting it will not repair it."
         },
         {
-          "title": "Wait for the MP4",
-          "body": "The page reads the file, writes the new picture and sound, and shows progress. You can keep using the rest of the page."
+          "title": "Let it run here",
+          "body": "Conversion happens in this browser. A free conversion waits its turn; a [paid plan](/pricing/) moves the same file ahead of that queue."
         },
         {
-          "title": "Play, then save",
-          "body": "Scrub the preview. If picture and sound are right, download the MP4 and play it once on the phone or page it is meant for."
+          "title": "Play it before you send it",
+          "body": "Open the MP4 in the player on this device. Picture and sound both moving means the file is ready to share."
+        },
+        {
+          "title": "Send the MP4, keep the original",
+          "body": "Share the new file. The video you brought is untouched, so you can convert it again later."
         }
       ]
     },
     {
-      "id": "when-it-fails",
-      "title": "When a file will not play",
-      "body": "A preview on this computer is a check, not a promise for every device. Send the download to the phone and play it there before you delete the original.",
+      "id": "which-files",
+      "title": "Which videos belong here",
+      "body": "Each row is a container this page reads, with the place that kind of file usually comes from. The [FFmpeg formats documentation](https://ffmpeg.org/ffmpeg-formats.html) groups MOV and MP4 as one mov/mp4 muxer and demuxer family, while Matroska and AVI are separate formats it can read.",
+      "table": {
+        "caption": "Containers this page converts",
+        "columns": [
+          "Container",
+          "Where the file usually comes from",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MOV",
+              "iPhone and camera recordings",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "cv-mov",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "MKV",
+              "Film downloads and screen recordings",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "cv-mkv",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "AVI",
+              "Older cameras and Windows software",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "cv-avi",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "WebM",
+              "Browser downloads and web recordings",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "cv-webm",
+            "evidenceRefs": [
+              "ev_449"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "check-playback",
+      "title": "Check the MP4 before you rely on it",
+      "body": "A finished conversion is not the same as a file your recipient can open. Spend a few seconds on the checks below.",
       "items": [
         {
-          "title": "A container the page does not read",
-          "body": "If the file is not a video the converter accepts, the page says so instead of returning a broken MP4. WebM and MOV are accepted."
+          "title": "Picture moves",
+          "body": "Scrub to the middle, not only the first frame. A stuck frame means the conversion did not finish cleanly."
         },
         {
-          "title": "A browser that cannot finish",
-          "body": "A recent desktop browser such as Chrome or Edge is the reliable path. A phone browser may refuse a long file even when the desktop finishes it."
+          "title": "Sound is present",
+          "body": "If the original had audio, the MP4 should too. Silence in both is fine; silence in only the MP4 is not."
         },
         {
-          "title": "More than one file",
-          "body": "This page converts the video you chose. A standing queue of many files is what the paid plans on the [pricing page](/pricing/) are for."
+          "title": "The recipient's player",
+          "body": "Send a short test first when the other person uses an old phone or a locked-down work device."
+        }
+      ]
+    },
+    {
+      "id": "why-it-fails",
+      "title": "Files this page will not convert",
+      "body": "Two kinds of file stop before an MP4 exists: store-locked video and incomplete downloads. None of them is fixed by trying the same file twice.",
+      "items": [
+        {
+          "title": "Store-locked video",
+          "body": "A download tied to one app's account is encrypted. This page does not remove that lock."
+        },
+        {
+          "title": "Incomplete downloads",
+          "body": "A file cut off midway has no ending for the converter to read. Download it again first."
+        },
+        {
+          "title": "Past 512 MB on the free plan",
+          "body": "A larger file needs a paid plan. Limits and prices are on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "convert-now",
+      "title": "Convert video to MP4 now",
+      "body": "The converter is at the top of this page.",
+      "steps": [
+        {
+          "title": "Convert this video",
+          "body": "Bring the file that will not play and take the MP4."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What if the preview plays but the phone does not?",
-      "answer": "Play the downloaded file on the phone it is meant for before you delete the original. A preview on the computer that made the file is not the same device."
+      "question": "Does converting change the picture quality?",
+      "answer": "The converter writes a new MP4 so the file can play. It adds no watermark. Play the result on this device before you send it."
     },
     {
-      "question": "What should I send if a file is refused?",
-      "answer": "Write through the [contact form](/contact/) with the file's length and container, and the result you expected. Do not attach the video."
+      "question": "Can I convert several videos together?",
+      "answer": "Plus, Pro, and the 7-Day Pass take up to 10 files in one go. Free converts one file at a time. Monthly counts are on the [pricing page](/pricing/)."
     },
     {
-      "question": "Where do batch limits live?",
-      "answer": "This page converts the video you chose. How many files a paid plan queues is on the [pricing page](/pricing/)."
+      "question": "What if the MP4 has no sound?",
+      "answer": "Check the original first. A video recorded without a microphone stays silent. If the original has sound and the MP4 does not, write through the contact form with the container you started from and what you expected."
     },
     {
-      "question": "Can I keep using the page while it runs?",
-      "answer": "Yes. Progress stays on the page, and the rest of the page remains usable while the file is written."
+      "question": "Will this work without installing anything?",
+      "answer": "Yes. It runs in the browser you already have. Nothing is downloaded, and the video never leaves this device."
     }
   ],
   "schema": {
@@ -102,24 +208,22 @@
         "name": "Convert video to MP4",
         "isPartOf": {
           "@id": "https://cliptomp4.app/#website"
+        },
+        "publisher": {
+          "@id": "https://cliptomp4.app/#organization"
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Convert video",
-            "item": "https://cliptomp4.app/convert-video-to-mp4/"
-          }
-        ]
+        "@type": "WebSite",
+        "@id": "https://cliptomp4.app/#website",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://cliptomp4.app/#organization",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
       },
       {
         "@type": "SoftwareApplication",
@@ -131,41 +235,41 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "url": "https://cliptomp4.app/convert-video-to-mp4/"
+        "description": "Converts a video to a playable MP4 in the browser, with no upload."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What if the preview plays but the phone does not?",
+            "name": "Does converting change the picture quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Play the downloaded file on the phone it is meant for before you delete the original. A preview on the computer that made the file is not the same device."
+              "text": "The converter writes a new MP4 so the file can play. It adds no watermark. Play the result on this device before you send it."
             }
           },
           {
             "@type": "Question",
-            "name": "What should I send if a file is refused?",
+            "name": "Can I convert several videos together?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Write through the contact form with the file's length and container, and the result you expected. Do not attach the video."
+              "text": "Plus, Pro, and the 7-Day Pass take up to 10 files in one go. Free converts one file at a time. Monthly counts are on the pricing page."
             }
           },
           {
             "@type": "Question",
-            "name": "Where do batch limits live?",
+            "name": "What if the MP4 has no sound?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This page converts the video you chose. How many files a paid plan queues is on the pricing page."
+              "text": "Check the original first. A video recorded without a microphone stays silent. If the original has sound and the MP4 does not, write through the contact form with the container you started from and what you expected."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I keep using the page while it runs?",
+            "name": "Will this work without installing anything?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Progress stays on the page, and the rest of the page remains usable while the file is written."
+              "text": "Yes. It runs in the browser you already have. Nothing is downloaded, and the video never leaves this device."
             }
           }
         ]

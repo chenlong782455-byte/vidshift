@@ -1,73 +1,88 @@
 {
-  "title": "Privacy Policy — Vidshift",
-  "description": "Vidshift privacy policy: the video stays in the browser, an account email if you sign in, a payment reference at Stripe, and cookieless aggregate counts.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Vidshift. Practices change only after this page is updated. Last updated 9 December 2026. A deletion request goes through the [contact form](/contact/).",
+  "title": "Vidshift privacy policy",
+  "description": "Vidshift privacy policy: what a browser conversion leaves on your device, what a paid account records, and how to ask for a copy or deletion.",
+  "h1": "Privacy on Vidshift",
+  "heroText": "It is an independent site run by its owner. Effective 16 December 2026, this page covers records from the [free MP4 converter](/), from checkout, and from messages you send.",
   "ctas": [
     {
       "label": "Ask about your data",
       "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Read the cookie notes",
+      "href": "/cookies/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, duration, and the input format) so we can see whether the converter is working. The summary does not include the file name, the picture, or the sound. A file that exceeds the free size limit is refused on your device before any conversion starts. We do not sell conversion summaries, and we do not use them to build an advertising profile. You can use the converter without an account."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, duration, file size band) when you opt in to the public conversion count. We do not store the video, its name, or a way to identify you from that summary."
     },
     {
-      "id": "data-categories",
-      "title": "What is processed",
-      "body": "Four categories, and nothing beyond them. The video itself is not one of them.",
+      "id": "on-your-device",
+      "title": "On your device",
+      "body": "The converter reads your file in the browser and does not send that file to Vidshift. What never arrives cannot be stored, sold, or handed to anyone else.",
       "items": [
         {
-          "title": "The video",
-          "body": "Source: your browser. Purpose: local conversion. Retention: not retained. It exists only in memory for the session. Processor: first party. Basis: not applicable."
+          "title": "Local result",
+          "body": "The MP4 is made on your device. Close the tab and Vidshift still has no copy of the picture or the sound."
         },
         {
-          "title": "Account email",
-          "body": "Source: the sign-in form. Purpose: sign-in and billing notices for Regular and Studio. Kept for the life of the account, then deleted when you ask."
-        },
-        {
-          "title": "Payment reference",
-          "body": "Source: the processor. Purpose: subscription status and a Stripe customer id. Card data is collected only on Stripe-hosted checkout, never by this site."
-        },
-        {
-          "title": "Aggregate counts",
-          "body": "Source: the server. Cookieless page and interaction counts, no identifiers, kept 12 months in aggregate. Basis: legitimate interest."
+          "title": "Before sign-in",
+          "body": "A conversion you run before signing in does not create an account profile."
         }
       ]
     },
     {
-      "id": "processors",
-      "title": "Who handles it",
-      "body": "First party handles the in-browser conversion, the account email, and the aggregate counts. Stripe handles the payment reference. No other party receives it.",
+      "id": "records-kept",
+      "title": "Records we keep",
+      "body": "Sign-in, checkout, and the contact form are the records Vidshift can actually hold. Card numbers stay on the Stripe checkout page.",
       "items": [
         {
-          "title": "How long it is kept",
-          "body": "The video is not retained. The email lasts the life of the account. The payment reference lasts the subscription plus the accounting record period. Counts last 12 months. Each is deleted when that period ends."
+          "title": "Account",
+          "body": "If you pay, Vidshift keeps the plan Stripe confirms and the email Stripe returns with that payment."
         },
         {
-          "title": "Your rights",
-          "body": "You may ask what data relates to you, ask for a correction, or ask for deletion. Use the contact form. The operator responds within a reasonable time."
+          "title": "Messages",
+          "body": "A message is kept so the owner can answer it. It is not used as a mailing list."
+        },
+        {
+          "title": "Session note",
+          "body": "A strictly necessary cookie may keep you signed in. The [cookie policy](/cookies/) lists which notes the browser may keep."
         }
       ]
     },
     {
-      "id": "cookies-note",
-      "title": "Cookies and counts",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. The [cookie policy](/cookies/) names the one session cookie. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected before they are set.",
+      "id": "your-request",
+      "title": "Ask about your data",
+      "body": "Write through the [contact form](/contact/) to ask for a copy, a correction, or deletion. Include the plan name if you paid, and the email used at checkout.",
       "items": [
         {
-          "title": "What the counts are",
-          "body": "Page views and clicks, in aggregate, with no cookie, no visitor or session identifier, and no storage on your device. Counts are not linked to each other or to you."
+          "title": "Out of reach",
+          "body": "Vidshift cannot delete a video that never left your device, because that video was never received."
         },
         {
-          "title": "Do Not Track",
-          "body": "Browsers that send Do Not Track or Global Privacy Control are not counted."
+          "title": "Other pages",
+          "body": "How you may use the converter is in the [terms of use](/terms/). Plan figures are on [pricing](/pricing/)."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Vidshift sell personal information?",
+      "answer": "No. Account, checkout, and message records are used to run Vidshift and to answer you. They are not sold and are not used for advertising."
+    },
+    {
+      "question": "Who reads a contact message?",
+      "answer": "The owner reads it in order to reply. Do not include a card number, a password, or the video file itself."
+    },
+    {
+      "question": "What if a privacy law gives me a named right?",
+      "answer": "Ask for access, correction, or deletion through the contact form. If a consumer-privacy law gives you an added right, name that right in the message."
     }
   ],
   "schema": {
@@ -75,8 +90,16 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Privacy Policy — Vidshift",
+        "@id": "https://cliptomp4.app/privacy/#webpage",
         "url": "https://cliptomp4.app/privacy/",
+        "name": "Vidshift privacy policy",
+        "description": "Vidshift privacy policy: what a browser conversion leaves on your device, what a paid account records, and how to ask for a copy or deletion.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Vidshift",
+          "url": "https://cliptomp4.app/"
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Vidshift",
@@ -84,19 +107,32 @@
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "FAQPage",
+        "@id": "https://cliptomp4.app/privacy/#faq",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://cliptomp4.app/"
+            "@type": "Question",
+            "name": "Does Vidshift sell personal information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Account, checkout, and message records are used to run Vidshift and to answer you. They are not sold and are not used for advertising."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Privacy",
-            "item": "https://cliptomp4.app/privacy/"
+            "@type": "Question",
+            "name": "Who reads a contact message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The owner reads it in order to reply. Do not include a card number, a password, or the video file itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a privacy law gives me a named right?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask for access, correction, or deletion through the contact form. If a consumer-privacy law gives you an added right, name that right in the message."
+            }
           }
         ]
       }

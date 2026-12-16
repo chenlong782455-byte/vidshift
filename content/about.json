@@ -1,58 +1,80 @@
 {
-  "title": "About Vidshift — who runs this converter",
-  "description": "Vidshift is an independent site run by its owner. It converts MOV and WebM to an MP4 in your browser and does not edit, host, or store the file.",
+  "title": "Vidshift: about this MP4 converter",
+  "description": "Vidshift converts MOV, MKV, AVI, and WebM to a playable MP4 in your browser. An independent site, not affiliated with any brand it names.",
   "h1": "About Vidshift",
-  "heroText": "Vidshift is an independent site run by its owner. It is for anyone who has a MOV or a WebM that a phone or a web page will not play, and wants an MP4 without sending the file away.",
+  "heroText": "Vidshift is a browser MP4 converter for someone who has a video that will not play and wants a file that will. It is an independent site run by its owner.",
   "ctas": [
     {
       "label": "Convert a video",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-it-does",
-      "title": "What it does",
-      "body": "You choose a video. The page returns a playable preview and a download. How the picture and sound are written is on the [video to MP4 page](/convert-video-to-mp4/).",
+      "id": "who-for",
+      "title": "Who it is for",
+      "body": "One person, one file, usually in a hurry: a camera clip the phone will not open, or a download that plays on one computer and nowhere else.",
       "items": [
         {
-          "title": "What it reads",
-          "body": "A file you pick, including WebM and MOV. Other containers are left for the converter page to list."
+          "title": "Not an editing desk",
+          "body": "There is no timeline, no trimming, and no effects. The result is the same video in a container that plays."
         },
         {
-          "title": "Where it runs",
-          "body": "Browser conversion on your own device. The file is not uploaded, and closing the tab ends the job."
-        },
-        {
-          "title": "What you get back",
-          "body": "MP4 output you can play in the page, then save. Hardware encoding is used when the browser offers it, so a long clip finishes sooner on a recent desktop."
+          "title": "Not a compression tool",
+          "body": "Shrinking a file that already plays is a different job, and this site does not take it on."
         }
       ]
     },
     {
-      "id": "what-it-does-not",
-      "title": "What it leaves out",
-      "body": "The product is a converter, not an editor and not a library.",
+      "id": "how-it-works",
+      "title": "How a conversion works",
+      "body": "The page reads the video you give it, does the conversion in this browser, and returns one MP4. The file is not uploaded, and Vidshift keeps no copy of it.",
       "items": [
         {
-          "title": "No cut or grade",
-          "body": "There is no trim, no timeline, and no effect stack. Cut the clip in another app first if it needs cutting."
+          "title": "What it reads",
+          "body": "MOV, MKV, AVI, and WebM. Other containers are refused rather than guessed at."
         },
         {
-          "title": "No share link",
-          "body": "Nothing is hosted. There is no library of past videos and no link you can send someone to fetch the result."
+          "title": "What it returns",
+          "body": "One playable MP4, which you open on this device before sending it on."
+        }
+      ]
+    },
+    {
+      "id": "not-included",
+      "title": "What it leaves out",
+      "body": "The converter does one job, so several neighbouring jobs are out on purpose.",
+      "items": [
+        {
+          "title": "No editing",
+          "body": "No cutting, joining, subtitles, or filters."
         },
         {
-          "title": "Not another product",
-          "body": "This site is not VidShift.io. It does not recover that product's login, and it is not affiliated with, sponsored by, or endorsed by any trademark it names."
+          "title": "No unlocking",
+          "body": "A copy-protected or store-locked file stays locked."
+        },
+        {
+          "title": "No watermark removal",
+          "body": "A mark already in the picture is still there afterwards. Nothing is added, either."
         }
       ]
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "One person runs the site, with no company name to put here. Questions go through the [contact form](/contact/) and are read by that same person. Public copy is drafted with AI assistance and checked before it is published. If a sentence is wrong, that form is the way to say so."
+      "body": "Vidshift is an independent site run by its owner. No team, brand, or company is behind the name.",
+      "items": [
+        {
+          "title": "Not affiliated",
+          "body": "Naming MP4, a camera brand, or another converter describes the file or the comparison. It is not a claim of endorsement, and Vidshift is not affiliated with any brand it names."
+        }
+      ]
     }
   ],
   "schema": {
@@ -67,29 +89,15 @@
           "@id": "https://cliptomp4.app/#website"
         },
         "publisher": {
-          "@id": "https://cliptomp4.app/#org"
+          "@id": "https://cliptomp4.app/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://cliptomp4.app/#organization"
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://cliptomp4.app/about/"
-          }
-        ]
-      },
-      {
         "@type": "Organization",
-        "@id": "https://cliptomp4.app/#org",
+        "@id": "https://cliptomp4.app/#organization",
         "name": "Vidshift",
         "url": "https://cliptomp4.app/"
       }

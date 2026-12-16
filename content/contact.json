@@ -1,51 +1,66 @@
 {
-  "title": "Contact Vidshift",
-  "description": "Write to Vidshift through the form on this page about a wrong result, a missing feature, a paid plan, or a deletion request.",
+  "title": "Vidshift: contact",
+  "description": "Write to Vidshift about a conversion that looks wrong, a missing feature, a plan, or a deletion request. Use the form on this page.",
   "h1": "Contact Vidshift",
-  "heroText": "Use the message form on this page. Every message reaches the site's owner, and the form is the way to reach the site. Who that person is is on [About Vidshift](/about/).",
+  "heroText": "Use the form on this page. A message reaches the owner, who reads it and replies by email to the address you type in the form.",
   "ctas": [
     {
-      "label": "Send a message",
+      "label": "Send the message",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "Write about a result that looks wrong, a feature you expected and did not find, a paid plan or a billing question, or a privacy or deletion request.",
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message get a useful answer. Anything else is better answered by the page it belongs to.",
       "items": [
         {
-          "title": "A wrong result",
-          "body": "Include the input you used and the result you expected, plus the video's length and container if playback failed."
+          "title": "A result that looks wrong",
+          "body": "The MP4 will not play, the picture is broken, or the sound is missing while the original had it."
         },
         {
-          "title": "A plan or a bill",
-          "body": "Include the date of the payment and which plan the charge was for, so the period can be matched."
+          "title": "A missing feature",
+          "body": "A container or a result you expected and did not find."
         },
         {
-          "title": "A deletion request",
-          "body": "Include the email on the account. That is enough to find the record and delete it."
+          "title": "A plan or a charge",
+          "body": "A question about Plus, Pro, the 7-Day Pass, or a payment that looks wrong."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "A request to delete the email tied to your sign-in, or a question about what the site holds."
         }
       ]
     },
     {
-      "id": "what-we-cannot",
-      "title": "What this site cannot help with",
-      "body": "Some requests have no answer here, even with a clear message.",
+      "id": "include",
+      "title": "What to include",
+      "body": "The form asks for your email and a message. A few specifics decide whether the owner can act on it.",
       "items": [
         {
-          "title": "Convert it for you",
-          "body": "Files are not accepted by message. The conversion runs in your browser on the [MOV and WebM converter](/)."
+          "title": "For a wrong result",
+          "body": "Name the container you started from, the size of the file, what the MP4 did, and what you expected it to do."
         },
         {
-          "title": "Recover a closed tab",
-          "body": "Once the tab is closed, the video is gone from memory. Keep the original until the download is saved."
+          "title": "For a charge",
+          "body": "Name the plan, the amount, and the date. Card numbers stay with the checkout and should not be in the message."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this page cannot help with",
+      "body": "Some requests have no answer here, and sending them again will not change that.",
+      "items": [
+        {
+          "title": "Locked and broken files",
+          "body": "A store-locked video cannot be unlocked, and a download that plays nowhere cannot be repaired."
         },
         {
-          "title": "Rights you do not hold",
-          "body": "Videos you do not have the right to convert are outside what this site will help with. The [terms of use](/terms/) say so."
+          "title": "Editing and recovery",
+          "body": "Trimming, subtitles, watermark removal, and recovering a deleted file are not jobs this site does."
         }
       ]
     }
@@ -55,30 +70,21 @@
     "@graph": [
       {
         "@type": "ContactPage",
-        "name": "Contact Vidshift",
+        "@id": "https://cliptomp4.app/contact/#webpage",
         "url": "https://cliptomp4.app/contact/",
+        "name": "Contact Vidshift",
+        "isPartOf": {
+          "@id": "https://cliptomp4.app/#website"
+        },
         "publisher": {
-          "@type": "Organization",
-          "name": "Vidshift",
-          "url": "https://cliptomp4.app/"
+          "@id": "https://cliptomp4.app/#organization"
         }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://cliptomp4.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact",
-            "item": "https://cliptomp4.app/contact/"
-          }
-        ]
+        "@type": "Organization",
+        "@id": "https://cliptomp4.app/#organization",
+        "name": "Vidshift",
+        "url": "https://cliptomp4.app/"
       }
     ]
   }

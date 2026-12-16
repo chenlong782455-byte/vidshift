@@ -6,8 +6,25 @@
     "/images/phone-wont-open.png",
     "/images/playback-check.png",
     "/images/vision-manifest.json",
-    "/images/entities/batch-size.svg",
-    "/images/entities/file-ceiling.svg"
+    "/images/entities/limit-free.svg",
+    "/images/entities/limit-plus.svg",
+    "/images/entities/limit-pro.svg",
+    "/images/entities/limit-week.svg",
+    "/images/entities/fmt-mov.svg",
+    "/images/entities/fmt-mkv.svg",
+    "/images/entities/fmt-avi.svg",
+    "/images/entities/fmt-webm.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-year.svg",
+    "/images/entities/cmp-count.svg",
+    "/images/entities/cmp-size.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-speed.svg",
+    "/images/entities/cmp-mark.svg",
+    "/images/entities/cv-mov.svg",
+    "/images/entities/cv-mkv.svg",
+    "/images/entities/cv-avi.svg",
+    "/images/entities/cv-webm.svg"
   ],
   "missing": []
 }

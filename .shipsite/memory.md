@@ -35,6 +35,7 @@ _(none yet)_
 - 2026-12-04 · QA keeps finding [page.home.job]: qa-agent:/: [launch tool] [done D01] On a phone the finished MP4’s download is below the fold, so the visitor who came to send the file cannot reach it without scrolling past the hero. — — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_49a7405f-12c)
 
 ## Lessons
+- 2026-12-16 · 首页渲染里播放态的按钮字必须是 Pause，进度条用实心黄填到当前百分比，不要用渐变。 — why: render_draft 在 result-playing 测到播放键仍写 Play，并标出渐变进度条。 (from run_d17a3363-985-design)
 - 2026-12-11 · Vidshift 的首屏品牌句是 It plays on their phone.，页面 h1 仍用冻结的 Vidshift: free MOV and WebM to MP4。成功态只有一个实心按钮，下载是下划线链接。 — why: 品牌句和搜索标题抢位置会让工程师不知道哪句是 h1；两个实心按钮会破坏一条主路。 (from run_75e1dca1-1cb-design)
 - 2026-12-10 · Free-first means no /sign-in/ page or composition: a committed sign-in sibling is removed, not built. Export is stored when the MP4 is ready and again on the Download click, via track("export") to POST /api/_site/events  — why: Post-launch re-check found a committed /sign-in/ sibling that free-first forbids, and the preview event log had no export after a real download. (from run_bec53a49-017)
 - 2026-12-09 · 设计契约铁律（Vidshift）：页眉页脚无发丝线（用色阶分隔）、全站小字≥16px、主按钮标签随状态换字（empty "Choose a video first" → ready "Convert to MP4" → working "Converting…" → success "Download MP4"）。 — why: render_draft 实测 [design-tell:hairline] 与 [design-tell:body-size] 阻断；修复已写入 visual_recipe.css 与 prose，check_design 通过。 (from run_482f660c-98c-design)

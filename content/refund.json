@@ -1,8 +1,8 @@
 {
-  "title": "Vidshift — Refund policy",
-  "description": "Ask Vidshift about a paid charge through the contact form. The page says what a message should carry and what it will not do.",
-  "h1": "Refund policy",
-  "heroText": "A question about a charge you already paid is a message on the contact form. This page does not convert a file.",
+  "title": "Vidshift refund policy",
+  "description": "Vidshift refund policy for Plus, Pro, and the 7-Day Pass. Cancelling stops the next renewal. A charge already taken is refunded only as this page states.",
+  "h1": "Refunds on Vidshift",
+  "heroText": "It is an independent site run by its owner. Effective 16 December 2026, cancelling Plus, Pro, or the 7-Day Pass is covered here, and what those plans allow is in the [terms of use](/terms/).",
   "ctas": [
     {
       "label": "Write about a charge",
@@ -17,84 +17,71 @@
   ],
   "sections": [
     {
-      "id": "what-a-refund-covers",
-      "title": "What you can ask about",
-      "body": "Write when a charge does not match the plan you chose, or when paid work never returned a file.",
+      "id": "cancelling",
+      "title": "Cancelling Plus or Pro",
+      "body": "Plus and Pro renew until you cancel. Cancel before the renewal date and the next charge is not made.",
       "items": [
         {
-          "title": "A charge that looks wrong",
-          "body": "Bring the statement line next to the plan name on your receipt before you write."
+          "title": "Time left",
+          "body": "You keep the period you already paid for until it ends. Cancelling does not cut that period short."
         },
         {
-          "title": "Paid work that returned nothing",
-          "body": "If the batch queue accepted the job and returned no file, name that file. The result you wanted was a download MP4 with H.264 video."
+          "title": "Monthly or yearly",
+          "body": "A monthly plan renews each month. A yearly plan renews once a year. Cancel before that date either way."
         },
         {
-          "title": "Not a charge",
-          "body": "Picking a file and keeping the free result do not create a payment to reverse."
+          "title": "How to cancel",
+          "body": "Cancel in your account. If you cannot, use the [contact form](/contact/) with the plan name and the charge date. Do not send a card number."
         }
       ]
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Use the contact form. Do not send a card number, and do not look for an email address on this page.",
-      "steps": [
+      "id": "the-pass",
+      "title": "The 7-Day Pass",
+      "body": "The 7-Day Pass is charged once and lasts 7 days. It does not renew and it does not convert into Plus or Pro.",
+      "items": [
         {
-          "title": "Open the form",
-          "body": "Use [Contact Vidshift](/contact/) and put refund or billing in the first line."
+          "title": "When it ends",
+          "body": "On day 7 the pass stops. Nothing is charged the next week unless you choose Plus or Pro yourself."
         },
         {
-          "title": "Name the charge",
-          "body": "Give the date, the amount you were charged, and the plan name. Plan prices stay on [Plans and Pricing](/pricing/)."
-        },
-        {
-          "title": "Say what you expected",
-          "body": "For a result that looks wrong, include the input and the result you expected."
-        },
-        {
-          "title": "Stay on that message",
-          "body": "The form keeps the message for the owner. There is no separate mailbox on this page."
+          "title": "Price",
+          "body": "The price you paid is the figure on [pricing](/pricing/) for that pass. This page does not restate it."
         }
       ]
     },
     {
-      "id": "after-you-cancel",
-      "title": "Asking a plan to stop",
-      "body": "A message can also ask that a plan not renew. This page does not change a plan by itself.",
+      "id": "when-refunded",
+      "title": "When a charge comes back",
+      "body": "A cancellation does not by itself refund a charge already taken. A refund follows when the law requires it, or when a paid allowance was not delivered and the owner confirms that failure.",
       "items": [
         {
-          "title": "Name the plan",
-          "body": "Say which plan the message is about, so a stop request is not read as a refund."
+          "title": "Your legal right",
+          "body": "A withdrawal or refund right that consumer law gives you still applies. Name that right when you write."
         },
         {
-          "title": "Two different requests",
-          "body": "A sentence about a future charge and a sentence about money already paid are not the same request. Write both if both apply."
+          "title": "Not delivered",
+          "body": "If you believe the paid allowance could not be used because Vidshift failed to provide it, say what you tried and what you expected."
         },
         {
-          "title": "No switch on this page",
-          "body": "There is no cancel control on this page."
+          "title": "How it returns",
+          "body": "An approved refund goes to the original payment method. Your bank sets the number of days."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the bank line says Stripe?",
+      "answer": "Stripe is the checkout provider, so the bank line may show Stripe. The plan you bought is still a Vidshift plan. Include that charge date when you write in."
     },
     {
-      "id": "what-this-page-cannot-do",
-      "title": "What this page cannot do",
-      "body": "Vidshift is an independent site run by its owner. This page cannot reverse a card charge by itself.",
-      "items": [
-        {
-          "title": "No set window",
-          "body": "There is no published number of days that guarantees money back. The message is what the owner has to go on."
-        },
-        {
-          "title": "Not a playback desk",
-          "body": "Questions about file size, or whether a phone opens the file, belong on [Vidshift — Free MOV and WebM to MP4](/)."
-        },
-        {
-          "title": "Not another company",
-          "body": "This is not a card-network dispute desk, and not support for any other converter."
-        }
-      ]
+      "question": "Is the pass price credited if I later buy Plus?",
+      "answer": "No. Buying Plus is a new charge. The 7-Day Pass price is not automatically credited toward Plus or Pro."
+    },
+    {
+      "question": "Do I send a card number with a refund request?",
+      "answer": "No. Send the plan name, whether it was monthly, yearly, or the 7-Day Pass, the charge date, and what you expected. Leave the card number out."
     }
   ],
   "schema": {
@@ -104,8 +91,9 @@
         "@type": "WebPage",
         "@id": "https://cliptomp4.app/refund/#webpage",
         "url": "https://cliptomp4.app/refund/",
-        "name": "Vidshift — Refund policy",
-        "description": "Ask Vidshift about a paid charge through the contact form. The page says what a message should carry and what it will not do.",
+        "name": "Vidshift refund policy",
+        "description": "Vidshift refund policy for Plus, Pro, and the 7-Day Pass. Cancelling stops the next renewal. A charge already taken is refunded only as this page states.",
+        "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Vidshift",
@@ -115,8 +103,37 @@
           "@type": "Organization",
           "name": "Vidshift",
           "url": "https://cliptomp4.app/"
-        },
-        "inLanguage": "en"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cliptomp4.app/refund/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if the bank line says Stripe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stripe is the checkout provider, so the bank line may show Stripe. The plan you bought is still a Vidshift plan. Include that charge date when you write in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the pass price credited if I later buy Plus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Buying Plus is a new charge. The 7-Day Pass price is not automatically credited toward Plus or Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I send a card number with a refund request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Send the plan name, whether it was monthly, yearly, or the 7-Day Pass, the charge date, and what you expected. Leave the card number out."
+            }
+          }
+        ]
       }
     ]
   }
