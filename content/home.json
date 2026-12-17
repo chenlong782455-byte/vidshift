@@ -2,7 +2,7 @@
   "title": "Vidshift is not vidshift.io — free MP4 converter",
   "description": "Searching vidshift? This independent site converts MOV, MKV, AVI, or WebM to MP4 in your browser. Not vidshift.io. No upload.",
   "h1": "Vidshift free MP4 converter",
-  "heroText": "Drop a MOV, MKV, AVI, or WebM file and get a playable MP4 back on this device. Nothing is uploaded, and the file carries no watermark. Containers this page reads, and the cases it will not convert, are on the [convert video to MP4](/convert-video-to-mp4/) page. Limits and prices are on the [pricing page](/pricing/).",
+  "heroText": "Drop a MOV, MKV, AVI, or WebM file and get a playable MP4 back on this device. Nothing is uploaded, and the file carries no watermark. Containers this page reads, and the cases it will not convert, are on the [convert video to MP4](/convert-video-to-mp4/) page.",
   "ctas": [
     {
       "label": "Convert a video",
@@ -19,13 +19,13 @@
     {
       "id": "converter",
       "title": "What you get back",
-      "body": "A file the player on this phone or computer opens, with the same picture and sound you brought, and no watermark. The original stays where it is, and the first conversion needs no account. Which containers this page reads, and the two cases it will not convert, are on the [convert video to MP4](/convert-video-to-mp4/) page. Limits and prices are on the [pricing page](/pricing/)."
+      "body": "A file the player on this phone or computer opens, with the same picture and sound you brought, and no watermark. The original stays where it is, and the first conversion needs no account. Limits and prices are on the [pricing page](/pricing/)."
     }
   ],
   "faq": [
     {
       "question": "Do I need an account for the first conversion?",
-      "answer": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want. Limits and prices are on the [pricing page](/pricing/)."
+      "answer": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want."
     }
   ],
   "schema": {
@@ -79,7 +79,7 @@
             "name": "Do I need an account for the first conversion?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want. Limits and prices are on the pricing page."
+              "text": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want."
             }
           }
         ]

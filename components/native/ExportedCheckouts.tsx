@@ -10,7 +10,7 @@ export function ExportedCheckouts() {
     { plan: "pro-annual", label: "Get Pro yearly" },
   ];
   return (
-    <nav className="exported-checkouts" aria-label="Paid plan checkout">
+    <nav className="exported-checkouts" aria-label="Paid plan checkout" hidden inert>
       {links.map((link) => (
         <a
           key={link.plan}

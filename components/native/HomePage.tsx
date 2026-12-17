@@ -11,7 +11,7 @@ export default function HomePage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={siteConfig} />
-      <main>
+      <main id="main">
         <div className="page">
           <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
             <h1 className="gate-title">{content.h1}</h1>

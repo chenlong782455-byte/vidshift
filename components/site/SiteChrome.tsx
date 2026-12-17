@@ -75,16 +75,15 @@ export function SiteHeader({
             >
               Convert now
             </a>
-
-            <button
-              className="menu-toggle"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? "Close" : "Menu"}
-            </button>
           </div>
+          <button
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </nav>
         <div className="phone-menu" id="site-menu" hidden={!open}>
         {(config.nav ?? []).map((item) => (

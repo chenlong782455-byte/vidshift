@@ -66,7 +66,7 @@ function priceLine(id: PlanId, period: "month" | "year") {
     return {
       amount: money(perMonth),
       note: "/mo",
-      billed: `Billed ${money(annual.priceCents)} a year. Compared with the regular monthly price (${money(monthly.priceCents)}), that is ${money(saved)} less over 12 months. There is no separate introductory year.`,
+      billed: `Billed ${money(annual.priceCents)} a year.`,
     };
   }
   return { amount: money(monthly.priceCents), note: "/mo", billed: "Billed monthly. Cancel before the next renewal." };
@@ -84,6 +84,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
         <div className="page">
           <h1 className="tool-title">{content.h1}</h1>
           <CopyProse text={content.heroText} className="lede" />
+          <p className="page-updated">
+            Last updated <time dateTime="2026-12-13">13 December 2026</time>
+          </p>
           <section className="proof-wrap" aria-labelledby="week-results-heading" data-week-results={proof.results === null ? "pending" : String(proof.results)}>
             <h2 id="week-results-heading">This week on Vidshift</h2>
             {proof.results === null ? (
@@ -97,7 +100,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
             <p className="proof-note">No reviews are shown until someone who converted opts in to share one. Nothing here is invented.</p>
           </section>
 
-          <nav className="exported-checkouts" aria-label="Paid plan checkout">
+          <nav className="exported-checkouts" aria-label="Paid plan checkout" hidden inert>
         {[
           { plan: "plus", label: "Get Plus" },
           { plan: "pro", label: "Get Pro" },
@@ -159,23 +162,17 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       </p>
                       <p className="tier-blurb">{BLURBS[id]}</p>
                       <ul className="tier-list">
-                        {id === "plus" || id === "pro" || id === "week-pass" ? (
-                          <li>Queue size, file size and monthly count are in the plan table.</li>
-                        ) : (
-                          <>
-                            <li>
-                              <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
-                            </li>
-                            <li>
-                              Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
-                            </li>
-                            <li>
-                              {p.conversionsPerMonth === null
-                                ? "No monthly cap"
-                                : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
-                            </li>
-                          </>
-                        )}
+                        <li>
+                          <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
+                        </li>
+                        <li>
+                          Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
+                        </li>
+                        <li>
+                          {p.conversionsPerMonth === null
+                            ? "No monthly cap"
+                            : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
+                        </li>
                       </ul>
                       {paid ? (
                         <ShipsitePlanAction>
@@ -220,8 +217,8 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       <tr>
                         <th scope="row">Price</th>
                         <td>$0</td>
-                        <td>$5.49 / month, or $46.08 / year (the yearly charge, not a cheaper introductory year; the saving is versus the regular monthly price)</td>
-                        <td>$9.99 / month, or $79.99 / year (the yearly charge, not a cheaper introductory year; the saving is versus the regular monthly price)</td>
+                        <td>$5.49 / month, or $46.08 / year</td>
+                        <td>$9.99 / month, or $79.99 / year</td>
                         <td>$2.49 once</td>
                       </tr>
                       <tr>
