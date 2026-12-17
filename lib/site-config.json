@@ -1,6 +1,6 @@
 {
-  "title": "MP4 converter",
-  "description": "Convert a common video to a playable MP4 in your browser. No upload, no account, no watermark.",
+  "title": "Vidshift is not vidshift.io — free MP4 converter",
+  "description": "Searching vidshift? This independent site converts MOV, MKV, AVI, or WebM to MP4 in your browser. Not vidshift.io. No upload.",
   "brandName": "Vidshift",
   "domain": "cliptomp4.app",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vidshift: free MP4 converter, no upload",
-      "description": "Vidshift is a free MP4 converter that turns MOV, MKV, AVI, and WebM into a playable MP4 in your browser. No upload, no account, no watermark.",
+      "title": "Vidshift is not vidshift.io — free MP4 converter",
+      "description": "Searching vidshift? This independent site converts MOV, MKV, AVI, or WebM to MP4 in your browser. Not vidshift.io. No upload.",
       "index": true,
       "canonical": "/",
       "navLabel": "Convert",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:927fa905eb66d21e910cf3c330df49468c09f5ff0ad410f1e1ad39d22eb55fbb",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/pricing/",
@@ -1107,6 +1107,7 @@
     }
   ],
   "footerNote": "Vidshift is an independent converter. It is not vidshift.io and not an app-store product. Conversion runs on your device. Paid plans add larger files and batch, not a different engine.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SY6R4EFD9S",
     "clarity": "zpmklvu4r4",
