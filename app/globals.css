@@ -188,7 +188,9 @@ a { color: var(--secondary); }
 .nav .links a.header-cta:link,
 .nav .links a.header-cta:visited,
 .nav .links a.nav-keep:link,
-.nav .links a.nav-keep:visited {
+.nav .links a.nav-keep:visited,
+.nav .links a.header-cta .header-cta-label,
+.nav .links a.nav-keep .header-cta-label {
   background-color: #e6c229 !important;
   background-image: none !important;
   color: #1a1208 !important;
@@ -206,7 +208,9 @@ a { color: var(--secondary); }
 .nav .links a.nav-keep:hover,
 .nav .links a.nav-keep:focus,
 .nav .links a.nav-keep:active,
-.nav .links a.nav-keep[aria-current="page"] {
+.nav .links a.nav-keep[aria-current="page"],
+.nav .links a.header-cta .header-cta-label,
+.nav .links a.nav-keep .header-cta-label {
   color: #1a1208 !important;
   background: #e6c229 !important;
   -webkit-text-fill-color: #1a1208 !important;
@@ -227,7 +231,9 @@ a { color: var(--secondary); }
   .nav .links a.nav-keep:hover,
   .nav .links a.nav-keep:focus,
   .nav .links a.nav-keep:active,
-  .nav .links a.nav-keep[aria-current="page"] {
+  .nav .links a.nav-keep[aria-current="page"],
+  .nav .links a.header-cta .header-cta-label,
+  .nav .links a.nav-keep .header-cta-label {
     color: #1a1208 !important;
     background-color: #e6c229 !important;
     -webkit-text-fill-color: #1a1208 !important;
@@ -447,7 +453,31 @@ a.btn-dl {
   border-radius: 2px;
 }
 .playhead.is-live { transition: left 0.35s linear; }
-.film-gate .drop { min-height: 180px; background: var(--background); }
+.film-gate .drop { min-height: 88px; background: var(--background); }
+/* One short hint under the h1, then the file control. On a 320×568 phone
+   the drop zone stays on the first screen. */
+.tool-page-hint {
+  margin: -6px auto 8px;
+  max-width: 42ch;
+  text-align: center;
+  line-height: 1.35;
+  color: var(--text);
+}
+@media (max-width: 700px) {
+  .page > .gate-title { font-size: 26px; line-height: 1.1; margin: 4px 0 8px; }
+  .page > .tool-page-hint { margin: 0 auto 6px; font-size: 14px; }
+  .page .film-gate { margin-top: 8px; padding: 16px 12px 12px; }
+  .page .film-gate .drop { min-height: 72px; }
+  .page .gate-window { height: 20px; margin-bottom: 8px; }
+}
+@media (max-height: 640px) {
+  .page > .gate-title { font-size: 22px; margin: 0 0 4px; }
+  .page > .tool-page-hint { margin: 0 auto 4px; font-size: 13px; }
+  .page .film-gate { margin-top: 4px; padding: 8px; }
+  .page .film-gate .drop { min-height: 56px; }
+  .page .gate-window { height: 16px; margin-bottom: 4px; }
+  .page .sample-row { margin-top: 4px; }
+}
 .film-gate .only-empty,
 .film-gate .only-working,
 .film-gate .only-success { display: grid; gap: 12px; }
@@ -852,24 +882,25 @@ section.below td { color: var(--text-dim); }
 .tool-title, .gate-title { color: var(--text); }
 .site-header { overflow: visible; max-width: 100%; }
 .site-header .header-cta,
-.site-header .nav-keep,
 .site-header .header-cta:link,
 .site-header .header-cta:visited,
 .site-header .header-cta:hover,
 .site-header .header-cta:focus,
 .site-header .header-cta:active,
-.site-header .nav-keep:link,
-.site-header .nav-keep:visited,
-.site-header .nav-keep:hover,
-.site-header .nav-keep:focus,
-.site-header .nav-keep:active,
-.site-header .header-cta[aria-current="page"],
-.site-header .nav-keep[aria-current="page"] {
-  color: #1a1208 !important;
-  background: #e6c229 !important;
-  -webkit-text-fill-color: #1a1208 !important;
+.site-header .header-cta[aria-current="page"] {
+  color: #1a1208;
+  background: #e6c229;
 }
-.site-header .links a { color: var(--text); }
+.site-header .header-cta .header-cta-label,
+.site-header .header-cta:link .header-cta-label,
+.site-header .header-cta:visited .header-cta-label,
+.site-header .header-cta:hover .header-cta-label,
+.site-header .header-cta:focus .header-cta-label,
+.site-header .header-cta:active .header-cta-label,
+.site-header .header-cta[aria-current="page"] .header-cta-label {
+  color: #1a1208;
+}
+.site-header .links a:not(.header-cta) { color: var(--text); }
 .film-gate .drop {
   display: flex;
   flex-direction: row;

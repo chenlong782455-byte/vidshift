@@ -9,7 +9,7 @@ const en = {
   toolStart: "Convert to MP4",
   toolNeedFile: "Choose a video first",
   toolClear: "Clear",
-  toolHint: "Free: 1 file, 500 MB, 5 a month, on this device.",
+  toolHint: "Your file stays on this device. Nothing is uploaded.",
   toolStepRead: "Reading file…",
   toolStepEncode: "Encoding H.264 video…",
   toolStepWrite: "Writing MP4…",

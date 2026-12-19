@@ -1,8 +1,8 @@
 {
-  "title": "Vidshift: convert video to MP4, free, no upload",
-  "description": "Convert video to MP4 in your browser. Vidshift turns MOV, MKV, AVI, and WebM into a playable MP4 with no upload and no watermark.",
-  "h1": "Convert video to MP4, free",
-  "heroText": "A file that will not open is usually in the wrong container. Convert video to MP4 here and the result plays in the player already on this phone or computer. The work stays in this browser: nothing is uploaded, and the first conversion needs no account.",
+  "title": "Vidshift: mov to mp4 iphone, free, no upload",
+  "description": "Convert iPhone MOV to MP4 in your browser. How to convert MOV to MP4 on iPhone: choose the clip, wait, play the MP4, and keep the original. No upload.",
+  "h1": "mov to mp4 iphone",
+  "heroText": "How to convert MOV to MP4 on iPhone: choose the clip in this page, wait for the MP4, play it, and keep the original. Convert iPhone MOV to MP4 here without uploading the file.",
   "ctas": [
     {
       "label": "Convert this video",
@@ -16,6 +16,44 @@
     }
   ],
   "sections": [
+    {
+      "id": "answer-first",
+      "title": "Answer first: convert the iPhone MOV here",
+      "body": "How to convert MOV to MP4 on iPhone starts on this page, not in the Photos app. Choose the clip, wait while this browser writes an MP4, then play the result. Convert iPhone MOV to MP4 here and the original stays on the phone. The file is not uploaded."
+    },
+    {
+      "id": "on-the-phone",
+      "title": "On the phone: choose, wait, play, keep the original",
+      "body": "On the phone, how to convert MOV to MP4 on iPhone is four actions in this page. Open the converter, choose the MOV from Files or Photos, wait for the bar to finish, then play the MP4 and keep the original. Convert iPhone MOV to MP4 without sending the clip off the device.",
+      "steps": [
+        {
+          "title": "Choose the MOV",
+          "body": "Tap Choose file and pick the iPhone clip. The original stays where it is."
+        },
+        {
+          "title": "Wait",
+          "body": "The page names the stage and fills one bar. You can leave the tab open until the MP4 is written."
+        },
+        {
+          "title": "Play",
+          "body": "Play the MP4 in the player on this page before you send it."
+        },
+        {
+          "title": "Keep the original",
+          "body": "Download the MP4. The MOV on the phone is not replaced."
+        }
+      ]
+    },
+    {
+      "id": "check-sample",
+      "title": "Check with the sample clip, then your file",
+      "body": "Before you trust a long iPhone clip, run the sample. Convert iPhone MOV to MP4 the same way on the sample, play that MP4, then choose your own file. How to convert MOV to MP4 on iPhone is the same path for both."
+    },
+    {
+      "id": "will-not-fix",
+      "title": "What this page will not fix",
+      "body": "This page will not repair a corrupt clip, raise a blurry picture, or change a video that is not a MOV, MKV, AVI, or WebM. How to convert MOV to MP4 on iPhone here means a new playable wrapper. Convert iPhone MOV to MP4, play it, and keep the original. It does not edit the picture."
+    },
     {
       "id": "why-mp4",
       "title": "Why the player says no",
