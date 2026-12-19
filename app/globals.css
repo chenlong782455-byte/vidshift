@@ -654,6 +654,20 @@ section.below td { color: var(--text-dim); }
 .contact-aside .copy-section + .copy-section { margin-top: 28px; }
 .point-list { list-style: disc; padding-left: 22px; color: var(--text-dim); }
 .point-list li { margin-bottom: 10px; }
+.step-list, .page ol, .page ul, .prose-page ul, .tier-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.step-list { list-style: decimal; padding-left: 22px; margin: 12px 0; }
+.step-list li, .page ol li, .page ul li, .prose-page li, .tier-card ul li { margin-bottom: 0.5em; }
+.sample-row .sample-main {
+  flex: 1 1 30%;
+  min-width: 160px;
+  min-height: 44px;
+}
+.closing-cta { margin-top: var(--space-section, 64px); }
+.closing-cta a { font-weight: 700; }
 .point-body { margin: 4px 0 0; }
 .prose-page { padding: 44px 0 8px; max-width: 72ch; }
 .prose-page h1 { font-size: 44px; line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
@@ -673,8 +687,8 @@ section.below td { color: var(--text-dim); }
 }
 .tier-card.recommended { border-color: var(--accent); }
 .tier-card h3 { font-size: 22px; margin: 0; }
-.price-line { font-family: Outfit, sans-serif; font-size: 38px; font-weight: 700; margin: 0; }
-.price-line small { font-size: 16px; font-weight: 400; color: var(--text-dim); font-family: "Atkinson Hyperlegible", sans-serif; }
+.price-line { font-family: Outfit, sans-serif; font-size: 38px; font-weight: 700; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em; }
+.price-line .price-term, .price-line small { font-size: 16px; font-weight: 400; color: var(--text-dim); font-family: "Atkinson Hyperlegible", sans-serif; }
 .tier-card ul { list-style: disc; padding-left: 22px; color: var(--text-dim); font-size: 15px; margin: 0; }
 .tier-card ul li { margin-bottom: 6px; }
 .tier-card .btn-primary, .tier-card .tier-cta { margin-top: auto; }

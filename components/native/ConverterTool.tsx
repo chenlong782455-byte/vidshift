@@ -69,6 +69,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const [elapsed, setElapsed] = useState(0);
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
 
@@ -404,7 +405,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             )}
           </div>
           <div className="sample-row">
-            <button className="btn-quiet2" type="button" data-shipsite-example="true" onClick={() => void loadSample()}>{t.toolTrySample}</button>
+            <button className="btn-quiet2 sample-main" type="button" data-shipsite-example="true" onClick={() => void loadSample()}>{t.toolTrySample}</button>
             <p className="hint" data-shipsite-example-credit>
               “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
             </p>
@@ -514,37 +515,35 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
             workaround={t.paywallResultWorkaround}
           />
-          {reviewSent ? (
-            <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
-          ) : (
-            <form
-              className="review-ask"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (!reviewConsent) return;
-                track("output_showcase", { tool: "mov-to-mp4", consent: "yes" });
-                setReviewSent(true);
-              }}
-            >
-              <label className="review-check">
-                <input
-                  type="checkbox"
-                  checked={reviewConsent}
-                  onChange={(event) => setReviewConsent(event.target.checked)}
-                />
-                <span>{t.reviewAsk}</span>
-              </label>
-              <button type="submit" className="btn-quiet2" disabled={!reviewConsent}>
-                {t.reviewYes}
-              </button>
-            </form>
-          )}
-          <div className="row2">
+          <details className="more-options" open={moreOpen} onToggle={(event) => setMoreOpen((event.target as HTMLDetailsElement).open)}>
+            <summary>More options</summary>
+            {reviewSent ? (
+              <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
+            ) : (
+              <form
+                className="review-ask"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!reviewConsent) return;
+                  track("output_showcase", { tool: "mov-to-mp4", consent: "yes" });
+                  setReviewSent(true);
+                }}
+              >
+                <label className="review-check">
+                  <input
+                    type="checkbox"
+                    checked={reviewConsent}
+                    onChange={(event) => setReviewConsent(event.target.checked)}
+                  />
+                  <span>{t.reviewAsk}</span>
+                </label>
+                <button type="submit" className="btn-quiet2" disabled={!reviewConsent}>
+                  {t.reviewYes}
+                </button>
+              </form>
+            )}
             <button className="btn-quiet2" type="button" onClick={reset}>{t.toolAgain}</button>
-          </div>
-          <p className="hint">
-            Sample: “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
-          </p>
+          </details>
           </>
         ) : error ? (
           <p className="error-line" role="alert">
@@ -556,7 +555,10 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       </div>
 
       {phase === "done" && (
-        <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
+        <details className="more-options">
+          <summary>More options</summary>
+          <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
+        </details>
       )}
     </section>
     </PaywallMoments>

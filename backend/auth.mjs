@@ -78,9 +78,8 @@ async function startGoogle(request, env) {
   const url = new URL(request.url);
   const next = url.searchParams.get("returnTo") || url.searchParams.get("next") || "/";
   if (!googleReady(env)) {
-    const dest = next.startsWith("/") && !next.startsWith("//") ? next : "/";
-    const headers = new Headers({ Location: dest, "cache-control": "no-store" });
-    return new Response(null, { status: 302, headers });
+    if (!wantsHtml(request)) return json({ error: "google_auth_not_configured" }, 409);
+    return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured", "cache-control": "no-store" } });
   }
   const clientId = env.GOOGLE_CLIENT_ID;
   const state = crypto.randomUUID();

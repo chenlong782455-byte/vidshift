@@ -28,7 +28,7 @@ import { clearSessionHint, readSessionHint } from "@/lib/shipsite-auth";
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
   | { status: "loading" }
-  | { status: "signed-out"; signInReady: boolean }
+  | { status: "signed-out"; signInReady: boolean; guestCheckout: boolean }
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
 let current: Account = { status: "loading" };
@@ -38,6 +38,11 @@ const publish = (next: Account) => { current = next; listeners.forEach((listener
 
 function hasSessionHint(): boolean {
   return readSessionHint();
+}
+
+function guestSales(body: unknown): boolean {
+  const data = body && typeof body === "object" ? body as Record<string, unknown> : null;
+  return data?.guestCheckout === true || data?.publicSalesAllowed === true || data?.keysBound === true;
 }
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
@@ -57,8 +62,10 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 }
 
 async function readAccount(): Promise<void> {
-  const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+  const config = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+    .then((response) => response.ok ? response.json() : null).catch(() => null);
+  const sales = fetch("/api/pay/status", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+    .then((response) => response.ok ? response.json() : null).then(guestSales).catch(() => false);
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
@@ -67,7 +74,11 @@ async function readAccount(): Promise<void> {
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
-  publish({ status: "signed-out", signInReady: await readiness });
+  const ready = await config;
+  // A missing config answer keeps the start link: the Worker answers 409 or a notice
+  // when Google is not set up. Only an explicit false hides the working link.
+  const signInReady = ready == null || ready.sign_in_ready !== false;
+  publish({ status: "signed-out", signInReady, guestCheckout: await sales });
 }
 
 /** The account as last read (loading until the first read ends). */
@@ -85,7 +96,12 @@ export function refreshAccount(): Promise<void> {
 export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
-  publish({ status: "signed-out", signInReady: true });
+  const prior = accountNow();
+  publish({
+    status: "signed-out",
+    signInReady: true,
+    guestCheckout: prior.status === "signed-out" ? prior.guestCheckout : false,
+  });
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
@@ -165,11 +181,13 @@ function Avatar({ user }: { user: AccountUser }) {
   );
 }
 
-function GuestAccess({ here, words, layout, className }: { here: string; words: AccountAreaLabels; layout: "menu" | "list"; className?: string }) {
+function GuestAccess({ here, words, layout, className, signInReady, guestCheckout }: { here: string; words: AccountAreaLabels; layout: "menu" | "list"; className?: string; signInReady: boolean; guestCheckout: boolean }) {
   return (
     <div className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-      <a href={signInHref(here)} data-shipsite-google-login data-shipsite-sign-in="google" style={look.signIn}>{words.signIn}</a>
-      <a href="/api/pay/restore" data-shipsite-restore-purchase style={look.item}>Restore purchase</a>
+      <a href={signInHref(here)} data-shipsite-google-login data-shipsite-sign-in="google" style={look.signIn} aria-disabled={signInReady ? undefined : true}>{signInReady ? words.signIn : words.comingSoon}</a>
+      {guestCheckout ? (
+        <a href="/api/pay/restore" data-shipsite-restore-purchase style={look.item}>Restore purchase</a>
+      ) : null}
     </div>
   );
 }
@@ -177,8 +195,6 @@ function GuestAccess({ here, words, layout, className }: { here: string; words: 
 /** The header's account area: sign in, the plan, and sign out. */
 export function AccountArea(props: AccountAreaProps) {
   const account = useAccount();
-  const words = { ...ENGLISH, ...props.labels };
-  if (account.status === "loading") return null;
   return <AccountAreaView account={account} {...props} />;
 }
 
@@ -201,7 +217,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    return <GuestAccess here={here} words={words} layout={layout} className={className} />;
+    return (
+      <GuestAccess
+        here={here}
+        words={words}
+        layout={layout}
+        className={className}
+        signInReady={account.status === "loading" ? true : account.signInReady}
+        guestCheckout={account.status === "loading" ? true : account.guestCheckout}
+      />
+    );
   }
 
   const { user, plan, subscription } = account;
@@ -212,7 +237,6 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
-      <a href="/api/pay/restore" data-shipsite-restore-purchase style={look.item}>Restore purchase</a>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
