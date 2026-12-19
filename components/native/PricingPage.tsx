@@ -22,26 +22,6 @@ function CheckoutLink({ plan, label, className }: { plan: string; label: string;
   );
 }
 
-type Proof = { results: number | null };
-
-function useWeekResults(): Proof {
-  const [results, setResults] = useState<number | null>(null);
-  useEffect(() => {
-    let live = true;
-    fetch("/api/conversion-proof", { headers: { accept: "application/json" } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((body) => {
-        if (!live || !body) return;
-        const block = body.blocks?.results;
-        const count = Number.isInteger(block?.count) ? block.count : body.results;
-        if (Number.isInteger(count) && count >= 0) setResults(count);
-      })
-      .catch(() => {});
-    return () => { live = false; };
-  }, []);
-  return { results };
-}
-
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
   plus: "Thirty conversions a month, files up to 2 GB, with a batch of up to 10 files.",
@@ -74,7 +54,6 @@ function priceLine(id: PlanId, period: "month" | "year") {
 }
 
 export default function PricingPage({ content }: NativeRouteProps) {
-  const proof = useWeekResults();
   const [period, setPeriod] = useState<"month" | "year">("year");
   useEffect(() => { track("price_view", { page: "/pricing/" }); }, []);
 
@@ -88,17 +67,24 @@ export default function PricingPage({ content }: NativeRouteProps) {
           <p className="page-updated">
             Last updated <time dateTime="2026-12-13">13 December 2026</time>
           </p>
-          <section className="proof-wrap" aria-labelledby="week-results-heading" data-week-results={proof.results === null ? "pending" : String(proof.results)}>
-            <h2 id="week-results-heading">This week on Vidshift</h2>
-            {proof.results === null ? (
-              <p className="proof-pending">Checking the last 7 days…</p>
-            ) : (
-              <p className="proof-count">
-                <strong>{proof.results}</strong>
-                <span> {proof.results === 1 ? "file" : "files"} converted in the last 7 days. This is the count stored by the converter, not an estimate.</span>
-              </p>
-            )}
-            <p className="proof-note">No reviews are shown until someone who converted opts in to share one. Nothing here is invented.</p>
+          <section className="proof-wrap sample-offer" aria-labelledby="site-sample-heading">
+            <h2 id="site-sample-heading">Site sample, not a customer result</h2>
+            <p>
+              The named sample is the Big Buck Bunny trailer by Blender Foundation, CC-BY 3.0.
+            </p>
+            <p>
+              Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. The 7-Day Pass is $2.49 once, does not renew, skips that wait, allows files up to 2 GB, and 10 conversions in 7 days.
+            </p>
+            <a
+              className="tier-cta"
+              href="/api/pay/checkout?plan=week-pass"
+              data-shipsite-cta
+              data-shipsite-paywall
+              data-moment="result"
+              data-offer="week-pass"
+            >
+              Get 7-Day Pass — $2.49 once
+            </a>
           </section>
 
           <nav className="exported-checkouts" aria-label="Paid plan checkout" hidden inert>
@@ -139,12 +125,11 @@ export default function PricingPage({ content }: NativeRouteProps) {
                 return periods.map((cardPeriod) => {
                   const shown = cardPeriod === "year" ? ANNUAL_OF[id]! : id;
                   const line = priceLine(id, cardPeriod);
-                  const recommended = id === "pro";
                   const hidden = cardPeriod !== period;
                   return (
                     <article
                       key={shown}
-                      className={`tier-card${recommended ? " is-recommended" : ""}`}
+                      className="tier-card"
                       data-plan={shown}
                       data-shipsite-plan={shown}
                       data-billing={cardPeriod}
@@ -152,7 +137,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       role="listitem"
                     >
                       <h2>{p.name}</h2>
-                      {recommended ? <span className="tier-flag">Most picked</span> : null}
                       <p className="price-line">
                         <strong>{line.amount}</strong>
                         <span className="price-term">{line.note}</span>

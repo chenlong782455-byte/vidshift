@@ -207,60 +207,11 @@ a { color: var(--secondary); }
 .phone-menu a[data-shipsite-billing-portal]:hover,
 .billing-manage a:hover { color: var(--accent); }
 .nav .links a.header-cta,
-.nav .links a.nav-keep,
-.nav .links a.header-cta:link,
-.nav .links a.header-cta:visited,
-.nav .links a.nav-keep:link,
-.nav .links a.nav-keep:visited,
-.nav .links a.header-cta .header-cta-label,
-.nav .links a.nav-keep .header-cta-label {
-  background-color: #e6c229 !important;
-  background-image: none !important;
-  color: #1a1208 !important;
-  -webkit-text-fill-color: #1a1208 !important;
-  forced-color-adjust: none;
+.nav .links a.nav-keep {
   font-weight: 700;
   border-radius: var(--radius); padding: 10px 18px; min-height: 44px;
   display: inline-flex; align-items: center; text-decoration: none;
   white-space: normal; flex: 0 1 auto; max-width: 100%; overflow: visible; min-width: 0; text-align: center; line-height: 1.2;
-}
-.nav .links a.header-cta:hover,
-.nav .links a.header-cta:focus,
-.nav .links a.header-cta:active,
-.nav .links a.header-cta[aria-current="page"],
-.nav .links a.nav-keep:hover,
-.nav .links a.nav-keep:focus,
-.nav .links a.nav-keep:active,
-.nav .links a.nav-keep[aria-current="page"],
-.nav .links a.header-cta .header-cta-label,
-.nav .links a.nav-keep .header-cta-label {
-  color: #1a1208 !important;
-  background: #e6c229 !important;
-  -webkit-text-fill-color: #1a1208 !important;
-  filter: none;
-}
-/* Dark scheme must not inherit cream ink onto the yellow CTA. */
-@media (prefers-color-scheme: dark) {
-  .nav .links a.header-cta,
-  .nav .links a.nav-keep,
-  .nav .links a.header-cta:link,
-  .nav .links a.header-cta:visited,
-  .nav .links a.header-cta:hover,
-  .nav .links a.header-cta:focus,
-  .nav .links a.header-cta:active,
-  .nav .links a.header-cta[aria-current="page"],
-  .nav .links a.nav-keep:link,
-  .nav .links a.nav-keep:visited,
-  .nav .links a.nav-keep:hover,
-  .nav .links a.nav-keep:focus,
-  .nav .links a.nav-keep:active,
-  .nav .links a.nav-keep[aria-current="page"],
-  .nav .links a.header-cta .header-cta-label,
-  .nav .links a.nav-keep .header-cta-label {
-    color: #1a1208 !important;
-    background-color: #e6c229 !important;
-    -webkit-text-fill-color: #1a1208 !important;
-  }
 }
 .nav .links a:not(.header-cta):not(.nav-keep):hover { color: var(--text); }
 .nav .links a:not(.header-cta):not(.nav-keep)[aria-current="page"] { color: var(--text); }
@@ -972,26 +923,33 @@ main ol, main ul {
 .bench { max-width: 760px; margin: 0 auto 28px; }
 .tool-title, .gate-title { color: var(--text); }
 .site-header { overflow: visible; max-width: 100%; }
-.site-header .header-cta,
-.site-header .header-cta:link,
-.site-header .header-cta:visited,
-.site-header .header-cta:hover,
-.site-header .header-cta:focus,
-.site-header .header-cta:active,
-.site-header .header-cta[aria-current="page"] {
-  color: #1a1208;
-  background: #e6c229;
+/* Yellow header button paints its own ink. Dark scheme must not inherit cream. */
+a.header-cta,
+a.nav-keep,
+a.header-cta:link,
+a.header-cta:visited,
+a.header-cta:hover,
+a.header-cta:focus,
+a.header-cta:active,
+a.header-cta[aria-current="page"],
+a.nav-keep:link,
+a.nav-keep:visited,
+a.nav-keep:hover,
+a.nav-keep:focus,
+a.nav-keep:active,
+a.nav-keep[aria-current="page"] {
+  color: var(--on-accent);
+  background-color: var(--accent);
+  background-image: none;
+  -webkit-text-fill-color: var(--on-accent);
 }
-.site-header .header-cta .header-cta-label,
-.site-header .header-cta:link .header-cta-label,
-.site-header .header-cta:visited .header-cta-label,
-.site-header .header-cta:hover .header-cta-label,
-.site-header .header-cta:focus .header-cta-label,
-.site-header .header-cta:active .header-cta-label,
-.site-header .header-cta[aria-current="page"] .header-cta-label {
-  color: #1a1208;
+a.header-cta .header-cta-label,
+a.nav-keep .header-cta-label {
+  color: inherit;
+  background: transparent;
+  -webkit-text-fill-color: currentColor;
 }
-.site-header .links a:not(.header-cta) { color: var(--text); }
+.site-header .links a:not(.header-cta):not(.nav-keep) { color: var(--text); }
 .film-gate .drop {
   display: flex;
   flex-direction: row;

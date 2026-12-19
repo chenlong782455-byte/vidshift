@@ -24,7 +24,7 @@
     {
       "id": "limits",
       "title": "Free and paid limits",
-      "body": "Free covers one file up to 200 MB, converted in this browser, with a wait while it runs. Regular and Studio skip that wait, take a larger file, and convert a batch in this browser. Figures are on the [pricing page](/pricing/).",
+      "body": "Free covers one file up to 500 MB, 5 conversions a month, converted in this browser, with a wait while it runs. Plus takes files up to 2 GB, 30 conversions a month, and a batch of up to 10, and skips that wait. Pro takes files up to 4 GB, 100 conversions a month, and skips that wait. Figures are on the [pricing page](/pricing/).",
       "table": {
         "caption": "What each plan allows",
         "columns": [
@@ -37,25 +37,25 @@
           {
             "cells": [
               "Free",
-              "200 MB",
-              "One file",
+              "500 MB",
+              "One file, 5 a month",
               "This browser, with a wait"
             ]
           },
           {
             "cells": [
-              "Regular",
-              "1 GB",
-              "Up to 10 files",
-              "This browser, first in line"
+              "Plus",
+              "2 GB",
+              "Up to 10 files, 30 a month",
+              "This browser, skip the wait"
             ]
           },
           {
             "cells": [
-              "Studio",
-              "2 GB",
-              "Up to 30 files",
-              "This browser, first in line"
+              "Pro",
+              "4 GB",
+              "Up to 10 files, 100 a month",
+              "This browser, skip the wait"
             ]
           }
         ]
