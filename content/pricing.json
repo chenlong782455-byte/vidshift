@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the plan that matches how many videos you convert and how large they are. Switch the billing view for the yearly price.",
+      "body": "Pick the plan that matches how many videos you convert and how large they are. The cards below are the prices.",
       "items": [
         {
           "title": "Free",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Plus",
-          "body": "No waiting on your device: 30 conversions a month, files up to 2 GB, and batch conversion of up to 10 files, ahead of the free queue. $5.49 a month. Yearly is $46.08 for the year, which is $3.84 a month against the regular monthly price (save 30%). There is no cheaper introductory year."
+          "body": "No waiting on your device: files up to 2 GB, ahead of the free queue. $5.49 a month. The monthly count, the batch size, and the yearly total are on the Plus card."
         },
         {
           "title": "Pro",
-          "body": "The heavier-week plan. $9.99 a month. Yearly is $79.99 for the year, which is $6.67 a month against the regular monthly price (save 33%). There is no cheaper introductory year. File size and the monthly conversion count are in the comparison table only."
+          "body": "The heavier-week plan. $9.99 a month. The yearly total is on the Pro card. File size and the monthly conversion count are in the comparison table only."
         },
         {
           "title": "7-Day Pass",
@@ -167,7 +167,7 @@
     },
     {
       "question": "What does the yearly plan charge?",
-      "answer": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Those yearly amounts are the actual first year, not a cheaper introductory year. The saving versus the regular monthly price is labeled on each yearly plan. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+      "answer": "Each yearly plan shows its billed year and the share saved beside the monthly equivalent. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
     }
   ],
   "schema": {
@@ -223,7 +223,7 @@
             "name": "What does the yearly plan charge?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Plus yearly is billed $46.08 once a year. Pro yearly is billed $79.99 once a year. Those yearly amounts are the actual first year, not a cheaper introductory year. The saving versus the regular monthly price is labeled on each yearly plan. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
+              "text": "Each yearly plan shows its billed year and the share saved beside the monthly equivalent. Each renews yearly until you cancel, and both keep the same monthly conversion count as their monthly plan."
             }
           }
         ]

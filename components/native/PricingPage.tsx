@@ -44,7 +44,7 @@ function useWeekResults(): Proof {
 
 const BLURBS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
-  plus: "Thirty conversions a month, files up to 2 GB, up to 10 in a batch.",
+  plus: "Thirty conversions a month, files up to 2 GB, with a batch of up to 10 files.",
   pro: "The heavier-week plan. File size and monthly allowance are in the plan table.",
   "week-pass": "Ten conversions and files up to 2 GB, for one busy week.",
 };
@@ -63,9 +63,10 @@ function priceLine(id: PlanId, period: "month" | "year") {
     const annual = PLANS[annualId];
     const perMonth = Math.round(annual.priceCents / 12);
     const saved = monthly.priceCents * 12 - annual.priceCents;
+    const share = monthly.priceCents > 0 ? Math.round((saved / (monthly.priceCents * 12)) * 100) : 0;
     return {
       amount: money(perMonth),
-      note: "/mo",
+      note: share > 0 ? `/mo (save ${share}%)` : "/mo",
       billed: `Billed ${money(annual.priceCents)} a year.`,
     };
   }
@@ -162,9 +163,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
                       </p>
                       <p className="tier-blurb">{BLURBS[id]}</p>
                       <ul className="tier-list">
-                        <li>
-                          <strong>{p.batchFiles}</strong> video{p.batchFiles === 1 ? "" : "s"} per queue
-                        </li>
                         <li>
                           Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
                         </li>

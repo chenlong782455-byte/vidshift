@@ -1,8 +1,8 @@
 {
   "title": "Vidshift: mov to mp4 iphone, free, no upload",
-  "description": "Convert iPhone MOV to MP4 in your browser. How to convert MOV to MP4 on iPhone: choose the clip, wait, play the MP4, and keep the original. No upload.",
+  "description": "Convert an iPhone MOV to MP4 in this browser. The original clip stays on the device.",
   "h1": "mov to mp4 iphone",
-  "heroText": "How to convert MOV to MP4 on iPhone: choose the clip in this page, wait for the MP4, play it, and keep the original. Convert iPhone MOV to MP4 here without uploading the file.",
+  "heroText": "Choose the clip in this page and wait for the MP4.",
   "ctas": [
     {
       "label": "Convert this video",
@@ -19,12 +19,12 @@
     {
       "id": "answer-first",
       "title": "Answer first: convert the iPhone MOV here",
-      "body": "How to convert MOV to MP4 on iPhone starts on this page, not in the Photos app. Choose the clip, wait while this browser writes an MP4, then play the result. Convert iPhone MOV to MP4 here and the original stays on the phone. The file is not uploaded."
+      "body": "Start on this page, not in the Photos app. Photos cannot write the MP4 this page writes."
     },
     {
       "id": "on-the-phone",
-      "title": "On the phone: choose, wait, play, keep the original",
-      "body": "On the phone, how to convert MOV to MP4 on iPhone is four actions in this page. Open the converter, choose the MOV from Files or Photos, wait for the bar to finish, then play the MP4 and keep the original. Convert iPhone MOV to MP4 without sending the clip off the device.",
+      "title": "On the phone",
+      "body": "On the phone, open the converter and choose the MOV from Files or Photos. Wait for the bar to finish. The clip stays on the device.",
       "steps": [
         {
           "title": "Choose the MOV",
@@ -35,8 +35,8 @@
           "body": "The page names the stage and fills one bar. You can leave the tab open until the MP4 is written."
         },
         {
-          "title": "Play",
-          "body": "Play the MP4 in the player on this page before you send it."
+          "title": "Confirm",
+          "body": "Confirm the picture moves in the player on this page."
         },
         {
           "title": "Keep the original",
@@ -47,17 +47,17 @@
     {
       "id": "check-sample",
       "title": "Check with the sample clip, then your file",
-      "body": "Before you trust a long iPhone clip, run the sample. Convert iPhone MOV to MP4 the same way on the sample, play that MP4, then choose your own file. How to convert MOV to MP4 on iPhone is the same path for both."
+      "body": "Before you trust a long iPhone clip, run the sample, play that MP4, then choose your own file. Both use the same path."
     },
     {
       "id": "will-not-fix",
       "title": "What this page will not fix",
-      "body": "This page will not repair a corrupt clip, raise a blurry picture, or change a video that is not a MOV, MKV, AVI, or WebM. How to convert MOV to MP4 on iPhone here means a new playable wrapper. Convert iPhone MOV to MP4, play it, and keep the original. It does not edit the picture."
+      "body": "This page will not repair a corrupt clip, raise a blurry picture, or change a video that is not a MOV, MKV, AVI, or WebM. The job here is a new playable wrapper. It does not edit the picture."
     },
     {
       "id": "why-mp4",
       "title": "Why the player says no",
-      "body": "Players care about the container, the wrapper around the picture and sound, more than about the filename. The [FFmpeg formats documentation](https://ffmpeg.org/ffmpeg-formats.html) groups MOV and MP4 as one mov/mp4 muxer and demuxer family, while Matroska and AVI are separate format sections, and a phone player often accepts only MP4.",
+      "body": "Players care about the container, the wrapper around the picture and sound, more than about the filename. A phone player often accepts only MP4.",
       "items": [
         {
           "title": "The name is not the format",
@@ -69,7 +69,7 @@
         },
         {
           "title": "One result, wide playback",
-          "body": "MP4 is the wrapper most phone players open. Play the file on this device before you send it on."
+          "body": "The result this page writes is the wrapper most phone players open."
         }
       ]
     },
@@ -87,19 +87,19 @@
           "body": "Conversion happens in this browser. A free conversion waits its turn; a [paid plan](/pricing/) moves the same file ahead of that queue."
         },
         {
-          "title": "Play it before you send it",
-          "body": "Open the MP4 in the player on this device. Picture and sound both moving means the file is ready to share."
+          "title": "Check the result",
+          "body": "Picture and sound both moving means the new file is ready to share."
         },
         {
-          "title": "Send the MP4, keep the original",
-          "body": "Share the new file. The video you brought is untouched, so you can convert it again later."
+          "title": "Send the new MP4",
+          "body": "Share the new file. You can run the same source again later if you need another copy."
         }
       ]
     },
     {
       "id": "which-files",
       "title": "Which videos belong here",
-      "body": "Each row is a container this page reads, with the place that kind of file usually comes from. The [FFmpeg formats documentation](https://ffmpeg.org/ffmpeg-formats.html) groups MOV and MP4 as one mov/mp4 muxer and demuxer family, while Matroska and AVI are separate formats it can read.",
+      "body": "Each row is a container this page reads, with the place that kind of file usually comes from.",
       "table": {
         "caption": "Containers this page converts",
         "columns": [
@@ -190,7 +190,7 @@
     {
       "id": "why-it-fails",
       "title": "Files this page will not convert",
-      "body": "Two kinds of file stop before an MP4 exists: store-locked video and incomplete downloads. None of them is fixed by trying the same file twice.",
+      "body": "Two kinds of file stop before an MP4 exists: store-locked video and incomplete downloads. A second attempt on the same broken file does not change the result.",
       "items": [
         {
           "title": "Store-locked video",
@@ -221,7 +221,7 @@
   "faq": [
     {
       "question": "Does converting change the picture quality?",
-      "answer": "The converter writes a new MP4 so the file can play. It adds no watermark. Play the result on this device before you send it."
+      "answer": "The converter writes a new MP4 so the file can play. It adds no watermark."
     },
     {
       "question": "Can I convert several videos together?",
@@ -283,7 +283,7 @@
             "name": "Does converting change the picture quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The converter writes a new MP4 so the file can play. It adds no watermark. Play the result on this device before you send it."
+              "text": "The converter writes a new MP4 so the file can play. It adds no watermark."
             }
           },
           {

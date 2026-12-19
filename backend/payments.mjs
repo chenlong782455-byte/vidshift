@@ -124,18 +124,24 @@ async function grant(env, userSub, tier, customerId, subscriptionId, email) {
 // Match the signed-in Google email to a paid checkout, never a return URL.
 // The paid email is the one Stripe recorded on the customer or the session.
 async function restoreByVerifiedEmail(env, email) {
-  if (!stripeKey(env) || !email) return null;
-  const customers = await stripe(env, `/customers?email=${encodeURIComponent(email)}&limit=10`);
-  const list = customers.data?.data || [];
-  for (const customer of list) {
-    const subs = await stripe(env, `/subscriptions?customer=${customer.id}&status=active&limit=5`);
+  if (!email || !stripeKey(env)) return null;
+  const found = await stripe(env, `/customers?email=${encodeURIComponent(email)}&limit=10`);
+  const customers = found.data?.data || [];
+  for (const customer of customers) {
+    const paidEmail = String(customer.email || "").trim().toLowerCase();
+    if (paidEmail !== email) continue;
+    const subs = await stripe(env, "/subscriptions", {
+      query: { customer: customer.id, status: "active", limit: "5" },
+    });
     for (const sub of subs.data?.data || []) {
-      const tier = tierFromMeta(sub.metadata) || tierFromMeta(sub.items?.data?.[0]?.price?.metadata);
+      const tier = tierFromMeta(sub.metadata);
       if (tier) return { tier, customerId: customer.id, subscriptionId: sub.id };
     }
-    const sessions = await stripe(env, `/checkout/sessions?customer=${customer.id}&limit=10`);
+    const sessions = await stripe(env, "/checkout/sessions", {
+      query: { customer: customer.id, limit: "10" },
+    });
     for (const session of sessions.data?.data || []) {
-      if (session.payment_status !== "paid") continue;
+      if (session.payment_status !== "paid" && session.status !== "complete") continue;
       const tier = tierFromMeta(session.metadata);
       if (tier) return { tier, customerId: customer.id, subscriptionId: session.subscription || null };
     }
@@ -143,9 +149,6 @@ async function restoreByVerifiedEmail(env, email) {
   return null;
 }
 
-// Fixture-only restore. Never a live charge and never a return URL.
-// The fixture names a verified paid email and a plan; the signed-in Google
-// email must match it, or nothing is granted.
 async function restoreFromFixture(env, email) {
   const raw = env.PAY_RESTORE_FIXTURE || "";
   if (!raw || !email) return null;
@@ -175,6 +178,9 @@ export async function handlePay(request, env) {
     return json({
       keysBound: Boolean(key),
       mode: live ? "live" : "test",
+      ready: Boolean(key),
+      guestCheckout: Boolean(key),
+      publicSalesAllowed: Boolean(key),
       project: projectId(env),
       products: [...PAID_TIERS],
     });

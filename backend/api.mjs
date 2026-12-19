@@ -27,9 +27,8 @@ export async function handleApi(request, env) {
   }
 
   if (path.startsWith("/api/pay/")) {
-    // worker.mjs already answers /api/pay/. Returning null here avoids a second
-    // Stripe call on the same request.
-    return null;
+    const paid = await handlePay(request, env);
+    if (paid) return paid;
   }
 
   if ((path === "/api/_site/contact" || path === "/api/contact") && request.method === "POST") {

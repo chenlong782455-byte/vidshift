@@ -58,6 +58,11 @@ export default function HomePage({ content }: NativeRouteProps) {
               </dl>
             </section>
           ) : null}
+          <section className="closing-cta">
+            <p>
+              Ready to convert? <a href="#converter">Choose a video first</a>
+            </p>
+          </section>
           <p className="page-updated">
             Last updated <time dateTime="2026-12-13">2026-12-13</time>
           </p>
