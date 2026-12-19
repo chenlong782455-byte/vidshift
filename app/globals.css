@@ -388,6 +388,12 @@ a.btn-dl {
 .page h1 {  font-size: 52px; line-height: 1.1; letter-spacing: -0.01em;
   max-width: 20ch; padding-top: 44px; margin: 0; text-wrap: balance;
 }
+/* A page-level gate title is text-centred. Centre the box too, or the
+   20ch measure sits left of the page. A title inside .bench stays left. */
+.page > .gate-title {
+  margin-inline: auto;
+  text-align: center;
+}
 .page h1.tool-title {
   font-size: 28px; line-height: 1.2; max-width: 36ch; padding-top: 20px;
 }
@@ -510,6 +516,12 @@ a.btn-dl {
 .film-gate .only-empty,
 .film-gate .only-working,
 .film-gate .only-success { display: grid; gap: 12px; }
+/* The empty-state promise is a short line. Centre its box in the gate
+   so the line does not sit left of the result slot. Errors stay left. */
+.film-gate .only-empty > .hint {
+  margin-inline: auto;
+  text-align: center;
+}
 .film-gate .result { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .film-gate .preview-media { width: 100%; border-radius: var(--radius); background: #000; max-height: 280px; }
 .film-gate .bar span { display: block; height: 100%; background: var(--accent); }

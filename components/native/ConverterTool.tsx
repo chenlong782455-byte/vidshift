@@ -550,7 +550,9 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             {error} <button className="link-clear" type="button" onClick={reset}>{t.toolRetry}</button>
           </p>
         ) : (
-          <p className="hint">{t.toolOutputPromise}</p>
+          <div className="only-empty">
+            <p className="hint">{t.toolOutputPromise}</p>
+          </div>
         )}
       </div>
 

@@ -93,8 +93,10 @@ main > .about-hero {
 
 .about-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  /* Same tracks and gap as .about-hero-grid, so column 2 starts on the
+     same vertical line as the hero's second column. */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
   margin-top: 8px;
 }
 
