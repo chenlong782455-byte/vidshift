@@ -178,9 +178,7 @@ function GuestAccess({ here, words, layout, className }: { here: string; words: 
 export function AccountArea(props: AccountAreaProps) {
   const account = useAccount();
   const words = { ...ENGLISH, ...props.labels };
-  if (account.status === "loading") {
-    return <GuestAccess here="/" words={words} layout={props.layout ?? "menu"} className={props.className} />;
-  }
+  if (account.status === "loading") return null;
   return <AccountAreaView account={account} {...props} />;
 }
 

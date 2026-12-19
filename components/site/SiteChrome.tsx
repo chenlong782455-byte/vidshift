@@ -59,15 +59,6 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
-            <a href="/api/pay/portal" data-shipsite-billing-portal>
-              Manage billing
-            </a>
-            <a href="/api/auth/google/start" data-shipsite-google-login="header">
-              Sign in
-            </a>
-            <a href="/api/pay/restore" data-shipsite-restore-purchase="">
-              Restore purchase
-            </a>
             <AccountArea />
             <a
               className="header-cta nav-keep"
@@ -102,15 +93,6 @@ export function SiteHeader({
         <Link className="phone-menu-cta" href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
-        <a href="/api/pay/portal" data-shipsite-billing-portal onClick={() => setOpen(false)}>
-          Manage billing
-        </a>
-        <a href="/api/auth/google/start" data-shipsite-google-login="menu" onClick={() => setOpen(false)}>
-          Sign in
-        </a>
-        <a href="/api/pay/restore" data-shipsite-restore-purchase="" onClick={() => setOpen(false)}>
-          Restore purchase
-        </a>
         <AccountArea layout="list" />
 
         </div>
