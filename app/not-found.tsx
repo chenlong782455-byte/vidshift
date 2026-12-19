@@ -89,6 +89,7 @@ export default function NotFound() {
         {/* The 404 wears the site's chrome: the kit's header and footer with the site's brand, nav and footer
             groups, painted by app/frame.css and the site's app/globals.css (Key Finder, 2026-12-11: a bare
             <header> and an unstyled list). The site may render its own SiteHeader and SiteFooter here instead. */}
+        <a className="skip-link" href="#main">Skip to content</a>
         <Header
           brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={28} height={28} /> : null} />}
           menuLabel={copy.menu}

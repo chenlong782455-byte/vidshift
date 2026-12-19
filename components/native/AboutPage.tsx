@@ -17,6 +17,9 @@ export default function AboutPage({ content }: NativeRouteProps) {
               <p className="about-kicker">Independent converter</p>
               <h1>{content.h1}</h1>
               <CopyProse text={content.heroText} className="lede" />
+              <p className="about-updated">
+                Last updated <time dateTime="2026-12-16">16 December 2026</time>
+              </p>
               <p className="about-actions">
                 <a className="about-btn" href="/#converter">Open the converter</a>
                 <a className="about-link" href="/contact/">Write to the owner</a>

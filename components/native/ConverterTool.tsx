@@ -516,7 +516,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             workaround={t.paywallResultWorkaround}
           />
           <details className="more-options" open={moreOpen} onToggle={(event) => setMoreOpen((event.target as HTMLDetailsElement).open)}>
-            <summary>More options</summary>
+            <summary>Review and start over</summary>
             {reviewSent ? (
               <p className="review-thanks" role="status">Counted. Thanks — only the fact that you agreed is stored, not your name or the video.</p>
             ) : (
@@ -555,10 +555,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       </div>
 
       {phase === "done" && (
-        <details className="more-options">
-          <summary>More options</summary>
-          <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
-        </details>
+        <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
       )}
     </section>
     </PaywallMoments>

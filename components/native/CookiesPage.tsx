@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CopyProse } from "@/components/CopyProse";
+import { PageFaq, SectionBlocks } from "@/components/native/CopyBlocks";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 export default function CookiesPage({ content }: NativeRouteProps) {
@@ -19,12 +20,8 @@ export default function CookiesPage({ content }: NativeRouteProps) {
             ) : null}
           </header>
           <div className="prose-stack">
-            {content.sections.map((s) => (
-              <section key={s.id} id={s.id} className="copy-section">
-                <h2>{s.title}</h2>
-                <CopyProse text={s.body} />
-              </section>
-            ))}
+            <SectionBlocks sections={content.sections} />
+            <PageFaq items={content.faq} />
           </div>
         </div>
       </main>

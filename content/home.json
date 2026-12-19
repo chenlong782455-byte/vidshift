@@ -20,12 +20,179 @@
       "id": "converter",
       "title": "What you get back",
       "body": "A file the player on this phone or computer opens, with the same picture and sound you brought, and no watermark. The original stays where it is, and the first conversion needs no account. Limits and prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "limits",
+      "title": "Free and paid limits",
+      "body": "Free covers one file up to 200 MB, converted in this browser, with a wait while it runs. Regular and Studio skip that wait, take a larger file, and convert a batch in this browser. Figures are on the [pricing page](/pricing/).",
+      "table": {
+        "caption": "What each plan allows",
+        "columns": [
+          "Plan",
+          "File size",
+          "Batch",
+          "Where it converts"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "200 MB",
+              "One file",
+              "This browser, with a wait"
+            ]
+          },
+          {
+            "cells": [
+              "Regular",
+              "1 GB",
+              "Up to 10 files",
+              "This browser, first in line"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "2 GB",
+              "Up to 30 files",
+              "This browser, first in line"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "formats",
+      "title": "Files this MP4 converter reads",
+      "body": "Four containers come in. One container goes out. The [container formats guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) names MP4, AVI, and WebM as separate wrappers around the picture and sound.",
+      "table": {
+        "caption": "Accepted input and the result",
+        "columns": [
+          "You bring",
+          "Common source",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MOV",
+              "A phone or camera recording",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mov",
+            "evidenceRefs": [
+              "ev_449"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+          },
+          {
+            "cells": [
+              "MKV",
+              "A downloaded film file",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mkv",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "AVI",
+              "An older Windows recording",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-avi",
+            "evidenceRefs": [
+              "ev_450"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://ffmpeg.org/ffmpeg-formats.html"
+          },
+          {
+            "cells": [
+              "WebM",
+              "A browser or web download",
+              "MP4"
+            ],
+            "status": "working",
+            "recordKey": "fmt-webm",
+            "evidenceRefs": [
+              "ev_449"
+            ],
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "batch",
+      "title": "Several files at once",
+      "body": "Batch conversion is a paid feature. One signed-in conversion can take up to 10 files, each inside that plan's size limit, and each comes back as its own MP4.",
+      "items": [
+        {
+          "title": "Free stays one file",
+          "body": "The free converter takes a single video. A second file waits until the first MP4 is ready."
+        },
+        {
+          "title": "Paid takes a stack",
+          "body": "Regular and Studio accept up to 10 files in one go, converted in this browser ahead of the free queue."
+        }
+      ]
+    },
+    {
+      "id": "when-it-fails",
+      "title": "When a file will not convert",
+      "body": "Most failures are the file, not the page. These are the ones worth checking before you try again.",
+      "items": [
+        {
+          "title": "Copy-protected video",
+          "body": "A file locked by the store or app that made it cannot be read here, and it is not unlocked."
+        },
+        {
+          "title": "A damaged download",
+          "body": "If the original will not play on this device, the converter has nothing complete to read."
+        },
+        {
+          "title": "Over the size for this plan",
+          "body": "A file past the limit for the plan you are on is refused before conversion starts."
+        }
+      ]
+    },
+    {
+      "id": "try-again",
+      "title": "Convert the next file",
+      "body": "The converter is at the top of this page."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account for the first conversion?",
-      "answer": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want."
+      "question": "Does the MP4 play on a phone and on a computer?",
+      "answer": "The result uses the MP4 container with H.264 picture and AAC sound, the combination MDN lists as the safe choice for broad playback. Open it in the player already on the device. A player that refuses every MP4 will refuse this one too."
+    },
+    {
+      "question": "Is the sound kept?",
+      "answer": "Yes, when the original has an audio track the converter can read. A silent video stays silent. Extra audio tracks beyond the first are not copied."
+    },
+    {
+      "question": "Will this remove a watermark that is already in the video?",
+      "answer": "No. Vidshift adds no watermark of its own, and it does not paint over, crop, or erase a mark that was already in the picture."
+    },
+    {
+      "question": "Can I use this on a phone?",
+      "answer": "Yes, in a current mobile browser. A long or large file is heavy work for a phone, so a desktop browser finishes the same file with less strain."
+    },
+    {
+      "question": "Do you keep my video?",
+      "answer": "No. The file is read in this browser for the conversion and is not stored by Vidshift. Close the tab and nothing of the video remains on our side."
     }
   ],
   "schema": {
@@ -76,10 +243,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need an account for the first conversion?",
+            "name": "Does the MP4 play on a phone and on a computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The first conversion is free and needs no account. Sign in only when a paid plan is what you want."
+              "text": "The result uses the MP4 container with H.264 picture and AAC sound, the combination MDN lists as the safe choice for broad playback. Open it in the player already on the device. A player that refuses every MP4 will refuse this one too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the sound kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when the original has an audio track the converter can read. A silent video stays silent. Extra audio tracks beyond the first are not copied."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will this remove a watermark that is already in the video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Vidshift adds no watermark of its own, and it does not paint over, crop, or erase a mark that was already in the picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in a current mobile browser. A long or large file is heavy work for a phone, so a desktop browser finishes the same file with less strain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep my video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is read in this browser for the conversion and is not stored by Vidshift. Close the tab and nothing of the video remains on our side."
             }
           }
         ]

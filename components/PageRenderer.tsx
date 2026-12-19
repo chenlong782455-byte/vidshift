@@ -424,8 +424,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
-        <a className="skip-link" href="#main">Skip to content</a>
+            code (owner 2026-11-20); QA measures each outcome. The skip link
+            lives once, in the page chrome (SiteHeader), so it is not painted twice. */}
         {route.path === "/" || route.path === "/pricing/" ? <ExportedCheckouts /> : null}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>

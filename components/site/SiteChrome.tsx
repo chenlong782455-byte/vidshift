@@ -27,6 +27,7 @@ export function SiteHeader({
   const path = currentPath ?? pathname;
   return (
     <>
+    <a className="skip-link" href="#main">Skip to content</a>
     <FunnelTag />
     <header className="site-header">
       <div className="chrome-inner">
