@@ -1,6 +1,6 @@
 {
-  "title": "Vidshift is not vidshift.io — free MP4 converter",
-  "description": "Searching vidshift? This independent site converts MOV, MKV, AVI, or WebM to MP4 in your browser. Not vidshift.io. No upload.",
+  "title": "Vidshift: free MP4 converter in your browser",
+  "description": "Convert MOV, MKV, AVI, or WebM to MP4 on your device. This site is not vidshift.io. Nothing is uploaded.",
   "brandName": "Vidshift",
   "domain": "cliptomp4.app",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vidshift is not vidshift.io — free MP4 converter",
-      "description": "Searching vidshift? This independent site converts MOV, MKV, AVI, or WebM to MP4 in your browser. Not vidshift.io. No upload.",
+      "title": "Vidshift: free MP4 converter in your browser",
+      "description": "Convert MOV, MKV, AVI, or WebM to MP4 on your device. This site is not vidshift.io. Nothing is uploaded.",
       "index": true,
       "canonical": "/",
       "navLabel": "Convert",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:927fa905eb66d21e910cf3c330df49468c09f5ff0ad410f1e1ad39d22eb55fbb",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/pricing/",
