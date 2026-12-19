@@ -51,7 +51,8 @@ function fmtTime(s: number) {
   return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 }
 
-export function ConverterTool({ t }: { t: UiStrings }) {
+export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string }) {
+  const hint = pageHint === undefined ? t.toolHint : pageHint;
   const [files, setFiles] = useState<File[]>([]);
   const [phase, setPhase] = useState<Phase>("empty");
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
@@ -408,7 +409,7 @@ export function ConverterTool({ t }: { t: UiStrings }) {
               “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
             </p>
           </div>
-          <p className="hint">{t.toolHint}</p>
+          {pageHint !== "" ? <p className="hint">{pageHint ?? t.toolHint}</p> : null}
         </div>
       )}
 

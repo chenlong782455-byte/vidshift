@@ -52,28 +52,23 @@ export function SiteHeader({
             <span>Vidshift</span>
           </Link>
           <div className="links">
-            {(config.nav ?? []).map((item) => (
+            {(config.nav ?? [])
+              .filter((item) => item.href !== "/convert-video-to-mp4/")
+              .map((item) => (
               <Link key={item.href} href={item.href} aria-current={current(path, item.href)}>
                 {item.label}
               </Link>
             ))}
-            <a href="/api/pay/portal" data-shipsite-billing-portal>
+            <AccountArea />
+            <a className="nav-billing" href="/api/pay/portal" data-shipsite-billing-portal>
               Manage billing
             </a>
-            <a href="/api/auth/google/start" data-shipsite-google-login="header">
-              Sign in
-            </a>
-            <a href="/api/pay/restore" data-shipsite-restore-purchase="">
-              Restore purchase
-            </a>
-            <AccountArea />
             <a
               className="header-cta nav-keep"
               href="/convert-video-to-mp4/"
               aria-current={current(path, "/convert-video-to-mp4/")}
-              style={{ color: "#1a1208", backgroundColor: "#e6c229", WebkitTextFillColor: "#1a1208", forcedColorAdjust: "none" }}
             >
-              Convert now
+              <span className="header-cta-label">Convert now</span>
             </a>
           </div>
           <button
@@ -86,7 +81,9 @@ export function SiteHeader({
           </button>
         </nav>
         <div className="phone-menu" id="site-menu" hidden={!open}>
-        {(config.nav ?? []).map((item) => (
+        {(config.nav ?? [])
+          .filter((item) => item.href !== "/convert-video-to-mp4/")
+          .map((item) => (
           <Link
             key={item.href}
             href={item.href}
@@ -96,17 +93,11 @@ export function SiteHeader({
             {item.label}
           </Link>
         ))}
-        <Link href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
+        <Link className="phone-menu-cta" href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
         <a href="/api/pay/portal" data-shipsite-billing-portal onClick={() => setOpen(false)}>
           Manage billing
-        </a>
-        <a href="/api/auth/google/start" data-shipsite-google-login="menu" onClick={() => setOpen(false)}>
-          Sign in
-        </a>
-        <a href="/api/pay/restore" data-shipsite-restore-purchase="" onClick={() => setOpen(false)}>
-          Restore purchase
         </a>
         <AccountArea layout="list" />
 

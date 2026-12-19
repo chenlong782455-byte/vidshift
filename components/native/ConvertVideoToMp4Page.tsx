@@ -15,8 +15,9 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
       <main id="main">
         <div className="page">
           <h1 className="gate-title">{content.h1}</h1>
+          <p className="hint tool-page-hint">Convert in this browser: turn the MOV into a playable MP4. The file is not uploaded.</p>
           <section id="converter" className="bench" data-tool data-tool-output aria-label="MOV to MP4 converter">
-            <ConverterTool t={t} />
+            <ConverterTool t={t} pageHint="" />
           </section>
           <CopyProse text={content.heroText} className="lede" />
           {content.sections.map((s) => (

@@ -194,6 +194,11 @@ export default function PricingPage({ content }: NativeRouteProps) {
             <p className="price-smallprint">
               Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. Cancel and refund terms sit beside each price and on the terms page.
             </p>
+            <p className="billing-manage">
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage or cancel a plan
+              </a>
+            </p>
           </section>
 
           {content.sections.map((s) => (
