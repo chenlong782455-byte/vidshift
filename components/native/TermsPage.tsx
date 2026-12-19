@@ -38,7 +38,7 @@ export default function TermsPage({ content }: NativeRouteProps) {
             <Section key={s.id} id={s.id} title={s.title}>
               {s.body ? <CopyProse text={s.body} /> : null}
               {s.items?.length ? (
-                <ul>
+                <ul className="point-list">
                   {s.items.map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}.</strong>{" "}
