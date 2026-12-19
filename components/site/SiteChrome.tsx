@@ -60,6 +60,9 @@ export function SiteHeader({
               </Link>
             ))}
             <AccountArea />
+            <a className="nav-billing" href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage billing
+            </a>
             <a
               className="header-cta nav-keep"
               href="/convert-video-to-mp4/"
@@ -93,6 +96,9 @@ export function SiteHeader({
         <Link className="phone-menu-cta" href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
+        <a href="/api/pay/portal" data-shipsite-billing-portal onClick={() => setOpen(false)}>
+          Manage billing
+        </a>
         <AccountArea layout="list" />
 
         </div>

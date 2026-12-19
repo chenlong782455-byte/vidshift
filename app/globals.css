@@ -183,6 +183,20 @@ a { color: var(--secondary); }
 .nav .links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: 12px; align-items: center; min-width: 0; flex: 1 1 auto; overflow: visible; }
 .brand-logo { width: 24px; height: 24px; display: block; }
 .nav .links a { color: var(--text-dim); text-decoration: none; font-size: 16px; padding: 8px 2px; }
+.nav .links a.nav-billing,
+.nav .links a.nav-billing:link,
+.nav .links a.nav-billing:visited,
+.phone-menu a[data-shipsite-billing-portal],
+.billing-manage a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.billing-manage { margin: 16px 0 0; }
+.nav .links a.nav-billing:hover,
+.phone-menu a[data-shipsite-billing-portal]:hover,
+.billing-manage a:hover { color: var(--accent); }
 .nav .links a.header-cta,
 .nav .links a.nav-keep,
 .nav .links a.header-cta:link,
@@ -291,6 +305,12 @@ a { color: var(--secondary); }
   .phone-menu a {
     display: block; padding: 12px 4px; color: var(--text-dim);
     text-decoration: none; font-size: 17px; border-bottom: 1px solid var(--surface-2);
+  }
+  .phone-menu a[data-shipsite-billing-portal] {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
   }
   .phone-menu a:hover, .phone-menu a[aria-current="page"] { color: var(--text); }
 }
@@ -669,6 +689,38 @@ section.below td { color: var(--text-dim); }
 .billing-btn.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .billing-btn:not(.is-on):hover { color: var(--text); border-color: var(--text-dim); }
 .price-alt { font-size: 14px; color: var(--text-dim); margin: 0; }
+.price-smallprint { color: var(--text-dim); font-size: 15px; margin: 20px 0 0; max-width: 72ch; }
+.billing-manage { margin: 16px 0 0; }
+.billing-manage a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.billing-manage a:hover, .billing-manage a:focus { border-color: var(--accent); color: var(--text); }
+.nav .links a.nav-billing {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.phone-menu a[data-shipsite-billing-portal] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
 .table-sub { display: block; font-size: 13px; color: var(--text-dim); font-weight: 400; }
 .tier-tag {
   align-self: flex-start; font-size: 13px; color: var(--accent-ink); background: var(--accent);
@@ -715,7 +767,7 @@ section.below td { color: var(--text-dim); }
   .page h1 { font-size: 36px; padding-top: 28px; }
   .contact-layout { grid-template-columns: 1fr; gap: 28px; }
   .page-hero h1 { font-size: 34px; }
-  .nav .links a:not(.header-cta):not(.nav-keep) { display: none; }
+  .nav .links a:not(.header-cta):not(.nav-keep):not(.nav-billing) { display: none; }
   .nav .links { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; overflow: visible; }
   .nav .menu-toggle { display: inline-flex; align-items: center; flex: 0 0 auto; }
   .phone-menu:not([hidden]) {
