@@ -797,7 +797,7 @@ main ol, main ul {
   line-height: 1.45;
 }
 .tier-blurb {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--ink, #eae4d6);
   font-size: 1rem;
   font-weight: 650;
