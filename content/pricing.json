@@ -31,11 +31,11 @@
         },
         {
           "title": "Pro",
-          "body": "The heavier-week plan. $9.99 a month. The yearly total is on the Pro card. File size and the monthly conversion count are in the comparison table only."
+          "body": "No waiting, even on a long file. $9.99 a month. The yearly total is on the Pro card. File size and the monthly conversion count are in the comparison table only."
         },
         {
           "title": "7-Day Pass",
-          "body": "For one busy week: 10 conversions, files up to 2 GB, and batch conversion of up to 10 files, for 7 days. $2.49 once. It does not renew."
+          "body": "Skip the wait, then it ends, with no renewal. $2.49 once. How long it lasts, the file size, and the conversion count are on its card."
         }
       ]
     },
@@ -155,7 +155,7 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+      "answer": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
     },
     {
       "question": "When does a refund apply?",
@@ -163,7 +163,7 @@
     },
     {
       "question": "Do unused conversions roll over?",
-      "answer": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. The 7-Day Pass ends with its 7 days, and unused conversions end with it."
+      "answer": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. Unused conversions on the pass end with the pass."
     },
     {
       "question": "What does the yearly plan charge?",
@@ -199,7 +199,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The 7-Day Pass ends after 7 days and has nothing to cancel."
+              "text": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
             }
           },
           {
@@ -215,7 +215,7 @@
             "name": "Do unused conversions roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. The 7-Day Pass ends with its 7 days, and unused conversions end with it."
+              "text": "No. Plus and Pro conversions reset each billing month, on the monthly plan and on the yearly plan. Unused conversions on the pass end with the pass."
             }
           },
           {

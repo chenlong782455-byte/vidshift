@@ -796,6 +796,19 @@ main ol, main ul {
   font-size: 0.82rem;
   line-height: 1.45;
 }
+.tier-blurb {
+  margin: 10px 0 0;
+  color: var(--ink, #eae4d6);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.tier-fineprint {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
 .proof-wrap {
   margin: 0 0 28px;
   padding: 16px 18px;

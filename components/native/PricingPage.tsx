@@ -22,11 +22,11 @@ function CheckoutLink({ plan, label, className }: { plan: string; label: string;
   );
 }
 
-const BLURBS: Record<string, string> = {
+const LEADS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
-  plus: "Thirty conversions a month, files up to 2 GB, with a batch of up to 10 files.",
-  pro: "The heavier-week plan. File size and monthly allowance are in the plan table.",
-  "week-pass": "Ten conversions and files up to 2 GB, for one busy week.",
+  plus: "No waiting on your own device. Start the next video without watching this one finish.",
+  pro: "No waiting, even on a long file. The cleaner, heavier result is ready when you are.",
+  "week-pass": "Skip the wait for 7 days, then it ends. Nothing renews.",
 };
 
 const REFUND =
@@ -73,7 +73,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               The named sample is the Big Buck Bunny trailer by Blender Foundation, CC-BY 3.0.
             </p>
             <p>
-              Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. The 7-Day Pass is $2.49 once, does not renew, skips that wait, allows files up to 2 GB, and 10 conversions in 7 days.
+              Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. $2.49 once, does not renew, and skips that wait.
             </p>
             <a
               className="tier-cta"
@@ -142,20 +142,17 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         <span className="price-term">{line.note}</span>
                       </p>
                       {line.billed ? <p className="price-billed">{line.billed}</p> : null}
+                      <p className="tier-blurb">{LEADS[id]}</p>
                       <p className="refund-line" data-refund-terms={shown}>
                         {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
                       </p>
-                      <p className="tier-blurb">{BLURBS[id]}</p>
-                      <ul className="tier-list">
-                        <li>
-                          Up to <strong>{formatBytes(p.maxFileBytes)}</strong> per file
-                        </li>
-                        <li>
-                          {p.conversionsPerMonth === null
-                            ? "No monthly cap"
-                            : <><strong>{p.conversionsPerMonth}</strong> conversions a month</>}
-                        </li>
-                      </ul>
+                      <p className="tier-fineprint">
+                        Up to {formatBytes(p.maxFileBytes)} per file
+                        {p.conversionsPerMonth === null
+                          ? ". No monthly cap."
+                          : `. ${p.conversionsPerMonth} conversions.`}
+                        {paid ? ` Batch of up to ${p.batchFiles} files.` : ""}
+                      </p>
                       {paid ? (
                         <ShipsitePlanAction>
                           <CheckoutLink
@@ -213,7 +210,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         <td>5</td>
                         <td>30</td>
                         <td>100</td>
-                        <td>10 in 7 days</td>
+                        <td>10 during the pass</td>
                       </tr>
                       <tr>
                         <th scope="row">Largest file</th>

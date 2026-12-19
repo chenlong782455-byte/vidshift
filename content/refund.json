@@ -38,11 +38,11 @@
     {
       "id": "the-pass",
       "title": "The 7-Day Pass",
-      "body": "The 7-Day Pass is charged once and lasts 7 days. It does not renew and it does not convert into Plus or Pro.",
+      "body": "The 7-Day Pass is charged once. It does not renew and it does not convert into Plus or Pro.",
       "items": [
         {
           "title": "When it ends",
-          "body": "On day 7 the pass stops. Nothing is charged the next week unless you choose Plus or Pro yourself."
+          "body": "When the pass ends it stops. Nothing is charged again unless you choose Plus or Pro yourself."
         },
         {
           "title": "Price",
