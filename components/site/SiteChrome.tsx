@@ -52,7 +52,9 @@ export function SiteHeader({
             <span>Vidshift</span>
           </Link>
           <div className="links">
-            {(config.nav ?? []).map((item) => (
+            {(config.nav ?? [])
+              .filter((item) => item.href !== "/convert-video-to-mp4/")
+              .map((item) => (
               <Link key={item.href} href={item.href} aria-current={current(path, item.href)}>
                 {item.label}
               </Link>
@@ -85,7 +87,9 @@ export function SiteHeader({
           </button>
         </nav>
         <div className="phone-menu" id="site-menu" hidden={!open}>
-        {(config.nav ?? []).map((item) => (
+        {(config.nav ?? [])
+          .filter((item) => item.href !== "/convert-video-to-mp4/")
+          .map((item) => (
           <Link
             key={item.href}
             href={item.href}
@@ -95,7 +99,7 @@ export function SiteHeader({
             {item.label}
           </Link>
         ))}
-        <Link href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
+        <Link className="phone-menu-cta" href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
         <a href="/api/pay/portal" data-shipsite-billing-portal onClick={() => setOpen(false)}>

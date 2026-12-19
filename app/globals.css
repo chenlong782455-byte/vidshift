@@ -273,7 +273,7 @@ a { color: var(--secondary); }
   .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9rem; }
   .nav .links a:not(.header-cta):not(.nav-keep) { display: inline-flex; }
   .nav .links a.header-cta,
-  .nav .links a.nav-keep { display: inline-flex; }
+  .nav .links a.nav-keep { display: none; }
   .nav .menu-toggle {
     display: inline-flex; align-items: center; justify-content: center;
     margin-left: 0; min-height: 44px; min-width: 44px; width: auto; max-width: 100%;
