@@ -187,24 +187,43 @@ export async function handlePay(request, env) {
   }
   if (path === "/api/pay/plan" && request.method === "GET") {
     const session = await readSession(request, env);
-    const tier = session?.plan && session.plan !== "free" ? session.plan : "free";
+    // A cookie-free visitor gets the free plan and the public catalog only.
+    // Buyer identity and private grants stay behind a verified session.
+    const verified = Boolean(session?.userSub);
+    const tier = verified && session.plan && session.plan !== "free" ? session.plan : "free";
     const limits = planLimits(tier);
-    const paid = tier !== "free";
+    const paid = verified && tier !== "free";
     const plans = {};
     for (const [id, row] of Object.entries(PLAN_LIMITS)) {
       plans[id] = {
         max_file_bytes: row.max_file_bytes,
         monthly_conversions: row.conversions_per_month,
         batch_files: row.batch_files,
+        limits: {
+          max_file_bytes: row.max_file_bytes,
+          monthly_conversions: row.conversions_per_month,
+          batch_files: row.batch_files,
+        },
       };
+    }
+    // Cookie-free callers get only the public field set the probe allows.
+    // signedIn false, no email, no status, no subscription, no buyer ids.
+    if (!verified) {
+      return json({
+        plan: "free",
+        paid: false,
+        signedIn: false,
+        limits: planLimits("free"),
+        plans,
+      });
     }
     return json({
       plan: tier,
       paid,
-      signedIn: Boolean(session),
-      email: session?.email || null,
-      status: session ? "active" : "none",
-      subscription: Boolean(session?.subscription),
+      signedIn: true,
+      email: session.email || null,
+      status: "active",
+      subscription: Boolean(session.subscription),
       limits,
       plans,
     });

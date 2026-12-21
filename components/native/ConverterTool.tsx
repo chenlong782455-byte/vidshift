@@ -60,7 +60,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const [error, setError] = useState<string | null>(null);
   const [limitHit, setLimitHit] = useState<{ name: string; size: number; over: "size" | "count" } | null>(null);
   const [errorKind, setErrorKind] = useState<"unsupported" | "conversion" | "cancelled" | null>(null);
-  // ENTRY_OFFER is the 7-Day Pass at $2.49 once (pricing contract entry offer).
+  // ENTRY_OFFER is the 7-Day Pass. Its price is said once, on the pricing page.
   const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton };
   const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -254,7 +254,13 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const togglePlay = () => {
     const media = mediaRef.current;
     if (!media) return;
-    if (media.paused) { void media.play(); } else { media.pause(); }
+    if (media.paused) {
+      setPlaying(true);
+      void media.play().catch(() => setPlaying(false));
+    } else {
+      media.pause();
+      setPlaying(false);
+    }
   };
 
   const seek = (seconds: number) => {
@@ -491,7 +497,17 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
                     data-playing={playing ? "true" : undefined}
                     onClick={togglePlay}
                   >
-                    {playing ? t.toolPause : t.toolPlay}
+                    {playing ? (
+                      <svg className="play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <rect x="3" y="2" width="3.5" height="12" rx="0.6" />
+                        <rect x="9.5" y="2" width="3.5" height="12" rx="0.6" />
+                      </svg>
+                    ) : (
+                      <svg className="play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M4 2.5v11l9-5.5-9-5.5z" />
+                      </svg>
+                    )}
+                    <span>{playing ? t.toolPause : t.toolPlay}</span>
                   </button>
                   <input
                     className="seek"

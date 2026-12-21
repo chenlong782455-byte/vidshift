@@ -1009,7 +1009,12 @@ a.nav-keep .header-cta-label {
   color: var(--on-accent);
   font-weight: 650;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
+.film-gate .btn-play .play-icon { width: 14px; height: 14px; fill: currentColor; flex: 0 0 auto; }
 .film-gate .btn-play[data-playing] { background: #c9a81c; color: var(--on-accent); }
 .film-gate .btn-play:hover,
 .film-gate .btn-primary:hover { background: #f0d24a; color: var(--on-accent); }
