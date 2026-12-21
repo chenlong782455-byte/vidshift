@@ -35,7 +35,7 @@ const en = {
   toolPlanLine: "Bigger batches and larger files on",
   toolPlanLink: "the pricing page",
   toolTrySample: "Try the sample clip",
-  paywallOfferButton: "Get the 7-Day Pass — $2.49",
+  paywallOfferButton: "Get the 7-Day Pass",
   paywallLimitTitle: "{name} is {size} — over the free plan's 500 MB",
   paywallFreeLabel: "Free",
   paywallPaidLabel: "7-Day Pass",

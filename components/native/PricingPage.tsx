@@ -27,8 +27,8 @@ const LEADS: Record<string, string> = {
   plus: "No waiting on your own device. Start the next video without watching this one finish.",
   pro: "No waiting, even on a long file. The cleaner, heavier result is ready when you are.",
   "week-pass": "Skip the wait for 7 days, then it ends. Nothing renews.",
-  "plus-annual": "No waiting on your own device. Start the next video without watching this one finish.",
-  "pro-annual": "No waiting, even on a long file. The cleaner, heavier result is ready when you are.",
+  "plus-annual": "Same Plus allowance, billed once a year. The yearly total sits beside this price.",
+  "pro-annual": "Same Pro allowance for the long file, billed once a year. The yearly total sits beside this price.",
 };
 
 const REFUND =
@@ -38,7 +38,7 @@ const CARD_ORDER: PlanId[] = ["free", "plus", "pro", "week-pass"];
 
 function priceLine(id: PlanId, period: "month" | "year") {
   if (id === "free") return { amount: "$0", note: "forever", billed: null as string | null };
-  if (id === "week-pass") return { amount: money(PLANS["week-pass"].priceCents), note: "once", billed: "Does not renew." };
+  if (id === "week-pass") return { amount: money(PLANS["week-pass"].priceCents), note: "once", billed: "One payment. It does not renew." };
   const monthly = PLANS[id];
   const annualId = ANNUAL_OF[id];
   if (period === "year" && annualId) {
@@ -75,7 +75,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               The named sample is the Big Buck Bunny trailer by Blender Foundation, CC-BY 3.0.
             </p>
             <p>
-              Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. $2.49 once, does not renew, and skips that wait.
+              Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. A one-time pass skips that wait and does not renew.
             </p>
             <a
               className="tier-cta"
@@ -85,7 +85,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
               data-moment="result"
               data-offer="week-pass"
             >
-              Get 7-Day Pass — $2.49 once
+              Get 7-Day Pass
             </a>
           </section>
 
@@ -150,7 +150,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         {p.conversionsPerMonth === null
                           ? ". No monthly cap."
                           : `. ${p.conversionsPerMonth} conversions.`}
-                        {paid ? ` Batch of up to ${p.batchFiles} files.` : ""}
+                        {shown === "plus" ? ` A batch of ${p.batchFiles} files in one queue.` : ""}
                       </p>
                       <p className="refund-line" data-refund-terms={shown}>
                         {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
@@ -205,7 +205,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         <td>$0</td>
                         <td>$5.49 / month, or $46.08 / year</td>
                         <td>$9.99 / month, or $79.99 / year</td>
-                        <td>$2.49 once</td>
+                        <td>One payment, then it ends</td>
                       </tr>
                       <tr>
                         <th scope="row">Conversions a month</th>
