@@ -279,6 +279,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/webm-to-mp4/",
+      "contentKey": "webm-to-mp4",
+      "role": "tool_adjacent",
+      "title": "WebM to MP4 in the browser",
+      "description": "A WebM from a screen recording may not play on some phones. Convert it to MP4 in your browser. The file stays on this device and nothing is uploaded.",
+      "index": true,
+      "navLabel": "WebM to MP4",
+      "lastModified": "2026-12-21",
+      "canonical": "/webm-to-mp4/"
     }
   ],
   "nav": [
@@ -289,6 +300,10 @@
     {
       "label": "Convert video",
       "href": "/convert-video-to-mp4/"
+    },
+    {
+      "label": "WebM to MP4",
+      "href": "/webm-to-mp4/"
     },
     {
       "label": "Pricing",
@@ -1069,6 +1084,10 @@
         {
           "label": "Convert video",
           "href": "/convert-video-to-mp4/"
+        },
+        {
+          "label": "WebM to MP4",
+          "href": "/webm-to-mp4/"
         },
         {
           "label": "Pricing",

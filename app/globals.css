@@ -951,10 +951,10 @@ a.nav-keep:hover,
 a.nav-keep:focus,
 a.nav-keep:active,
 a.nav-keep[aria-current="page"] {
-  color: var(--on-accent);
-  background-color: var(--accent);
+  color: #1a1208;
+  background-color: #e6c229;
   background-image: none;
-  -webkit-text-fill-color: var(--on-accent);
+  -webkit-text-fill-color: #1a1208;
 }
 a.header-cta .header-cta-label,
 a.nav-keep .header-cta-label {
