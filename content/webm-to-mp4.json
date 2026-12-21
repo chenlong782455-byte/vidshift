@@ -1,0 +1,40 @@
+{
+  "title": "WebM to MP4 in the browser",
+  "description": "A WebM from a screen recording may not play on some phones. Convert it to MP4 in your browser. The file stays on this device and nothing is uploaded.",
+  "h1": "Convert a WebM screen recording to MP4",
+  "heroText": "A WebM from a screen recording or a download may not play on some phones and players. This page is for turning that WebM into an MP4 in the browser.",
+  "ctas": [
+    {
+      "label": "Convert",
+      "href": "/webm-to-mp4/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "on-this-device",
+      "title": "On this device",
+      "body": "The file stays on this device and nothing is uploaded. There is no new tool and no account step."
+    },
+    {
+      "id": "sample-clip",
+      "title": "Sample clip",
+      "body": "If a sample clip is shown, it is the Big Buck Bunny trailer by the Blender Foundation, CC-BY 3.0."
+    },
+    {
+      "id": "homepage-converter",
+      "title": "Where it runs",
+      "body": "Use the existing [homepage converter](/) to run the conversion."
+    },
+    {
+      "id": "mov-file",
+      "title": "If the file is a MOV",
+      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/)."
+    },
+    {
+      "id": "convert",
+      "title": "On this page",
+      "body": "[Convert](/webm-to-mp4/)."
+    }
+  ]
+}
