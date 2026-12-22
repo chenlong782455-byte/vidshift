@@ -17,6 +17,26 @@
   ],
   "sections": [
     {
+      "id": "what-this-page-does",
+      "title": "What this page does",
+      "body": "Vidshift converts a MOV, MKV, AVI, or WebM file into a playable MP4 in this browser. The file is not uploaded. A search for “vid shift” is the same job: a local shift into MP4, on this page, not a different product."
+    },
+    {
+      "id": "check-the-sample",
+      "title": "Check it once with the sample clip",
+      "body": "Press “Try the sample clip” in the tool above. That clip is the Big Buck Bunny trailer by the Blender Foundation (peach.blender.org, CC-BY 3.0). When it finishes, this page shows a player and a download for that MP4. A file you choose should come back the same way."
+    },
+    {
+      "id": "not-vidshift-io",
+      "title": "This site is not vidshift.io",
+      "body": "Vidshift on this page is the browser converter at cliptomp4.app. It is not vidshift.io, and it is not an app-store product. The name does not mean the file leaves this device."
+    },
+    {
+      "id": "convert-here-next",
+      "title": "Convert the next file on this page",
+      "body": "The file control stays at the top of this page. Choose a MOV, MKV, AVI, or WebM file, or drop it on the box, and convert it here."
+    },
+    {
       "id": "converter",
       "title": "What you get back",
       "body": "A file the player on this phone or computer opens, with the same picture and sound you brought, and no watermark. The original stays where it is, and the first conversion needs no account. Limits and prices are on the [pricing page](/pricing/)."

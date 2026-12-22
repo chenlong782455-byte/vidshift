@@ -42,7 +42,7 @@
       "copyContractRef": "copy:927fa905eb66d21e910cf3c330df49468c09f5ff0ad410f1e1ad39d22eb55fbb",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-19"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/pricing/",
