@@ -28,7 +28,7 @@ const LEADS: Record<string, string> = {
   pro: "No waiting, even on a long file. The cleaner, heavier result is ready when you are.",
   "week-pass": "Skip the wait for 7 days, then it ends. Nothing renews.",
   "plus-annual": "Same Plus allowance, billed once a year. The yearly total sits beside this price.",
-  "pro-annual": "Same Pro allowance for the long file, billed once a year. The yearly total sits beside this price.",
+  "pro-annual": "Same Pro allowance for the long file, billed once a year. It renews yearly until you cancel.",
 };
 
 const REFUND =
