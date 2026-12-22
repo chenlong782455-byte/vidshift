@@ -28,7 +28,7 @@ const LEADS: Record<string, string> = {
   pro: "No waiting, even on a long file. The cleaner, heavier result is ready when you are.",
   "week-pass": "Skip the wait for 7 days, then it ends. Nothing renews.",
   "plus-annual": "Same Plus allowance, billed once a year. Unused conversions do not roll into the next month.",
-  "pro-annual": "Same Pro allowance for the long file, billed once a year. The yearly total sits beside this price.",
+  "pro-annual": "Same Pro allowance for the long file, billed once a year. A cancelled year does not restart the monthly queue.",
 };
 
 const REFUND =
@@ -143,7 +143,13 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         <strong>{line.amount}</strong>
                         <span className="price-term">{line.note}</span>
                       </p>
-                      {line.billed ? <p className="price-billed">{line.billed}</p> : null}
+                      {line.billed && !hidden ? (
+                        <p className="price-billed">
+                          {shown === "pro-annual"
+                            ? `The yearly total sits beside this price: ${line.billed}`
+                            : line.billed}
+                        </p>
+                      ) : null}
                       <p className="tier-blurb">{LEADS[shown]}</p>
                       <p className="tier-fineprint">
                         Up to {formatBytes(p.maxFileBytes)} per file
