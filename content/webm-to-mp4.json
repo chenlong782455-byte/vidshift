@@ -29,7 +29,7 @@
     {
       "id": "mov-file",
       "title": "If the file is a MOV",
-      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV that a phone will not open has its own notes on [MKV to MP4](/mkv-to-mp4/)."
+      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV converts on this site too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. A typical first result is about 18 seconds; if the single-thread fallback is needed, about 90 seconds. Notes for that container are on [MKV to MP4](/mkv-to-mp4/)."
     },
     {
       "id": "convert",
