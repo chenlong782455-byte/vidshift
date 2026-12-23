@@ -14,27 +14,27 @@
     {
       "id": "on-this-device",
       "title": "On this device",
-      "body": "The file stays on this device and nothing is uploaded. There is no new tool and no account step."
+      "body": "The file stays on this device and nothing is uploaded. There is no new tool and no account step. A WebM from a screen recording or a browser capture is read in this tab, and the result is an MP4 with H.264 picture and AAC sound, the combination many phone photo apps and built-in players already accept. The picture is re-encoded rather than copied, so a player that only lists MP4 can open the result without a WebM add-on. Sound is kept when the recording has a track the converter can read. A silent capture stays silent. Close the tab and nothing of the video remains on our side."
     },
     {
       "id": "sample-clip",
       "title": "Sample clip",
-      "body": "If a sample clip is shown, it is the Big Buck Bunny trailer by the Blender Foundation, CC-BY 3.0."
+      "body": "If a sample clip is shown, it is the Big Buck Bunny trailer by the Blender Foundation, CC-BY 3.0. The sample is a separate demonstration: its result and its download stay out of customer totals. Use Try the sample when you want to see the wait, the progress bar, and a finished MP4 before you pick your own recording. Your file, when you choose one, replaces the sample and is converted on its own."
     },
     {
       "id": "homepage-converter",
       "title": "Where it runs",
-      "body": "Use the existing [homepage converter](/) to run the conversion."
+      "body": "Use the existing [homepage converter](/) to run the conversion. Drop the .webm file on the converter at the top of this page, or use Choose a video. A browser download named .webm, or a screen capture saved by the browser, is the usual file. The name does not have to be renamed first: the converter reads the bytes. When the bar finishes, use Download MP4. The original file is left where you picked it, and the result name ends in .mp4 so a phone photo app can treat it as a video rather than an unknown download."
     },
     {
       "id": "mov-file",
       "title": "If the file is a MOV",
-      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV converts on this site too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. A typical first result is about 18 seconds; if the single-thread fallback is needed, about 90 seconds. Notes for that container are on [MKV to MP4](/mkv-to-mp4/)."
+      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV converts on this site too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. Notes for that container are on [MKV to MP4](/mkv-to-mp4/). Timing for a first result is stated once on the homepage, under Files this MP4 converter reads. A locked or copy-protected recording is refused in plain language and is not unlocked. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several recordings are on the [pricing page](/pricing/). This page is the browser converter at cliptomp4.app, not vidshift.io and not an app-store app. The original WebM is left where you picked it. The download is a new file whose name ends in .mp4."
     },
     {
       "id": "convert",
       "title": "On this page",
-      "body": "[Convert](/webm-to-mp4/)."
+      "body": "The control on this page is the same converter, limited to one WebM at a time. Choose the recording, wait for the bar, then take the MP4. A second recording waits until the first download is saved. The sample button, when you use it, plays a separate demonstration and does not count toward the conversions on your plan. After the sample finishes, pick your own WebM and the totals start from that file. A browser that can play the original WebM is not required: the converter reads the file itself. What you need is a browser that can run the conversion and then open the downloaded MP4, which is the point of making one. If the phone already plays the WebM, you can still make the MP4 for a recipient whose player will not. The result is a new file. The recording you picked stays in its folder under its old name."
     }
   ]
 }

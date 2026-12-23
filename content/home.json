@@ -84,7 +84,7 @@
     {
       "id": "formats",
       "title": "Files this MP4 converter reads",
-      "body": "Four containers come in. One container goes out. The [container formats guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) names MP4, AVI, and WebM as separate wrappers around the picture and sound. A screen recording is covered on [WebM to MP4](/webm-to-mp4/). A downloaded MKV converts on this page too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. A typical first result is about 18 seconds; if the single-thread fallback is needed, about 90 seconds. Notes for that container are on [MKV to MP4](/mkv-to-mp4/).",
+      "body": "Four containers come in. One container goes out. The [container formats guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) names MP4, AVI, and WebM as separate wrappers around the picture and sound. A screen recording is covered on [WebM to MP4](/webm-to-mp4/). A downloaded MKV converts on this page too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. Timing for a first result is in Free and paid limits. Notes for that container are on [MKV to MP4](/mkv-to-mp4/).",
       "table": {
         "caption": "Accepted input and the result",
         "columns": [
@@ -156,7 +156,7 @@
     {
       "id": "batch",
       "title": "Several files at once",
-      "body": "Batch conversion is a paid feature. One signed-in conversion can take up to 10 files, each inside that plan's size limit, and each comes back as its own MP4.",
+      "body": "Batch conversion is a paid feature. One signed-in conversion can take up to 10 files on Regular, or 30 on Studio, each inside that plan's size limit, and each comes back as its own MP4.",
       "items": [
         {
           "title": "Free stays one file",
@@ -164,14 +164,14 @@
         },
         {
           "title": "Paid takes a stack",
-          "body": "Regular and Studio accept up to 10 files in one go, converted in this browser ahead of the free queue."
+          "body": "Regular takes up to 10 files at 1 GB. Studio takes up to 30 files at 2 GB. Both convert in this browser ahead of the free queue."
         }
       ]
     },
     {
       "id": "when-it-fails",
       "title": "When a file will not convert",
-      "body": "Most failures are the file, not the page. These are the ones worth checking before you try again.",
+      "body": "Most failures are the file, not the page. Check the sign in the table beside this list before you try again.",
       "items": [
         {
           "title": "Copy-protected video",
@@ -208,7 +208,7 @@
     },
     {
       "question": "Can I use this on a phone?",
-      "answer": "Yes. The same free job runs in this browser on a phone, on the CPU when the phone has no graphics processor. A typical first result is about 18 seconds; if the single-thread fallback is needed, about 90 seconds."
+      "answer": "Yes. The same free job runs in this browser on a phone, on the CPU when the phone has no graphics processor. Timing for a first result is in Files this MP4 converter reads."
     },
     {
       "question": "Do you keep my video?",
@@ -290,7 +290,7 @@
             "name": "Can I use this on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The same free job runs in this browser on a phone, on the CPU when the phone has no graphics processor. A typical first result is about 18 seconds; if the single-thread fallback is needed, about 90 seconds."
+              "text": "Yes. The same free job runs in this browser on a phone, on the CPU when the phone has no graphics processor. Timing for a first result is in Files this MP4 converter reads."
             }
           },
           {

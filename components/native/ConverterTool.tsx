@@ -72,6 +72,9 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const [moreOpen, setMoreOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
+  // A replay of the public sample is not a customer's conversion. Results and
+  // exports from that path stay out of customer totals (no export/download events).
+  const [sampleRun, setSampleRun] = useState(false);
 
   const blobsRef = useRef<Map<string, Blob>>(new Map());
   const inputRef = useRef<HTMLInputElement>(null);
@@ -100,6 +103,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
 
   const accept = (picked: File[]) => {
     if (!picked.length) return;
+    setSampleRun(false);
     setError(null);
     setErrorKind(null);
     blobsRef.current.clear();
@@ -183,8 +187,10 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       // link's click. A download the browser starts from the href (or a
       // middle-click that never fires onClick) still has to land in
       // shipsite_events, which is how QA reads the funnel.
-      for (const r of next) {
-        track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+      if (!sampleRun) {
+        for (const r of next) {
+          track("export", { tool: "mov-to-mp4", fmt: "mp4", bytes: r.bytes });
+        }
       }
       setReviewConsent(false);
       setReviewSent(false);
@@ -235,6 +241,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       const res = await fetch(SAMPLE.href);
       if (!res.ok) throw new Error(String(res.status));
       const buf = await res.arrayBuffer();
+      setSampleRun(true);
       accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })]);
     } catch (cause) {
       setErrorKind("conversion");
@@ -316,8 +323,10 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       window.setTimeout(() => URL.revokeObjectURL(fresh), 60_000);
     }
     setDownloadStarted(true);
-    track("export", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
-    track("download", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
+    if (!sampleRun) {
+      track("export", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
+      track("download", { tool: "mov-to-mp4", bytes: r.bytes, name: filename, fmt: "mp4" });
+    }
   };
 
   const dropzone = (
@@ -411,7 +420,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             )}
           </div>
           <div className="sample-row">
-            <button className="btn-quiet2 sample-main" type="button" data-shipsite-example="true" onClick={() => void loadSample()}>{t.toolTrySample}</button>
+            <button className="btn-quiet2 sample-main" type="button" data-shipsite-example="true" data-shipsite-sample="" onClick={() => void loadSample()}>{t.toolTrySample}</button>
             <p className="hint" data-shipsite-example-credit>
               “{SAMPLE.title}” by Blender Foundation — <a href={SAMPLE.source} target="_blank" rel="noreferrer">{SAMPLE.credit}</a>
             </p>
@@ -475,7 +484,8 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
                   href={r.url}
                   download={r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`}
                   data-tool-output
-                  data-shipsite-export="mp4"
+                  data-shipsite-export={sampleRun ? undefined : "mp4"}
+                  data-shipsite-sample={sampleRun ? "" : undefined}
                   aria-label={`${t.toolDownload}. ${t.toolDownloadReady}`}
                   onClick={(event) => noteDownload(r, event)}
                 >

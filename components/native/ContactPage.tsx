@@ -15,6 +15,9 @@ export default function ContactPage({ content }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <CopyProse text={content.heroText} className="lede" />
         </header>
+        <p className="page-updated">
+          Last updated <time dateTime="2026-12-16">2026-12-16</time>
+        </p>
 
         <div className="container contact-layout">
           <div className="contact-form-col">

@@ -293,7 +293,7 @@ a { color: var(--secondary); }
 .file-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--surface-2); border-radius: 8px; font-size: 14px; }
 .row2 { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .sample-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.hint { color: var(--text-dim); font-size: 14px; margin: 0; max-width: 68ch; }
+.hint { color: var(--text-dim); font-size: 14px; margin: 0; max-width: 68ch; text-align: left; }
 .hint a { color: var(--secondary); }
 .fileline { display: flex; justify-content: space-between; gap: 12px; }
 .stage-name { margin: 0; font-size: 15px; }
@@ -443,9 +443,10 @@ a.btn-dl {
 /* One short hint under the h1, then the file control. On a 320×568 phone
    the drop zone stays on the first screen. */
 .tool-page-hint {
-  margin: -6px auto 8px;
-  max-width: 42ch;
-  text-align: center;
+  margin: -6px 0 8px;
+  width: 100%;
+  max-width: none;
+  text-align: left;
   line-height: 1.35;
   color: var(--text);
 }
@@ -471,6 +472,7 @@ a.btn-dl {
    so the line does not sit left of the result slot. Errors stay left. */
 .film-gate .only-empty > .hint {
   margin-inline: auto;
+  width: 100%;
   text-align: center;
 }
 .film-gate .result { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -1020,7 +1022,7 @@ a.nav-keep .header-cta-label {
 .film-gate .btn-primary:hover { background: #f0d24a; color: var(--on-accent); }
 .film-gate .btn-play:active,
 .film-gate .btn-primary:active { background: #c9a81c; }
-.film-gate .hint { text-align: center; }
+.film-gate .hint { text-align: left; }
 .film-gate .bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
 .film-gate .bar i,
 .film-gate .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }

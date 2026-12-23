@@ -14,22 +14,22 @@
     {
       "id": "on-this-device",
       "title": "On this device",
-      "body": "The file is read on this device, is not uploaded, and the original MKV is left in place, not replaced."
+      "body": "The file is read on this device, is not uploaded, and the original MKV is left in place, not replaced. A downloaded film file is the usual case. The converter writes an MP4 with H.264 picture and AAC sound, which a phone or a built-in player already accepts. The picture is re-encoded rather than copied out of the MKV, so a player that only lists MP4 can open the result without an add-on. Sound from the first readable track is kept. Extra audio tracks beyond the first are not copied. A silent file stays silent."
     },
     {
       "id": "the-job",
       "title": "What the job is",
-      "body": "MKV is the container many players and recipients will not open. The job is a playable MP4, not an edit, subtitles, or a smaller file."
+      "body": "MKV is the container many players and recipients will not open. The job is a playable MP4, not an edit, subtitles, or a smaller file. Use Choose a video, or drop the .mkv file, on the converter at the top of this page. If a sample clip is shown, it is the Big Buck Bunny trailer by the Blender Foundation, CC-BY 3.0, and its result stays out of customer totals. Your own file replaces the sample. If the original will not play on this device at all, the converter has nothing complete to read, and a fresh download is the check to make first."
     },
     {
       "id": "after-the-file-is-read",
       "title": "After the file is read",
-      "body": "The page shows the file name, then the existing wait with progress. Speed is not promised."
+      "body": "The page shows the file name, then the existing wait with progress. Speed is not promised. When the bar finishes, use Download MP4 and play that file on the phone or computer that refused the MKV. The result uses the MP4 container so the player already on the device can open it. The same free job runs in this browser on a phone, on the CPU when the phone has no graphics processor. Timing for a first result is stated on the homepage, under Files this MP4 converter reads, and is not repeated here."
     },
     {
       "id": "if-it-fails",
       "title": "If it does not work",
-      "body": "If the file cannot be read, cannot be converted, or is too large, the page says why in plain language and does not pretend success. Larger files go to [pricing](/pricing/)."
+      "body": "If the file cannot be read, cannot be converted, or is too large, the page says why in plain language and does not pretend success. A copy-protected file is refused and is not unlocked. A damaged download that will not play on this device has nothing complete for the converter to read, so a fresh copy is the check to make first. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several MKVs are on the [pricing page](/pricing/). The result adds no watermark of its own, and it does not paint over or crop a mark that was already in the picture. Extra audio tracks beyond the first are not copied. Subtitles inside the MKV are not written into the MP4. The job is a playable file, not an edit and not a smaller file."
     },
     {
       "id": "this-site",
@@ -39,7 +39,7 @@
     {
       "id": "convert",
       "title": "On this page",
-      "body": "[Convert](/mkv-to-mp4/)."
+      "body": "The control on this page is the same converter, limited to one MKV at a time. Choose the file, wait for the bar, then take the MP4. A second film waits until the first download is saved. The sample button, when you use it, plays a separate demonstration and does not count toward the conversions on your plan. After the sample finishes, pick your own MKV and the totals start from that file. A player that can open the original MKV is not required: the converter reads the file itself. What you need is a browser that can run the conversion and then open the downloaded MP4, which is the point of making one. If this computer already plays the MKV, you can still make the MP4 for a phone or a recipient whose player will not. The result is a new file. The MKV you picked stays in its folder under its old name."
     }
   ]
 }
