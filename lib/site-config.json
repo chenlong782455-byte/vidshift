@@ -290,6 +290,17 @@
       "navLabel": "WebM to MP4",
       "lastModified": "2026-12-21",
       "canonical": "/webm-to-mp4/"
+    },
+    {
+      "path": "/mkv-to-mp4/",
+      "contentKey": "mkv-to-mp4",
+      "role": "tool_adjacent",
+      "title": "MKV to MP4 in the browser",
+      "description": "Pick an MKV on this page and get a playable MP4 back in the browser. The file stays on your device, is not uploaded, and the original is not replaced.",
+      "index": true,
+      "navLabel": "MKV to MP4",
+      "lastModified": "2026-12-23",
+      "canonical": "/mkv-to-mp4/"
     }
   ],
   "nav": [
@@ -304,6 +315,10 @@
     {
       "label": "WebM to MP4",
       "href": "/webm-to-mp4/"
+    },
+    {
+      "label": "MKV to MP4",
+      "href": "/mkv-to-mp4/"
     },
     {
       "label": "Pricing",
@@ -1088,6 +1103,10 @@
         {
           "label": "WebM to MP4",
           "href": "/webm-to-mp4/"
+        },
+        {
+          "label": "MKV to MP4",
+          "href": "/mkv-to-mp4/"
         },
         {
           "label": "Pricing",

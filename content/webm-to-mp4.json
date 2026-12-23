@@ -29,7 +29,7 @@
     {
       "id": "mov-file",
       "title": "If the file is a MOV",
-      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/)."
+      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV that a phone will not open has its own notes on [MKV to MP4](/mkv-to-mp4/)."
     },
     {
       "id": "convert",

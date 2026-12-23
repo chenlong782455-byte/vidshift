@@ -1,0 +1,45 @@
+{
+  "title": "MKV to MP4 in the browser",
+  "description": "Pick an MKV on this page and get a playable MP4 back in the browser. The file stays on your device, is not uploaded, and the original is not replaced.",
+  "h1": "Convert an MKV to a playable MP4",
+  "heroText": "Use the homepage converter on this page, preset for one MKV only, and get a playable MP4 back in the browser.",
+  "ctas": [
+    {
+      "label": "Convert",
+      "href": "/mkv-to-mp4/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "on-this-device",
+      "title": "On this device",
+      "body": "The file is read on this device, is not uploaded, and the original MKV is left in place, not replaced."
+    },
+    {
+      "id": "the-job",
+      "title": "What the job is",
+      "body": "MKV is the container many players and recipients will not open. The job is a playable MP4, not an edit, subtitles, or a smaller file."
+    },
+    {
+      "id": "after-the-file-is-read",
+      "title": "After the file is read",
+      "body": "The page shows the file name, then the existing wait with progress. Speed is not promised."
+    },
+    {
+      "id": "if-it-fails",
+      "title": "If it does not work",
+      "body": "If the file cannot be read, cannot be converted, or is too large, the page says why in plain language and does not pretend success. Larger files go to [pricing](/pricing/)."
+    },
+    {
+      "id": "this-site",
+      "title": "Which converter this is",
+      "body": "This is the browser converter at cliptomp4.app, not vidshift.io and not an app-store app. Other formats are on the [homepage](/). A screen recording that will not play has its own notes on [WebM to MP4](/webm-to-mp4/). A phone MOV goes to [convert video to MP4](/convert-video-to-mp4/)."
+    },
+    {
+      "id": "convert",
+      "title": "On this page",
+      "body": "[Convert](/mkv-to-mp4/)."
+    }
+  ]
+}
