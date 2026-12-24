@@ -686,6 +686,7 @@
         },
         {
           "id": "unreadable",
+          "expectedState": "error",
           "given": {},
           "expect": [
             {
@@ -720,9 +721,9 @@
       "Convert a MOV, MKV, AVI, or WebM file into a playable MP4 in the visitor's browser, with no upload."
     ],
     "requiresAuth": true,
-    "requiresBilling": true
+    "requiresBilling": false
   },
-  "publicSalesAllowed": true,
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1146,6 +1147,12 @@
   ],
   "footerNote": "Vidshift is an independent converter. It is not vidshift.io and not an app-store product. Conversion runs on your device. Paid plans add larger files and batch, not a different engine.",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "owner_chose",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-SY6R4EFD9S",
     "clarity": "zpmklvu4r4",

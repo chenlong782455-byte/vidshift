@@ -8,7 +8,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 import FunnelTag from "@/components/site/FunnelTag";
-import { AccountArea } from "@/components/AccountArea";
 
 function current(path: string | undefined, href: string) {
   if (!path) return undefined;
@@ -60,10 +59,6 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
-            <AccountArea />
-            <a className="nav-billing" href="/api/pay/portal" data-shipsite-billing-portal>
-              Manage billing
-            </a>
             <a
               className="header-cta nav-keep"
               href="/convert-video-to-mp4/"
@@ -97,10 +92,6 @@ export function SiteHeader({
         <Link className="phone-menu-cta" href="/convert-video-to-mp4/" onClick={() => setOpen(false)}>
           Convert now
         </Link>
-        <a href="/api/pay/portal" data-shipsite-billing-portal onClick={() => setOpen(false)}>
-          Manage billing
-        </a>
-        <AccountArea layout="list" />
 
         </div>
       </div>

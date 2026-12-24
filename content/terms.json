@@ -38,7 +38,7 @@
     {
       "id": "plans-and-use",
       "title": "Plans and use",
-      "body": "Plus, Pro, and the 7-Day Pass are the paid plans. Each file size limit, price, and monthly conversion count is on the [pricing page](/pricing/). Manage or cancel a subscription from Manage billing on that page or in the site menu, which opens /api/pay/portal. Cancelling stops the next charge; the period already paid keeps running.",
+      "body": "Plus, Pro, and the 7-Day Pass are the paid plans. Each file size limit, price, and monthly conversion count is on the [pricing page](/pricing/). Manage or cancel a subscription through the payment provider. Cancelling stops the next charge; the period already paid keeps running.",
       "items": [
         {
           "title": "Lawful files",

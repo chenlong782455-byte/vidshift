@@ -155,7 +155,7 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
+      "answer": "Cancel or manage a monthly or yearly plan through the payment provider. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
     },
     {
       "question": "When does a refund apply?",
@@ -199,7 +199,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel or manage a monthly or yearly plan from Manage billing on this page or in the site menu, which opens /api/pay/portal. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
+              "text": "Cancel or manage a monthly or yearly plan through the payment provider. A monthly or yearly plan stops at the end of the period already paid, and conversions already included stay usable until that date. The pass ends on its own and has nothing to cancel."
             }
           },
           {
