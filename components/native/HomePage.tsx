@@ -18,7 +18,9 @@ export default function HomePage({ content }: NativeRouteProps) {
             <h1 className="gate-title">{content.h1}</h1>
             <ConverterTool t={t} />
           </section>
-          <CopyProse text={content.heroText} className="lede" />
+          <div className="ss-container">
+            <CopyProse text={content.heroText} className="lede" />
+          </div>
           {content.sections.map((section) => {
             const list = section.items ? (
               <ul>
