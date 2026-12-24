@@ -7,21 +7,6 @@ import { CopyProse } from "@/components/CopyProse";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { PLANS, ANNUAL_OF, money, formatBytes, type PlanId } from "@/lib/plans";
 import { track } from "@/lib/events";
-import { ShipsitePlanAction } from "@/components/ShipsitePlanAction";
-
-function CheckoutLink({ plan, label, className }: { plan: string; label: string; className?: string }) {
-  return (
-    <a
-      className={className ? `tier-cta ${className}` : "tier-cta"}
-      href={`/api/pay/checkout?plan=${plan}`}
-      data-shipsite-checkout={plan}
-      data-product={plan}
-    >
-      {label}
-    </a>
-  );
-}
-
 const LEADS: Record<string, string> = {
   free: "One video at a time, in your browser. No account, no card.",
   plus: "No waiting on your own device. Start the next video without watching this one finish.",
@@ -77,37 +62,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
             <p>
               Free converts one file up to 500 MB in this browser, with a wait, and returns a playable MP4 with no watermark and no account. A one-time pass skips that wait and does not renew.
             </p>
-            <a
-              className="tier-cta"
-              href="/api/pay/checkout?plan=week-pass"
-              data-shipsite-cta
-              data-shipsite-paywall
-              data-moment="result"
-              data-offer="week-pass"
-            >
-              Get 7-Day Pass
-            </a>
+            <p>7-Day Pass — Coming soon</p>
           </section>
 
-          <nav className="exported-checkouts" aria-label="Paid plan checkout" hidden inert>
-        {[
-          { plan: "plus", label: "Get Plus" },
-          { plan: "pro", label: "Get Pro" },
-          { plan: "week-pass", label: "Get 7-Day Pass" },
-          { plan: "plus-annual", label: "Get Plus yearly" },
-    { plan: "pro-annual", label: "Get Pro yearly" },
-        ].map((link) => (
-          <a
-            key={link.plan}
-            className="tier-cta"
-            href={`/api/pay/checkout?plan=${link.plan}`}
-            data-shipsite-checkout={link.plan}
-            data-product={link.plan}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
           <section className="tier-grid-wrap ss-plans-wrap">
             <div className="billing-toggle" role="radiogroup" aria-label="Billing period">
               <label className={period === "month" ? "is-on" : ""}>
@@ -162,12 +119,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                         {paid ? REFUND : "Free stays free. No card, no account, nothing to cancel or refund."}
                       </p>
                       {paid ? (
-                        <ShipsitePlanAction>
-                          <CheckoutLink
-                            plan={shown}
-                            label={id === "week-pass" ? "Get 7-Day Pass" : `Get ${p.name}`}
-                          />
-                        </ShipsitePlanAction>
+                        <span>Coming soon</span>
                       ) : (
                         <a className="tier-cta is-secondary" href="/#converter">
                           Use the free converter
@@ -180,11 +132,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
             </div>
             <p className="price-smallprint">
               Every plan converts the same way — in your browser, your files never uploaded. Paid plans are about how much you convert at once. Cancel and refund terms sit beside each price and on the terms page.
-            </p>
-            <p className="billing-manage">
-              <a href="/api/pay/portal" data-shipsite-billing-portal>
-                Manage or cancel a plan
-              </a>
             </p>
           </section>
 

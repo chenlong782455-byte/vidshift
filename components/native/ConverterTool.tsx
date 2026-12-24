@@ -8,10 +8,7 @@ import {
   type ConvertProgress,
 } from "./converter-engine";
 import type { UiStrings } from "../../lib/ui-strings";
-import { LimitCard, OfferCard, PaywallMoments, WaitCompare } from "../../components/Paywall";
-import { ENTRY_OFFER } from "../../lib/paywall-offer";
 import { track } from "../../lib/events";
-import { readSessionHint } from "../../lib/shipsite-auth";
 
 // Free tier: one video per conversion, up to 500 MB (lib/plans.ts and the pricing
 // contract: Plus = 10 files at 2 GB, Pro = 80 conversions a month at 4 GB).
@@ -60,8 +57,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const [error, setError] = useState<string | null>(null);
   const [limitHit, setLimitHit] = useState<{ name: string; size: number; over: "size" | "count" } | null>(null);
   const [errorKind, setErrorKind] = useState<"unsupported" | "conversion" | "cancelled" | null>(null);
-  // ENTRY_OFFER is the 7-Day Pass. Its price is said once, on the pricing page.
-  const offer = { ...ENTRY_OFFER, button: t.paywallOfferButton };
   const [dragOver, setDragOver] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [playTime, setPlayTime] = useState(0);
@@ -70,7 +65,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const [reviewConsent, setReviewConsent] = useState(false);
   const [reviewSent, setReviewSent] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
   // A replay of the public sample is not a customer's conversion. Results and
   // exports from that path stay out of customer totals (no export/download events).
@@ -88,18 +82,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Download is gated on the visitor's own account. The readable session hint
-  // is enough to show the file; /api/auth/me confirms it. A signed-out visit
-  // never logs a 401.
-  useEffect(() => {
-    let cancelled = false;
-    const apply = (next: boolean) => { if (!cancelled) setSignedIn(next); };
-    if (!readSessionHint()) { apply(false); return () => { cancelled = true; }; }
-    fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-      .then((response) => apply(response.ok))
-      .catch(() => apply(false));
-    return () => { cancelled = true; };
-  }, [phase]);
 
   const accept = (picked: File[]) => {
     if (!picked.length) return;
@@ -308,7 +290,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   const noteDownload = (r: Result, event: React.MouseEvent<HTMLAnchorElement>) => {
     const filename = r.name.endsWith(".mp4") ? r.name : `${r.name}.mp4`;
     // Free-first: the MP4 saves on this device with no account.
-    void signedIn;
     const blob = blobsRef.current.get(r.name);
     if (blob && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
@@ -369,7 +350,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
 	  );
 
   return (
-    <PaywallMoments>
     <section
       className="card film-gate"
       data-tool="browser-mp4"
@@ -387,16 +367,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
           </div>
           {dropzone}
           {limitHit && (
-            <LimitCard
-              offer={offer}
-              title={limitHit.over === "size"
-                ? t.paywallLimitTitle.replace("{name}", limitHit.name).replace("{size}", fmtBytes(limitHit.size))
-                : t.toolErrorCount}
-              limit={{ free: 500, paid: 2000, unit: "megabyte" }}
-              freeLabel={t.paywallFreeLabel}
-              paidLabel={t.paywallPaidLabel}
-              workaround={t.paywallLimitWorkaround}
-            />
+            <p role="alert">{limitHit.over === "size" ? `${t.paywallLimitTitle.replace("{name}", limitHit.name).replace("{size}", fmtBytes(limitHit.size))} ${t.paywallLimitWorkaround}` : t.toolErrorCount}</p>
           )}
           {files.length > 0 && (
             <ul className="file-list">
@@ -448,15 +419,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
           <div className="bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={t.toolProgress}>
             <span style={{ width: `${percent}%` }} />
           </div>
-          <WaitCompare
-            offer={offer}
-            title={t.toolStepEncode}
-            freeSeconds={elapsed >= 8 ? elapsed : null}
-            paidSeconds={elapsed >= 8 ? Math.max(4, Math.round(elapsed * 0.4)) : null}
-            freeLabel={t.paywallFreeLabel}
-            paidLabel={t.paywallPaidLabel}
-            dismissLabel={t.toolClear}
-          />
           <div className="chips" aria-hidden="true">
             {STEPS.map((s, i) => (
               <span key={s} className={`chip${i <= stepIndex ? " on" : ""}`}>
@@ -534,13 +496,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
               </div>
             </div>
           ))}
-          <OfferCard
-            moment="result"
-            offer={offer}
-            title={t.paywallResultTitle}
-            bullets={[t.paywallBulletBatch, t.paywallBulletSize]}
-            workaround={t.paywallResultWorkaround}
-          />
           <details className="more-options" open={moreOpen} onToggle={(event) => setMoreOpen((event.target as HTMLDetailsElement).open)}>
             <summary>Review and start over</summary>
             {reviewSent ? (
@@ -586,7 +541,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
         <p className="plan-line">{t.toolPlanLine} <a href="/pricing/">{t.toolPlanLink}</a>.</p>
       )}
     </section>
-    </PaywallMoments>
   );
 }
 
