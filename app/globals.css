@@ -468,12 +468,12 @@ a.btn-dl {
 .film-gate .only-empty,
 .film-gate .only-working,
 .film-gate .only-success { display: grid; gap: 12px; }
-/* The empty-state promise is a short line. Centre its box in the gate
-   so the line does not sit left of the result slot. Errors stay left. */
+.film-gate .only-empty { text-align: center; }
+.film-gate .only-empty .hint { text-align: inherit; }
+.film-gate .only-empty .sample-row { justify-content: center; }
 .film-gate .only-empty > .hint {
   margin-inline: auto;
   width: 100%;
-  text-align: center;
 }
 .film-gate .result { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .film-gate .preview-media { width: 100%; border-radius: var(--radius); background: #000; max-height: 280px; }
