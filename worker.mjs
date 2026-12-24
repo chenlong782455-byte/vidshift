@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handlePay, fulfillStripeEvent } from "./backend/payments.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -192,11 +195,14 @@ export default {
     if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const wasm = await assembledWasm(request, env, ctx);
     if (wasm) return wasm;
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/pay/")) {
-      const { handlePay } = await import("./backend/payments.mjs");
       const paid = await handlePay(request, env, ctx);
       if (paid) return paid;
     }

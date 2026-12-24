@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS stripe_orders (
+ id TEXT PRIMARY KEY, project TEXT NOT NULL, mode TEXT NOT NULL, buyer TEXT NOT NULL,
+ tier TEXT NOT NULL, period TEXT NOT NULL, amount INTEGER NOT NULL, currency TEXT NOT NULL,
+ price TEXT NOT NULL, session TEXT UNIQUE, subscription TEXT UNIQUE, intent TEXT UNIQUE,
+ customer TEXT, paid INTEGER DEFAULT 0, refunded INTEGER DEFAULT 0, last_change INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS stripe_receipts (
+ event TEXT PRIMARY KEY, effect TEXT UNIQUE NOT NULL, order_id TEXT NOT NULL
+);
