@@ -34,7 +34,7 @@
     {
       "id": "convert",
       "title": "On this page",
-      "body": "The control on this page is the same converter, limited to one WebM at a time. Choose the recording, wait for the bar, then take the MP4. A second recording waits until the first download is saved. The sample button, when you use it, plays a separate demonstration and does not count toward the conversions on your plan. After the sample finishes, pick your own WebM and the totals start from that file. A browser that can play the original WebM is not required: the converter reads the file itself. What you need is a browser that can run the conversion and then open the downloaded MP4, which is the point of making one. If the phone already plays the WebM, you can still make the MP4 for a recipient whose player will not. The result is a new file. The recording you picked stays in its folder under its old name."
+      "body": "The control on this page is the same converter, limited to one WebM at a time. Choose the recording, wait for the bar, then take the MP4. A second recording waits until the first download is saved.\n\nThe sample button, when you use it, plays a separate demonstration and does not count toward the conversions on your plan. After the sample finishes, pick your own WebM and the totals start from that file.\n\nA browser that can play the original WebM is not required: the converter reads the file itself. What you need is a browser that can run the conversion and then open the downloaded MP4, which is the point of making one.\n\nIf the phone already plays the WebM, you can still make the MP4 for a recipient whose player will not. The result is a new file. The recording you picked stays in its folder under its old name."
     }
   ]
 }
