@@ -23,31 +23,53 @@
     },
     {
       "id": "on-the-phone",
-      "title": "On the phone",
-      "body": "On the phone, open the converter and choose the MOV from Files or Photos. Wait for the bar to finish. The clip stays on the device.",
+      "title": "Try one hand clap on your iPhone",
+      "body": "Use your own recording for this check. The animated sample is not iPhone footage.",
       "steps": [
         {
-          "title": "Choose the MOV",
-          "body": "Tap Choose file and pick the iPhone clip. The original stays where it is."
+          "title": "Record in portrait",
+          "body": "Prop your iPhone upright and record about ten seconds of video. Keep both hands in view, clap once halfway through, then separate your hands before you stop recording."
         },
         {
-          "title": "Wait",
-          "body": "The page names the stage and fills one bar. You can leave the tab open until the MP4 is written."
+          "title": "Check the original",
+          "body": "In Photos, swipe up on the clip and check that the filename ends in .MOV. If it doesn’t, choose a MOV rather than renaming the file. Play it with sound on. Listen for the clap as your palms meet. If you can’t hear it, record again."
         },
         {
-          "title": "Confirm",
-          "body": "Confirm the picture moves in the player on this page."
-        },
-        {
-          "title": "Keep the original",
-          "body": "Download the MP4. The MOV on the phone is not replaced."
+          "title": "Save a separate MP4",
+          "body": "In the [converter](#converter), tap Choose file and select that MOV. Tap Convert to MP4, then Download MP4."
         }
       ]
     },
     {
       "id": "check-sample",
-      "title": "Check with the sample clip, then your file",
-      "body": "Before you trust a long iPhone clip, run the sample, play that MP4, then choose your own file. Both use the same path."
+      "title": "Does the saved MP4 match your MOV?",
+      "body": "Open the downloaded MP4 in Files on your iPhone, not just in the browser preview. Play the original and the saved copy one after the other with sound on. If anything differs, keep the original MOV and don’t send the MP4.",
+      "table": {
+        "columns": [
+          "Check",
+          "What to compare"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Orientation",
+              "Do your hands appear upright in both clips when you hold the phone vertically?"
+            ]
+          },
+          {
+            "cells": [
+              "Duration",
+              "Compare the total times. Does the MP4 include the pause before the clap and the moment your hands separate?"
+            ]
+          },
+          {
+            "cells": [
+              "Sound",
+              "Does the clap sound when your palms touch in both clips, or is it missing, early or late in the MP4?"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "will-not-fix",
