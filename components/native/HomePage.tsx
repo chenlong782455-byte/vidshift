@@ -39,7 +39,9 @@ export default function HomePage({ content }: NativeRouteProps) {
                 ))}
               </ol>
             ) : null;
-            const aside = section.id === "batch" ? (
+            const aside = section.id === "formats" ? (
+              <SectionTable table={section.table} />
+            ) : section.id === "batch" ? (
               <table>
                 <caption>Files in one conversion</caption>
                 <thead>
@@ -68,7 +70,7 @@ export default function HomePage({ content }: NativeRouteProps) {
               <Section key={section.id} id={section.id} title={section.title} className="below" aside={aside}>
                 <CopyProse text={section.body} />
                 {list}
-                <SectionTable table={section.table} />
+                {section.id !== "formats" && <SectionTable table={section.table} />}
               </Section>
             );
           })}
@@ -105,7 +107,7 @@ export default function HomePage({ content }: NativeRouteProps) {
               </dl>
             </Section>
           ) : null}
-          <section className="closing-cta">
+          <section className="closing-cta ss-container">
             <p>
               Ready to convert? <a href="#converter">Choose a video first</a>
             </p>
