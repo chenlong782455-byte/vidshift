@@ -101,7 +101,7 @@ main > .container {
 .prose-stack { min-width: 0; max-width: 100%; }
 html { color-scheme: dark; }
 .ss-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-.compare-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare-table { border-collapse: collapse; font-size: 15px; }
 .compare-table th, .compare-table td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
 a { color: var(--secondary); }
 :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }

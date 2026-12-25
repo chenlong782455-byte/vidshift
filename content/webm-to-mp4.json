@@ -14,7 +14,7 @@
     {
       "id": "on-this-device",
       "title": "On this device",
-      "body": "The file stays on this device and nothing is uploaded. There is no new tool and no account step. A WebM from a screen recording or a browser capture is read in this tab, and the result is an MP4 with H.264 picture and AAC sound, the combination many phone photo apps and built-in players already accept. The picture is re-encoded rather than copied, so a player that only lists MP4 can open the result without a WebM add-on. Sound is kept when the recording has a track the converter can read. A silent capture stays silent. Close the tab and nothing of the video remains on our side."
+      "body": "The file stays on this device and nothing is uploaded. There is no new tool and no account step. The MP4 uses H.264 picture and AAC sound, the combination many phone photo apps and built-in players already accept. The picture is re-encoded rather than copied, so a player that only lists MP4 can open the result without a WebM add-on. Sound is kept when the recording has a track the converter can read. A silent capture stays silent. Close the tab and nothing of the video remains on our side."
     },
     {
       "id": "sample-clip",
@@ -29,7 +29,7 @@
     {
       "id": "mov-file",
       "title": "If the file is a MOV",
-      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/). A downloaded MKV converts on this site too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. Notes for that container are on [MKV to MP4](/mkv-to-mp4/). Timing for a first result is stated once on the homepage, under Files this MP4 converter reads. A locked or copy-protected recording is refused in plain language and is not unlocked. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several recordings are on the [pricing page](/pricing/). This page is the browser converter at cliptomp4.app, not vidshift.io and not an app-store app. The original WebM is left where you picked it. The download is a new file whose name ends in .mp4."
+      "body": "If the file is a MOV rather than a WebM, go to [convert video to MP4](/convert-video-to-mp4/).\n\nA downloaded MKV converts on this site too, including on a phone: the same free job runs in this browser, on the CPU when the phone has no graphics processor. Notes for that container are on [MKV to MP4](/mkv-to-mp4/).\n\nTiming for a first result is stated once on the homepage, under Files this MP4 converter reads.\n\nA locked or copy-protected recording is refused in plain language and is not unlocked. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several recordings are on the [pricing page](/pricing/).\n\nThis page is the browser converter at cliptomp4.app, not vidshift.io and not an app-store app. The original WebM is left where you picked it. The download is a new file whose name ends in .mp4."
     },
     {
       "id": "convert",
