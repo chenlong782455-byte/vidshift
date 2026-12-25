@@ -605,7 +605,7 @@ a.btn-dl:hover,
 .page > .hero-figure + section { margin-top: var(--space-section); }
 section.below { padding: 0; }
 section.below h2 { font-size: 28px; margin: 0 0 10px; text-wrap: balance; }
-section.below p { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; text-wrap: pretty; }
+section.below p { color: var(--text-dim); max-width: 72ch; margin: 0 0 12px; text-wrap: pretty; }
 section.below ul { color: var(--text-dim); max-width: 80ch; margin: 0 0 12px; padding-left: 22px; }
 section.below li { margin-bottom: 6px; }
 .page-updated { color: var(--text-dim); font-size: 14px; margin: var(--space-section) 0 0; }
