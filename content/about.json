@@ -38,7 +38,7 @@
       "items": [
         {
           "title": "What it reads",
-          "body": "MOV, MKV, AVI, and WebM. Other containers are refused rather than guessed at."
+          "body": "Choose the video you have: an [iPhone MOV](/convert-video-to-mp4/), a [downloaded MKV](/mkv-to-mp4/), a [WebM screen recording](/webm-to-mp4/), or an [AVI camera recording](/). Other containers are refused rather than guessed at."
         },
         {
           "title": "What it returns",
