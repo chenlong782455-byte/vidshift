@@ -102,6 +102,8 @@ main > .container {
 html { color-scheme: dark; }
 .ss-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .compare-table { border-collapse: collapse; font-size: 15px; }
+.compare-table th:not(:last-child) { white-space: nowrap; }
+.compare-table :is(th, td) { overflow-wrap: normal; }
 .compare-table th, .compare-table td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
 a { color: var(--secondary); }
 :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }

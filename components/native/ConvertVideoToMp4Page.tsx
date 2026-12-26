@@ -25,10 +25,10 @@ export default function ConvertVideoToMp4Page({ content }: NativeRouteProps) {
               <h2>{s.title}</h2>
               <CopyProse text={s.body} />
               {s.steps ? (
-                <ol className="step-list">
+                <ol className="ss-points">
                   {s.steps.map((st, i) => (
                     <li key={i}>
-                      <strong>{st.title}</strong>
+                      <strong className="ss-point-title">{st.title}</strong>
                       <CopyProse text={st.body} className="step-body" />
                     </li>
                   ))}
