@@ -69,9 +69,9 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   // A replay of the public sample is not a customer's conversion. Results and
   // exports from that path stay out of customer totals (no export/download events).
   const [sampleRun, setSampleRun] = useState(false);
+  const pendingExample = useRef(false);
 
   const blobsRef = useRef<Map<string, Blob>>(new Map());
-  const inputRef = useRef<HTMLInputElement>(null);
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -83,9 +83,10 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
   }, []);
 
 
-  const accept = (picked: File[]) => {
+  const accept = (picked: File[], example = false) => {
     if (!picked.length) return;
-    setSampleRun(false);
+    setSampleRun(example);
+    pendingExample.current = example;
     setError(null);
     setErrorKind(null);
     blobsRef.current.clear();
@@ -199,6 +200,13 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
     }
   };
 
+  useEffect(() => {
+    if (sampleRun && phase === "selected" && pendingExample.current) {
+      pendingExample.current = false;
+      void run();
+    }
+  }, [sampleRun, phase]);
+
   const reset = () => {
     cancelConversion();
     blobsRef.current.clear();
@@ -223,8 +231,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
       const res = await fetch(SAMPLE.href);
       if (!res.ok) throw new Error(String(res.status));
       const buf = await res.arrayBuffer();
-      setSampleRun(true);
-      accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })]);
+      accept([new File([buf], "vidshift-sample.mp4", { type: "video/mp4" })], true);
     } catch (cause) {
       setErrorKind("conversion");
       setError(`${t.toolTrySample}: ${cause instanceof Error ? cause.message : String(cause)}`);
@@ -310,7 +317,7 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
     }
   };
 
-  const dropzone = (
+  const dropzone = !ready && (
 	    <label
 	      className={`drop${dragOver ? " is-over" : ""}`}
 	      data-dropzone="true"
@@ -337,7 +344,6 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
 	      </span>
 	      <span className="btn-choose">{t.toolChoose}</span>
 	      <input
-	        ref={inputRef}
 	        type="file"
 	        accept={ACCEPT}
 	        multiple
@@ -377,15 +383,17 @@ export function ConverterTool({ t, pageHint }: { t: UiStrings; pageHint?: string
             </ul>
           )}
           <div className="row2">
-            <button
-              className="btn-primary"
-              type="button"
-              data-tool-primary="true"
-              data-jtbd-action="convert"
-              onClick={() => { if (ready) void run(); else inputRef.current?.click(); }}
-            >
-              {ready ? t.toolStart : t.toolNeedFile}
-            </button>
+            {ready ? (
+              <button
+                className="btn-primary"
+                type="button"
+                data-tool-primary="true"
+                data-jtbd-action="convert"
+                onClick={() => { void run(); }}
+              >
+                {t.toolStart}
+              </button>
+            ) : null}
             {files.length > 0 && (
               <button className="link-clear" type="button" onClick={clear}>{t.toolClear}</button>
             )}
