@@ -67,7 +67,13 @@ export default function HomePage({ content }: NativeRouteProps) {
               </table>
             ) : null;
             return (
-              <Section key={section.id} id={section.id} title={section.title} className="below" aside={aside}>
+              <Section
+                key={section.id}
+                id={section.id === "converter" ? "converter-output" : section.id}
+                title={section.title}
+                className="below"
+                aside={aside}
+              >
                 <CopyProse text={section.body} />
                 {list}
                 {section.id !== "formats" && <SectionTable table={section.table} />}
