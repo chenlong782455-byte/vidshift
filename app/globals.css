@@ -990,11 +990,10 @@ a.nav-keep .header-cta-label {
   padding: 0 16px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--text);
   display: inline-flex;
   align-items: center;
 }
+.drop:focus-within .btn-choose { outline: 2px solid var(--text); outline-offset: 4px; }
 .film-gate .row2 { margin-top: 14px; }
 .film-gate .btn-primary {
   width: 100%;
