@@ -34,7 +34,20 @@ export default function MkvToMp4Page({ content }: NativeRouteProps) {
           {content.sections.map((section) => (
             <section className="below" key={section.id} id={section.id}>
               <h2>{section.title}</h2>
-              <CopyProse text={section.body} />
+              {section.id === "audio-track" ? section.body.split("\n\n").map((paragraph) => (
+                paragraph.includes("\n") ? (
+                  <div className="ss-scroll" key={paragraph}>
+                    <table>
+                      <tbody>
+                        {paragraph.split("\n").map((row) => {
+                          const [label, value] = row.split(": ");
+                          return <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>;
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : <CopyProse key={paragraph} text={paragraph} />
+              )) : <CopyProse text={section.body} />}
             </section>
           ))}
           <section className="closing-cta">

@@ -14,7 +14,12 @@
     {
       "id": "on-this-device",
       "title": "On this device",
-      "body": "The file is read on this device, is not uploaded, and the original MKV is left in place, not replaced. A downloaded film file is the usual case. The converter writes an MP4 with H.264 picture and AAC sound, which a phone or a built-in player already accepts. The picture is re-encoded rather than copied out of the MKV, so a player that only lists MP4 can open the result without an add-on. Sound from the first readable track is kept. Extra audio tracks beyond the first are not copied. A silent file stays silent."
+      "body": "The file is read on this device, is not uploaded, and the original MKV is left in place, not replaced. A downloaded film file is the usual case. The converter writes an MP4 with H.264 picture and AAC sound, which a phone or a built-in player already accepts. The picture is re-encoded rather than copied out of the MKV, so a player that only lists MP4 can open the result without an add-on."
+    },
+    {
+      "id": "audio-track",
+      "title": "Which audio track survives MKV to MP4 conversion?",
+      "body": "This converter automatically selects one audio track. It may not be the one you hear in your player. A silent MKV stays silent.\n\nSuppose your MKV has two readable stereo tracks and neither is marked as default. The first track wins the tie.\n\nFirst readable track: Commentary\nSecond readable track: Dialogue\nExpected MP4: Commentary only\n\nKeep the original MKV. If you need both tracks or must choose the dialogue, skip this converter. Otherwise, [convert your MKV](#converter), then play the same spoken scene in the original and the downloaded MP4. Check that you hear the voices you want before sharing."
     },
     {
       "id": "the-job",
@@ -29,7 +34,7 @@
     {
       "id": "if-it-fails",
       "title": "If it does not work",
-      "body": "If the file cannot be read, cannot be converted, or is too large, the page says why in plain language and does not pretend success. A copy-protected file is refused and is not unlocked. A damaged download that will not play on this device has nothing complete for the converter to read, so a fresh copy is the check to make first. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several MKVs are on the [pricing page](/pricing/). The result adds no watermark of its own, and it does not paint over or crop a mark that was already in the picture. Extra audio tracks beyond the first are not copied. Subtitles inside the MKV are not written into the MP4. The job is a playable file, not an edit and not a smaller file."
+      "body": "If the file cannot be read, cannot be converted, or is too large, the page says why in plain language and does not pretend success. A copy-protected file is refused and is not unlocked. A damaged download that will not play on this device has nothing complete for the converter to read, so a fresh copy is the check to make first. A file past the size for the plan you are on is refused before conversion starts. Larger files and a stack of several MKVs are on the [pricing page](/pricing/). The result adds no watermark of its own, and it does not paint over or crop a mark that was already in the picture. Subtitles inside the MKV are not written into the MP4. The job is a playable file, not an edit and not a smaller file."
     },
     {
       "id": "this-site",
